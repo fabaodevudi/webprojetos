@@ -746,9 +746,10 @@ div.plc-rodape-classico {
 
 .webprojetos-member-action {
 	align-items: flex-end !important;
-	align-self: end !important;
+	align-self: start !important;
 	display: flex !important;
 	justify-content: flex-start !important;
+	margin-top: 20px !important;
 	padding-bottom: 0 !important;
 }
 
