@@ -22,15 +22,19 @@
 				</div>
 			</div>
 			<div class="row g-3 align-items-start webprojetos-form-row">
-				<div class="col-12 col-md-6 col-xl-3 webprojetos-required-field">
+				<div class="col-12 col-md-6 col-xl-4 webprojetos-required-field">
 					<plcf:titulo tituloChave="label.gerenteResponsavel"/>
 					<div class="webprojetos-vinculado-field">
 						<plcf:vinculado id="gerenteResponsavel" value="#{plcEntidade.gerenteResponsavel}" actionSel="membrossel" propSelPop="membro" idTamanho="8" lookupTamanho="40" objMaxLen="255" autoCompletar="true" ajudaChave="ajuda.gerenteResponsavel"/>
 					</div>
 				</div>
-				<div class="col-12 col-md-6 col-xl-3">
+				<div class="col-12 col-sm-6 col-md-3 col-xl-2 webprojetos-readonly-field">
 					<plcf:titulo tituloChave="label.risco"/>
-					<plcf:exibe id="risco" value="#{plcEntidade.risco}"/>
+					<h:inputText id="risco" value="#{plcEntidade.risco}" readonly="true"/>
+				</div>
+				<div class="col-12 col-sm-6 col-md-3 col-xl-2 webprojetos-money-field">
+					<plcf:titulo tituloChave="label.orcamentoTotal"/>
+					<plcf:numerico id="orcamentoTotal" value="#{plcEntidade.orcamentoTotal}" tamanho="15" tamanhoMaximo="15" numCasas="2" ajudaChave="ajuda.orcamentoTotal"/>
 				</div>
 				<div class="col-12 col-sm-6 col-md-3 col-xl-2 webprojetos-date-field">
 					<plcf:titulo tituloChave="label.dataInicio"/>
@@ -49,10 +53,6 @@
 					<h:inputText id="dataRealTermino" value="#{plcEntidade.dataRealTermino}" maxlength="10">
 						<f:convertDateTime pattern="dd/MM/yyyy" locale="pt_BR" timeZone="America/Sao_Paulo" />
 					</h:inputText>
-				</div>
-				<div class="col-12 col-md-6 col-xl-2 webprojetos-money-field">
-					<plcf:titulo tituloChave="label.orcamentoTotal"/>
-					<plcf:numerico id="orcamentoTotal" value="#{plcEntidade.orcamentoTotal}" tamanho="15" tamanhoMaximo="15" numCasas="2" ajudaChave="ajuda.orcamentoTotal"/>
 				</div>
 			</div>
 			<div class="row g-3 align-items-start webprojetos-form-row">
