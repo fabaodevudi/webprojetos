@@ -1,7 +1,9 @@
 package br.com.prova.webprojetos.servico.projeto;
 
 import java.math.BigDecimal;
+import java.util.Calendar;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -15,6 +17,7 @@ import com.powerlogic.jcompany.modelo.util.PlcIocModeloUtil;
 
 import br.com.prova.persistencia.hibernate.projeto.ProjetoDAO;
 import br.com.prova.webprojetos.comuns.AppException;
+import br.com.prova.webprojetos.dto.PortfolioResumoDTO;
 import br.com.prova.webprojetos.entidade.membro.AtribuicaoMembro;
 import br.com.prova.webprojetos.entidade.membro.MembroEntity;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoEntity;
@@ -154,5 +157,59 @@ public class ProjetoAS extends PlcBaseAS {
         if (gerente.getId() == null || !idsMembroAtivos.contains(gerente.getId())) {
             throw new AppException("webprojetos.projeto.gerente.fora.equipe");
         }
+    }
+
+    public PortfolioResumoDTO recuperarPortfolio() throws PlcException {
+        Map<String, Long>       quant     = projetoDAO.quantidadePorStatus();
+        Map<String, BigDecimal> orc       = projetoDAO.totalOrcadoPorStatus();
+        List<ProjetoEntity>     encerrados = projetoDAO.recuperarEncerrados();
+        BigDecimal              media     = calcularMediaEmDias(encerrados);
+        long                    membros   = projetoDAO.totalMembrosUnicos();
+        return new PortfolioResumoDTO(quant, orc, media, membros);
+    }
+
+    private BigDecimal calcularMediaEmDias(List<ProjetoEntity> encerrados) {
+        if (encerrados == null || encerrados.isEmpty()) return BigDecimal.ZERO;
+
+        long totalDias      = 0L;
+        int  projetosValidos = 0;
+
+        Iterator<ProjetoEntity> it = encerrados.iterator();
+        while (it.hasNext()) {
+            ProjetoEntity p = it.next();
+            if (p.getDataInicio() != null && p.getDataRealTermino() != null
+                    && !p.getDataRealTermino().before(p.getDataInicio())) {
+                totalDias += calcularDiasEntre(p.getDataInicio(), p.getDataRealTermino());
+                projetosValidos++;
+            }
+        }
+
+        if (projetosValidos == 0) return BigDecimal.ZERO;
+        return BigDecimal.valueOf(totalDias)
+               .divide(BigDecimal.valueOf(projetosValidos), 2, BigDecimal.ROUND_HALF_UP);
+    }
+
+    private long calcularDiasEntre(java.util.Date inicio, java.util.Date fim) {
+        Calendar cursor = Calendar.getInstance();
+        cursor.setTime(inicio);
+        normalizar(cursor);
+
+        Calendar limite = Calendar.getInstance();
+        limite.setTime(fim);
+        normalizar(limite);
+
+        long dias = 0L;
+        while (cursor.before(limite)) {
+            cursor.add(Calendar.DAY_OF_MONTH, 1);
+            dias++;
+        }
+        return dias;
+    }
+
+    private void normalizar(Calendar cal) {
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
     }
 }

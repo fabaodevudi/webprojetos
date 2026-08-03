@@ -2,6 +2,8 @@ package br.com.prova.webprojetos.facade;
 
 import br.com.prova.persistencia.hibernate.SegUsuarioDAO;
 import br.com.prova.webprojetos.entidade.postgre.SegUsuarioEntity;
+import br.com.prova.webprojetos.dto.PortfolioResumoDTO;
+import br.com.prova.webprojetos.servico.projeto.ProjetoAS;
 import com.powerlogic.jcompany.comuns.PlcException;
 import com.powerlogic.jcompany.facade.PlcFacadeImpl;
 
@@ -14,5 +16,10 @@ public class AppFacadeImpl extends PlcFacadeImpl implements IAppFacade, IAppFaca
 	public SegUsuarioEntity recuperaSegUsuarioPorLogin(String login) throws PlcException {
 		final SegUsuarioDAO dao = (SegUsuarioDAO) getDAO(SegUsuarioDAO.class);
 		return dao.recuperaSegUsuarioPorLogin(login);
+	}
+
+	public PortfolioResumoDTO recuperarPortfolio() throws PlcException {
+		ProjetoAS projetoAS = (ProjetoAS) getServicoControle(ProjetoAS.class);
+		return projetoAS.recuperarPortfolio();
 	}
 }
