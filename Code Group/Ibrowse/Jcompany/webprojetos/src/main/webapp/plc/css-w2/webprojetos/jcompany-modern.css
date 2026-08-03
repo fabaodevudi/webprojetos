@@ -707,7 +707,7 @@ div.plc-rodape-classico {
 }
 
 .webprojetos-member-row {
-	align-items: end !important;
+	align-items: start !important;
 	display: grid !important;
 	gap: 10px !important;
 	grid-template-columns: 440px 220px 42px;
@@ -746,6 +746,7 @@ div.plc-rodape-classico {
 
 .webprojetos-member-action {
 	align-items: flex-end !important;
+	align-self: end !important;
 	display: flex !important;
 	justify-content: flex-start !important;
 	padding-bottom: 0 !important;
