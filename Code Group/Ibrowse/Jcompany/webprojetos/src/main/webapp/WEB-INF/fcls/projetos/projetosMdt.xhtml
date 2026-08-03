@@ -24,7 +24,9 @@
 			<div class="row g-3 align-items-start webprojetos-form-row">
 				<div class="col-12 col-md-6 col-xl-3 webprojetos-required-field">
 					<plcf:titulo tituloChave="label.gerenteResponsavel"/>
-					<plcf:vinculado id="gerenteResponsavel" value="#{plcEntidade.gerenteResponsavel}" propSelPop="membro" idTamanho="8" lookupTamanho="40" objMaxLen="255" autoCompletar="true" ajudaChave="ajuda.gerenteResponsavel"/>
+					<div class="webprojetos-vinculado-field">
+						<plcf:vinculado id="gerenteResponsavel" value="#{plcEntidade.gerenteResponsavel}" actionSel="membrossel" propSelPop="membro" idTamanho="8" lookupTamanho="40" objMaxLen="255" autoCompletar="true" ajudaChave="ajuda.gerenteResponsavel"/>
+					</div>
 				</div>
 				<div class="col-12 col-md-6 col-xl-3">
 					<plcf:titulo tituloChave="label.risco"/>

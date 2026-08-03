@@ -600,6 +600,83 @@ div.plc-rodape-classico {
 	float: none !important;
 }
 
+.webprojetos-vinculado-field {
+	width: 100%;
+}
+
+.webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] {
+	align-items: center !important;
+	display: flex !important;
+	float: none !important;
+	gap: 4px;
+	line-height: normal !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	width: 100% !important;
+}
+
+.webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] > input[type="text"] {
+	box-sizing: border-box !important;
+	height: 30px !important;
+	margin: 0 !important;
+	min-height: 30px !important;
+}
+
+.webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] > input[type="text"]:first-child {
+	flex: 0 0 62px;
+	width: 62px !important;
+}
+
+.webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] > input[id^="lookup_"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: auto !important;
+}
+
+.webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] > span.plc-botao {
+	align-items: center !important;
+	box-sizing: border-box !important;
+	color: #ffffff !important;
+	cursor: pointer;
+	display: inline-flex !important;
+	flex: 0 0 38px;
+	font-size: 0;
+	height: 30px !important;
+	justify-content: center !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+	min-height: 30px !important;
+	min-width: 38px !important;
+	padding: 0 !important;
+	width: 38px !important;
+}
+
+.webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] > span.plc-botao .ico {
+	display: inline-block !important;
+	float: none !important;
+	margin: 0 !important;
+}
+
+.webprojetos-selection-table {
+	border-collapse: collapse !important;
+	border-spacing: 0 !important;
+	width: 100% !important;
+}
+
+.webprojetos-selection-table th,
+.webprojetos-selection-table td {
+	border-bottom: 1px solid #e2e8f0;
+	padding: 9px 10px !important;
+	text-align: left;
+}
+
+.webprojetos-selection-table th {
+	background: #f8fafc;
+	color: #334155;
+	font-size: 12px;
+	font-weight: 700;
+}
+
 @media (max-width: 760px) {
 	#app {
 		margin: 8px auto 24px;

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:plcf="http://www.powerlogic.com.br/plcf"
+	xmlns:tr="http://myfaces.apache.org/trinidad"
+	xmlns:trh="http://myfaces.apache.org/trinidad/html">
+	<ui:composition>
+		<div class="webprojetos-form-section">
+			<div class="webprojetos-section-title">Filtros</div>
+			<div class="row g-3 align-items-start webprojetos-form-row">
+				<div class="col-12 col-sm-6 col-lg-2">
+					<plcf:titulo tituloChave="label.id"/>
+					<plcf:texto id="id" value="#{plcLogicaItens.argumentos.id.valor}" tamanho="10" tamanhoMaximo="19" formato="numerico" ajudaChave="ajuda.id"/>
+				</div>
+				<div class="col-12 col-sm-6 col-lg-4">
+					<plcf:titulo tituloChave="label.nome"/>
+					<plcf:texto id="nome" value="#{plcLogicaItens.argumentos.nome.valor}" tamanho="40" tamanhoMaximo="120" ajudaChave="ajuda.nome"/>
+				</div>
+				<div class="col-12 col-sm-6 col-lg-4">
+					<plcf:titulo tituloChave="label.email"/>
+					<plcf:texto id="email" value="#{plcLogicaItens.argumentos.email.valor}" tamanho="40" tamanhoMaximo="160" ajudaChave="ajuda.email"/>
+				</div>
+				<div class="col-12 col-sm-6 col-lg-2">
+					<plcf:titulo tituloChave="label.atribuicao"/>
+					<plcf:comboEstatico id="atribuicao" value="#{plcLogicaItens.argumentos.atribuicao.valor}" dominio="AtribuicaoMembro" exibeBranco="S" ajudaChave="ajuda.atribuicao"/>
+				</div>
+			</div>
+		</div>
+	</ui:composition>
+</html>
