@@ -18,7 +18,7 @@ import com.powerlogic.jcompany.modelo.util.PlcIocModeloUtil;
 import br.com.prova.persistencia.hibernate.projeto.ProjetoDAO;
 import br.com.prova.webprojetos.comuns.AppException;
 import br.com.prova.webprojetos.dto.PortfolioResumoDTO;
-import br.com.prova.webprojetos.entidade.membro.AtribuicaoMembro;
+import br.com.prova.webprojetos.entidade.projeto.AtribuicaoMembro;
 import br.com.prova.webprojetos.entidade.membro.MembroEntity;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoEntity;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoMembro;

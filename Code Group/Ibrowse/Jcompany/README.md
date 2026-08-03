@@ -2,7 +2,7 @@
 
 ## Introdução
 
-Este projeto consiste na modernização e implementação de regras de negócio avançadas para um sistema de gestão de projetos (WebProjetos), desenvolvido sobre a arquitetura do framework legado **jCompany 6 (Java 5/6, JPA 1/2, Struts/JSF 1.2, Hibernate)**.
+Este projeto consiste na modernização e implementação de regras de negócio avançadas para um sistema de gestão de projetos (WebProjetos), desenvolvido sobre a arquitetura do framework legado **jCompany 5.5.6 (Java 5/6, JPA 1, Struts/JSF 1.2, Hibernate 3)**.
 
 Todas as implementações respeitam as rígidas limitações e os hooks de arquitetura do framework, contornando seus problemas conhecidos através de soluções arquiteturais nativas (como injeção de dependência explícita usando getters com `PlcIocModeloUtil`, contorno de `ClassCastException` em coleções Master-Detail com `plcf:iteracao`, etc).
 

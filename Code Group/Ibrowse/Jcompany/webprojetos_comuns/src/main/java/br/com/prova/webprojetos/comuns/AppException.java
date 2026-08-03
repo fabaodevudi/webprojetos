@@ -42,7 +42,7 @@ public class AppException extends PlcException {
         super(message, args);
     }
     
-    public AppException(String message, Throwable cause) {
+    public AppException(String message, Exception cause) {
         super(message, cause);
     }
 }
