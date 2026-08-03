@@ -418,6 +418,52 @@
   </auth-constraint>
  </security-constraint>
  
+ <!-- Novas Roles - Regras de Negocio -->
+ <security-role><role-name>USUARIO</role-name></security-role>
+ <security-role><role-name>GESTOR</role-name></security-role>
+ <security-role><role-name>ADMIN</role-name></security-role>
+
+ <security-constraint>
+  <display-name>API REST — Leitura</display-name>
+  <web-resource-collection>
+   <web-resource-name>API REST — Consulta</web-resource-name>
+   <url-pattern>/soa/*</url-pattern>
+   <http-method>GET</http-method>
+  </web-resource-collection>
+  <auth-constraint>
+   <role-name>USUARIO</role-name>
+   <role-name>GESTOR</role-name>
+   <role-name>ADMIN</role-name>
+  </auth-constraint>
+ </security-constraint>
+
+ <security-constraint>
+  <display-name>API REST — Escrita</display-name>
+  <web-resource-collection>
+   <web-resource-name>Membros — Escrita</web-resource-name>
+   <url-pattern>/soa/*</url-pattern>
+   <http-method>POST</http-method>
+   <http-method>PUT</http-method>
+   <http-method>DELETE</http-method>
+  </web-resource-collection>
+  <auth-constraint>
+   <role-name>GESTOR</role-name>
+   <role-name>ADMIN</role-name>
+  </auth-constraint>
+ </security-constraint>
+
+ <security-constraint>
+  <display-name>Projetos — Manutenção</display-name>
+  <web-resource-collection>
+   <web-resource-name>Projetos</web-resource-name>
+   <url-pattern>/f/n/projetosmdt/*</url-pattern>
+  </web-resource-collection>
+  <auth-constraint>
+   <role-name>GESTOR</role-name>
+   <role-name>ADMIN</role-name>
+  </auth-constraint>
+ </security-constraint>
+
  <login-config>
   <auth-method>FORM</auth-method>
   <realm-name>default</realm-name>
