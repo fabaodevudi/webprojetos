@@ -723,7 +723,19 @@ div.plc-rodape-classico {
 }
 
 .webprojetos-member-row .webprojetos-vinculado-field span[id^="vinculado-"] {
+	max-width: 440px !important;
 	width: 100% !important;
+}
+
+.webprojetos-member-row .webprojetos-vinculado-field span[id^="vinculado-"] > input[type="text"]:first-child {
+	flex: 0 0 62px !important;
+	width: 62px !important;
+}
+
+.webprojetos-member-row .webprojetos-vinculado-field span[id^="vinculado-"] > input[id^="lookup_"] {
+	flex: 0 0 320px !important;
+	max-width: 320px !important;
+	width: 320px !important;
 }
 
 .webprojetos-role-column .af_selectOneChoice,
