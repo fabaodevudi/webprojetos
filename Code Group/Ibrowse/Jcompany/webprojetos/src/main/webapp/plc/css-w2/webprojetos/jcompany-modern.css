@@ -745,12 +745,17 @@ div.plc-rodape-classico {
 }
 
 .webprojetos-member-action {
-	align-items: flex-end !important;
+	align-items: flex-start !important;
 	align-self: start !important;
 	display: flex !important;
+	flex-direction: column !important;
 	justify-content: flex-start !important;
-	margin-top: 40px !important;
+	margin-top: 0 !important;
 	padding-bottom: 0 !important;
+}
+
+.webprojetos-member-action-spacer {
+	visibility: hidden !important;
 }
 
 .webprojetos-member-action button[id$="botaoExcluirMembro"] {
