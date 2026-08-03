@@ -7,6 +7,12 @@
 - O RESTEasy 2.3.6 esta ativo em `/webprojetos/soa/*`.
 - O endpoint `/webprojetos/soa/app/ping` responde `200 OK`.
 - O endpoint `/webprojetos/soa/app/portfolio` responde `200 OK` usando `IAppFacade.recuperarPortfolio()`.
+- O endpoint `/webprojetos/soa/membro` responde `200 OK`, consumindo WireMock externo.
+- O endpoint `/webprojetos/soa/membro/1` responde `200 OK`.
+- O endpoint `/webprojetos/soa/membro/999` responde `404`.
+- O endpoint `POST /webprojetos/soa/membro` responde `201`.
+- O mock externo roda no servico Docker `membro-mock`, exposto localmente em `http://localhost:8081`.
+- O Tomcat acessa o mock por `http://membro-mock:8080`, configurado em `membro.api.urlBase`.
 
 ## Causa raiz corrigida
 
@@ -19,6 +25,8 @@ A correcao aplicada foi alinhar o WAR com a pilha antiga:
 - `hibernate-commons-annotations:3.0.0.ga`
 - RESTEasy 2.3.6 registrado manualmente no `web.xml`
 - `PlcMasterFilter` tambem mapeado para `/soa/*`
+- WireMock adicionado ao `docker-compose.yml`
+- `MEMBRO.ID_EXTERNO` criado no Oracle pela migration `003_membro_id_externo_oracle.sql`
 
 ## Decisao tecnica
 
@@ -26,28 +34,35 @@ Nao usar `@SPlcControle` ou controladores REST automaticos do jCompany para esta
 
 Usar recursos JAX-RS explicitos, pequenos e controlados, registrados via `resteasy.resources` no `web.xml`.
 
-## Ordem de implementacao
+## Implementado
 
-1. Manter `/soa/app/ping` como prova de vida do REST.
-2. Manter `/soa/app/portfolio` como primeiro endpoint real, ja validado.
-3. Criar `MembroResource` em `/soa/membro` chamando `MembroService`.
-4. Mapear erros de membro diretamente no resource:
+1. `/soa/app/ping` mantido como prova de vida do REST.
+2. `/soa/app/portfolio` implementado usando a fachada padrao do jCompany.
+3. `MembroResource` criado em `/soa/membro`, chamando `MembroService`.
+4. Erros de membro mapeados diretamente no resource:
    - `MembroNaoEncontradoException` para HTTP 404.
    - `ServicoMembroIndisponivelException` para HTTP 503.
-   - `MembroIntegracaoException` para HTTP 502 ou 503, conforme a causa.
-5. Atualizar `docs/openapi.yaml` para refletir os paths reais:
+   - `MembroIntegracaoException` para HTTP 503.
+5. `docs/openapi.yaml` atualizado para refletir os paths reais:
    - servidor `/webprojetos/soa`
    - `/app/ping`
    - `/app/portfolio`
    - `/membro`
    - `/membro/{idExterno}`
-6. Retestar sempre nesta sequencia:
+
+## Reteste Padrao
+
+Retestar sempre nesta sequencia:
+
    - `mvn clean package -Dmaven.test.skip=true -f Code\ Group/Ibrowse/Jcompany/webprojetos/projeto-pom.xml`
-   - recriar Tomcat com `docker compose up -d --force-recreate tomcat`
+   - recriar containers com `docker compose up -d --force-recreate`
    - `GET /webprojetos/soa/app/ping`
    - `GET /webprojetos/soa/app/portfolio`
+   - `GET /webprojetos/soa/membro`
+   - `GET /webprojetos/soa/membro/1`
+   - `GET /webprojetos/soa/membro/999`
+   - `POST /webprojetos/soa/membro`
    - login e abertura de `/webprojetos/f/n/projetosmdt`
-   - endpoints novos de membro
 
 ## Fora do escopo imediato
 

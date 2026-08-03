@@ -411,6 +411,16 @@ O projeto chegou ao seguinte estado:
 - tabelas e sequences existem no Oracle;
 - jCompany consegue localizar os DAOs via `@PlcIoC`;
 - cadastro de projeto grava no banco.
+- RESTEasy 2.3.6 esta ativo no Tomcat em `/webprojetos/soa/*`;
+- WireMock externo de membros esta configurado no Docker em `membro-mock`;
+- endpoints REST validados:
+  - `GET /webprojetos/soa/app/ping`;
+  - `GET /webprojetos/soa/app/portfolio`;
+  - `GET /webprojetos/soa/membro`;
+  - `GET /webprojetos/soa/membro/1`;
+  - `GET /webprojetos/soa/membro/999`;
+  - `POST /webprojetos/soa/membro`;
+- coluna `MEMBRO.ID_EXTERNO` foi adicionada no Oracle para sincronizar o espelho local.
 
 ## 20. Proximos Passos Naturais
 
@@ -419,10 +429,10 @@ Com a infraestrutura estabilizada, os proximos passos tecnicos sao:
 - implementar regras de negocio de status;
 - implementar calculo automatico de risco;
 - ajustar obrigatoriedade completa dos campos conforme `Agent.md`;
-- implementar associacao de membros;
-- criar API REST mockada para membros;
-- implementar relatorio de portfolio;
-- revisar persistencia pensando na exigencia de PostgreSQL do desafio;
+- validar associacao de membros na tela de projetos;
+- endurecer seguranca dos endpoints REST, se necessario;
+- validar relatorio de portfolio com massa de dados maior;
+- manter PostgreSQL como referencia de portabilidade, pois o ambiente validado atual usa Oracle XE;
 - criar testes unitarios para regras de negocio;
 - documentar execucao e versoes no README.
 

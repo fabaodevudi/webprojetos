@@ -1,33 +1,33 @@
 # Checklist de Andamento - WebProjetos
 
-Baseado no `Agents.md`, o andamento geral estimado esta em aproximadamente **30% da entrega final**.
+Baseado no `Agents.md` e no estado validado em 2026-08-03, o andamento geral estimado esta em aproximadamente **60% da entrega final**.
 
 ## Resumo por Area
 
 | Area | Estado | Andamento |
 |---|---|---:|
-| Infra jCompany/Jaguar | ambiente recompila, empacota e executa | 70% |
+| Infra jCompany/Jaguar | ambiente recompila, empacota e executa em Tomcat 7 | 85% |
 | Limpeza/renomeacao WebProjetos | projeto amplamente limpo e renomeado | 80% |
-| Login basico | funcional para desenvolvimento | 70% |
+| Login basico | funcional para desenvolvimento com `admin/admin` | 75% |
 | CRUD de Projetos | tela abre e grava, mas CRUD ainda parcial | 35% |
-| Persistencia JPA/Hibernate | entidades, DAOs, tabelas e sequences funcionando | 45% |
-| Regras de status | nao implementado | 0% |
-| Calculo de risco | nao implementado | 0% |
-| Exclusao com restricao | nao implementado | 0% |
-| Membros/API REST mockada | entidades iniciadas, API e regras pendentes | 10% |
-| Relatorio de portfolio | nao implementado | 0% |
-| DTOs/mapeamento | nao implementado | 0% |
-| Swagger/OpenAPI ou README final | documentacao interna existe, README final pendente | 15% |
+| Persistencia JPA/Hibernate | entidades, DAOs, tabelas, sequences e `MEMBRO.ID_EXTERNO` funcionando no Oracle XE | 65% |
+| Regras de status | implementadas no dominio/modelo, pendente validacao funcional ampla | 60% |
+| Calculo de risco | motor implementado, pendente validacao funcional ampla | 60% |
+| Exclusao com restricao | implementada no modelo, pendente bateria funcional | 50% |
+| Membros/API REST mockada | WireMock externo + endpoints REST funcionando | 80% |
+| Relatorio de portfolio | endpoint REST `/soa/app/portfolio` funcionando | 75% |
+| DTOs/mapeamento | DTOs principais e mappers de membro/portfolio existem | 60% |
+| Swagger/OpenAPI ou README final | README e OpenAPI atualizados para estado real | 75% |
 | Testes unitarios 70%+ | nao implementado | 0% |
 | PostgreSQL | ambiente atual usa Oracle XE legado | 0% |
 
 ## Leitura Geral
 
-- Base tecnica/infraestrutura: aproximadamente **60% a 65%**.
-- Entrega funcional do desafio: aproximadamente **30%**.
+- Base tecnica/infraestrutura: aproximadamente **80%**.
+- Entrega funcional do desafio: aproximadamente **60%**.
 - Entrega pronta para avaliacao: ainda pendente.
 
-O projeto saiu da fase de recuperacao do legado e entrou na fase de produto: a aplicacao abre, autentica, mostra a tela de projetos e grava no banco.
+O projeto saiu da fase de recuperacao do legado e entrou na fase de estabilizacao final: a aplicacao abre, autentica, mostra a tela de projetos, grava no banco e expõe REST funcional com mock externo.
 
 ## Login Basico - 70%
 
@@ -136,9 +136,9 @@ O projeto saiu da fase de recuperacao do legado e entrou na fase de produto: a a
 
 ### Falta
 
-- Criar API REST mockada para membros.
-- Permitir criar membro via API.
-- Permitir consultar membro via API.
+- API REST mockada para membros criada via WireMock.
+- Criacao de membro via API validada com `POST /webprojetos/soa/membro`.
+- Consulta de membros via API validada com `GET /webprojetos/soa/membro` e `GET /webprojetos/soa/membro/1`.
 - Permitir associar membros a projetos.
 - Garantir que apenas membros com atribuicao funcionario possam ser associados.
 - Validar limite de 1 a 10 membros por projeto.
@@ -199,9 +199,9 @@ O projeto saiu da fase de recuperacao do legado e entrou na fase de produto: a a
 
 1. Implementar regras de negocio de Projeto.
 2. Completar CRUD de Projeto.
-3. Implementar membros e associacao ao projeto.
-4. Criar API REST mockada de membros.
-5. Criar relatorio de portfolio.
+3. Consolidar associacao de membros ao projeto.
+4. Endurecer seguranca dos endpoints REST, se exigido.
+5. Validar relatorio de portfolio com massa maior.
 6. Adicionar testes unitarios.
 7. Finalizar README/documentacao de entrega.
 8. Avaliar PostgreSQL ou documentar claramente a decisao temporaria por Oracle XE legado.
@@ -240,19 +240,19 @@ Objetivo: fechar o nucleo de Projeto.
 
 Objetivo: fechar integracoes, relatorio e documentacao.
 
-- Implementar membros de forma simples:
-  - API REST mockada para criar membros;
-  - API REST mockada para consultar membros;
-  - associar membros ao projeto.
+- Consolidar membros:
+  - API REST mockada para criar membros: feito via WireMock;
+  - API REST mockada para consultar membros: feito via WireMock;
+  - associar membros ao projeto: pendente validacao funcional completa.
 - Validar regras de membros:
   - apenas funcionario pode ser associado;
   - projeto deve ter entre 1 e 10 membros;
   - membro pode participar de no maximo 3 projetos simultaneos.
-- Criar relatorio de portfolio:
-  - quantidade de projetos por status;
-  - total orcado por status;
-  - media de duracao dos projetos encerrados;
-  - total de membros unicos alocados.
+- Validar relatorio de portfolio:
+  - quantidade de projetos por status: endpoint funcionando;
+  - total orcado por status: endpoint funcionando;
+  - media de duracao dos projetos encerrados: endpoint funcionando;
+  - total de membros unicos alocados: endpoint funcionando.
 - Escrever README final com:
   - versao do Java;
   - servidor de aplicacao;

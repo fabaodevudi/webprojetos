@@ -89,12 +89,13 @@
 > vínculos, mantendo os papéis de projeto em `PapelMembroProjeto` (novo).
 > A coluna `TP_ATRIBUICAO` continuará existindo com os valores `FUNCIONARIO`/`TERCEIRIZADO`.
 
-### 0.5 Sequências reais do PostgreSQL
+### 0.5 Sequências reais no ambiente atual
 
 ```sql
-CREATE SEQUENCE SE_PROJETO START 1 INCREMENT 1;
-CREATE SEQUENCE SE_MEMBRO  START 1 INCREMENT 1;
--- SE_PROJETO_MEMBRO: verificar nome real na ProjetoMembroEntity
+-- Ambiente validado: Oracle XE / schema DB_CONTABILIDADE
+CREATE SEQUENCE DB_CONTABILIDADE.SE_PROJETO START WITH 1 INCREMENT BY 1 NOCACHE;
+CREATE SEQUENCE DB_CONTABILIDADE.SE_MEMBRO START WITH 1 INCREMENT BY 1 NOCACHE;
+CREATE SEQUENCE DB_CONTABILIDADE.SE_PROJETO_MEMBRO START WITH 1 INCREMENT BY 1 NOCACHE;
 ```
 
 ---
@@ -121,15 +122,16 @@ CREATE SEQUENCE SE_MEMBRO  START 1 INCREMENT 1;
     ▼
 [ProjetoDAO / MembroDAO]
     ▼
-[PostgreSQL via Hibernate]
+[Oracle XE via Hibernate]
 
-[REST: /soa/service/*]
-    ├── MembroControle
-    │     ↓
-    │   MembroService
-    │     ├── MembroGateway → HTTP → Servidor Mock Externo
-    │     └── MembroDAO → Espelho local
-    └── PortfolioControle → AppFacadeImpl → ProjetoAS
+[REST: /webprojetos/soa/* via RESTEasy 2.3.6]
+    ├── AppResource
+    │     ├── /app/ping
+    │     └── /app/portfolio → AppFacadeImpl → ProjetoAS
+    └── MembroResource
+          └── MembroService
+                ├── MembroGateway → HTTP → WireMock externo (membro-mock)
+                └── MembroDAO → Espelho local
 ```
 
 > **Atenção:** A assinatura exata dos hooks `antesPersistencia` e `antesExclusao`,
@@ -155,7 +157,7 @@ CREATE SEQUENCE SE_MEMBRO  START 1 INCREMENT 1;
 | `CalculadoraRiscoProjeto`, `DadosRiscoProjeto` | `br.com.prova.webprojetos.servico.projeto` | `webprojetos_modelo` |
 | `ProjetoDAO`, `MembroDAO` | `br.com.prova.persistencia.hibernate.*` | `webprojetos_modelo` |
 | `MembroGateway`, `MembroRestGateway`, Exceções | `br.com.prova.webprojetos.gateway` | `webprojetos_modelo` |
-| `MembroControle`, `PortfolioControle` | `br.com.prova.webprojetos.controle.rest` | `webprojetos` |
+| `AppResource`, `MembroResource` | `br.com.prova.webprojetos.rest` | `webprojetos` |
 
 ---
 
@@ -1037,7 +1039,7 @@ API Externa Mock (servidor separado)
         ↓ HTTP
 MembroRestGateway              ← implementação concreta de MembroGateway
         ↓
-MembroService                  ← PONTO DE ENTRADA PARA O CONTROLLER
+MembroService                  ← PONTO DE ENTRADA PARA O RESOURCE REST
     ├── MembroGateway             (cria, busca na API)
     ├── MembroDAO                 (cria/atualiza espelho local)
     └── MembroMapper              (DTO → Entity)
@@ -1047,7 +1049,7 @@ MembroEntity (banco local)     ← espelho com idExterno
 ProjetoMembroEntity            ← referencia o registro local
 ```
 
-> **Correção v7.0:** O controller (`MembroControle`) **não chama `MembroGateway` diretamente**.
+> **Correção v7.0 / estado atual:** o resource REST (`MembroResource`) **não chama `MembroGateway` diretamente**.
 > Toda interação passa pelo `MembroService`, que decide quando consultar a API e quando usar o espelho.
 
 ### 7.1.1 Política de Sincronização Explícita
@@ -1364,94 +1366,62 @@ public class MembroRestGateway implements MembroGateway {
 
 ## 8. APIs REST — Endpoints
 
-### 8.1 `MembroControle.java` — Injeção via setter, sem `new` no campo
+### 8.1 Decisão atual
 
-```java
-@SPlcControle
-@QPlcControleNome("membro")
-public class MembroControle extends PlcBaseControle {
+No ambiente validado com jCompany 5.5.6 + Tomcat 7, **não usar `@SPlcControle` ou controladores REST automáticos** para esta entrega.
 
-    // Injetado via setter
-    private MembroService membroService;
+A solução funcional usa resources JAX-RS explícitos registrados no `web.xml` via `resteasy.resources`:
 
-    public void setMembroService(MembroService membroService) {
-        if (membroService == null) {
-            throw new IllegalArgumentException("MembroService é obrigatório.");
-        }
-        this.membroService = membroService;
-    }
+- `br.com.prova.webprojetos.rest.AppResource`
+- `br.com.prova.webprojetos.rest.MembroResource`
 
-    @Override
-    public Object recuperaColecao() throws ServicoMembroIndisponivelException {
-        return membroService.listarTodosESincronizar();
-    }
+Também foi necessário mapear `PlcMasterFilter` para `/soa/*`, porque o REST que acessa fachada/modelo precisa passar pelo ciclo de contexto do jCompany.
 
-    @Override
-    public Object recupera() throws MembroNaoEncontradoException, ServicoMembroIndisponivelException {
-        Long idExterno = Long.valueOf(getParametroId());
-        return membroService.buscarESincronizarPorIdExterno(idExterno);
-    }
+### 8.2 Endpoints validados
 
-    @Override
-    public Object insere() throws MembroIntegracaoException {
-        MembroCriacaoDTO dto = (MembroCriacaoDTO) getEntidadeRequisicao(MembroCriacaoDTO.class);
-        return membroService.criarESincronizar(dto);
-    }
-}
-```
+| Método | Endpoint | Resultado validado |
+|---|---|---|
+| GET | `/webprojetos/soa/app/ping` | `200 OK` |
+| GET | `/webprojetos/soa/app/portfolio` | `200 OK`, JSON com resumo do portfolio |
+| GET | `/webprojetos/soa/membro` | `200 OK`, lista membros do WireMock e sincroniza espelho local |
+| GET | `/webprojetos/soa/membro/1` | `200 OK` |
+| GET | `/webprojetos/soa/membro/999` | `404 Not Found` |
+| POST | `/webprojetos/soa/membro` | `201 Created` |
 
-### 8.2 Mapeamento de Códigos HTTP (ExceptionMappers)
+### 8.3 Mapeamento de códigos HTTP
 
-| Exceção | HTTP esperado | Observação |
+| Exceção | HTTP atual | Observação |
 |---|---|---|
 | `MembroNaoEncontradoException` | **404** | Recurso ausente na API externa |
-| `AppException` de validação | **400** | Entrada inválida |
-| `AppException` de conflito (status, membros) | **409** | Regra de negócio |
 | `ServicoMembroIndisponivelException` | **503** | API externa fora do ar |
-| Erro inesperado | **500** | Exceção não mapeada |
+| `MembroIntegracaoException` | **503** | Erro de integracao/criacao no mock externo |
+| URL do mock ausente | **503** | `membro.api.urlBase` vazio ou ausente |
+| Erro inesperado | **500** | Falha nao mapeada |
 
-> Para que a tabela acima seja real, adotamos a **Estratégia de exceções específicas**: o controller deixa `MembroNaoEncontradoException` e outras exceções subirem, sendo interceptadas pelos `ExceptionMappers` JAX-RS antes de chegarem ao jCompany, retornando o HTTP correto.
+O tratamento é feito diretamente no `MembroResource`, sem `ExceptionMapper` separado, para reduzir dependencias de varredura/provider no RESTEasy legado.
 
-Exemplo de mapeador (se suportado pelo RESTEasy do ambiente):
-Exemplo de mapeador usando DTO para serialização correta:
-```java
-@Provider
-public class MembroNaoEncontradoMapper implements ExceptionMapper<MembroNaoEncontradoException> {
-    public Response toResponse(MembroNaoEncontradoException excecao) {
-        return Response.status(404)
-            .entity(new ErroRespostaDTO("MEMBRO_NAO_ENCONTRADO", excecao.getMessage()))
-            .type(MediaType.APPLICATION_JSON)
-            .build();
-    }
-}
+### 8.4 API mock externa
 
-public class ErroRespostaDTO {
-    private String codigo;
-    private String mensagem;
-    public ErroRespostaDTO(String codigo, String mensagem) {
-        this.codigo = codigo;
-        this.mensagem = mensagem;
-    }
-    public String getCodigo() { return codigo; }
-    public String getMensagem() { return mensagem; }
-}
+O mock de membros roda fora do WAR, no servico Docker `membro-mock`:
+
+```text
+GET  http://localhost:8081/membros
+GET  http://localhost:8081/membros/1
+GET  http://localhost:8081/membros/2
+POST http://localhost:8081/membros
 ```
-*(Se o ambiente não suportar, registrar como limitação no README).*
 
-### 8.3 `ProjetoControle.java` — API REST de Projetos
+Dentro da rede Docker, o Tomcat usa:
 
-O desafio também menciona a existência de endpoints REST para projetos, não apenas telas JSF.
-**Regra Arquitetural:** Estes endpoints devem chamar a fachada (`IAppFacade` → `AppFacadeImpl`), 
-que por sua vez aciona o `ProjetoManager` e `ProjetoAS`. **NÃO chamar o AS ou DAO diretamente** 
-do Controller para garantir os hooks do jCompany (`antesPersistencia`, auditoria, etc).
+```text
+http://membro-mock:8080
+```
 
-| Método | Endpoint | DTO |
-|---|---|---|
-| GET | `/soa/service/projetos` | Retorna lista de projetos |
-| GET | `/soa/service/projetos/{id}`| `ProjetoDetalheDTO` |
-| POST | `/soa/service/projetos` | `ProjetoCriacaoDTO` |
-| PUT | `/soa/service/projetos/{id}`| `ProjetoAtualizacaoDTO` |
-| DELETE | `/soa/service/projetos/{id}`| Vazio |
+Esse valor esta configurado no `web.xml` como `membro.api.urlBase`.
+
+### 8.5 REST de projetos
+
+REST CRUD generico de projetos ficou fora do escopo imediato. O fluxo validado de projeto continua sendo JSF/jCompany em `/webprojetos/f/n/projetosmdt`. O resumo gerencial de projetos esta exposto por `/webprojetos/soa/app/portfolio`.
 
 ---
 
@@ -1557,13 +1527,17 @@ Necessários para paginação e filtros nativos do jCompany.
 
 ### 10.3 Testes de Segurança
 
-| Cenário | HTTP esperado |
+Estado atual: os endpoints REST manuais estao liberados para validacao local no Tomcat. As restricoes de seguranca para `/soa/*` nao foram reativadas nesta etapa, para nao interferir no login JSF e no prazo de entrega.
+
+| Cenário atual | HTTP esperado |
 |---|---|
-| Sem autenticação → POST /soa/service/membro | **401** Unauthorized |
-| Autenticado com role `USUARIO` → POST /soa/service/membro | **403** Forbidden |
-| Autenticado com role `GESTOR` → POST /soa/service/membro | **200/201** |
-| Sem autenticação → GET /soa/service/portfolio | **401** Unauthorized |
-| Autenticado com role `USUARIO` → GET /soa/service/portfolio | **200** |
+| Sem autenticação → GET `/webprojetos/soa/app/ping` | **200** |
+| Sem autenticação → GET `/webprojetos/soa/app/portfolio` | **200** |
+| Sem autenticação → GET `/webprojetos/soa/membro` | **200** |
+| Sem autenticação → GET `/webprojetos/soa/membro/999` | **404** |
+| Sem autenticação → POST `/webprojetos/soa/membro` | **201** |
+
+> Reativar autenticação/autorização em `/soa/*` é próximo passo de endurecimento, não parte do estado validado atual.
 
 ### 10.4 Externalização de Credenciais
 
@@ -1724,21 +1698,33 @@ Necessários para paginação e filtros nativos do jCompany.
 
 ---
 
-## 12. Banco de Dados — PostgreSQL
+## 12. Banco de Dados — Estado Atual
 
-> PostgreSQL é a configuração **padrão obrigatória**. Oracle XE é perfil legado opcional.
+> Ambiente validado em 2026-08-03: **Oracle XE 11g em Docker**, schema `DB_CONTABILIDADE`.
+> PostgreSQL permanece documentado como referencia de portabilidade, mas nao e o ambiente em execucao desta entrega.
 
-### 12.1 `hibernate.cfg.xml`
+### 12.1 Oracle XE / Tomcat
+
+Datasource atual em `Code Group/docker/context.xml`:
 
 ```xml
-<property name="dialect">org.hibernate.dialect.PostgreSQLDialect</property>
-<property name="connection.driver_class">org.postgresql.Driver</property>
-<property name="connection.url">jdbc:postgresql://localhost:5432/webprojetos</property>
+<Resource name="jdbc/webprojetos"
+          auth="Container"
+          type="javax.sql.DataSource"
+          driverClassName="oracle.jdbc.OracleDriver"
+          url="jdbc:oracle:thin:@db:1521:xe"
+          username="SYSTEM"
+          password="samae" />
 ```
+
+Scripts Oracle versionados:
+
+- `001_webprojetos_projetos_oracle.sql`
+- `003_membro_id_externo_oracle.sql`
 
 ### 12.2 DDL PostgreSQL (`001_schema_postgresql.sql`)
 
-> Executar conectado ao banco `webprojetos`.
+> Mantido como referencia de portabilidade. Nao foi o banco validado no Tomcat atual.
 
 ```sql
 
@@ -1850,12 +1836,12 @@ DELETE FROM PROJETO WHERE TP_RISCO = 'NAO_AVALIADO';
 | **8** | Criar `ProjetoDAO` (agregações sem regras) | 🟡 Importante |
 | **9** | Criar hierarquia de exceções do Gateway + `MembroGateway` + `MembroRestGateway` com serialização JSON real | 🟡 Importante |
 | **10** | Criar `MembroService` (sincronização espelho local) + DTOs (`MembroCriacaoDTO`, `MembroRespostaDTO`) | 🟡 Importante |
-| **11** | Criar `MembroControle` (injeção via setter) e `PortfolioControle` | 🟡 Importante |
+| **11** | Criar resources REST manuais (`AppResource`, `MembroResource`) e registrar no `web.xml` | 🟡 Importante |
 | **12** | Escrever testes unitários com todos os cenários de fronteira | 🟡 Importante |
-| **13** | Executar DDL no PostgreSQL; validar persistência end-to-end | 🟡 Importante |
+| **13** | Executar DDL/migrations no Oracle XE atual; manter PostgreSQL como referencia de portabilidade | 🟡 Importante |
 | **14** | Configurar segurança no `web.xml` (roles, constraints, login-config) | 🟡 Importante |
 | **15** | Completar `projetosDet.xhtml` e corrigir `projetosMdt.xhtml` | 🟡 Importante |
-| **16** | Criar `ProjetoControle` (endpoints REST para Projetos) | 🟡 Importante |
+| **16** | Validar fluxo JSF de Projetos; CRUD REST generico de Projetos ficou fora do escopo imediato | 🟡 Importante |
 | **17** | Ampliar `IAppFacade` + `AppFacadeImpl` com `recuperarPortfolio()` | 🟡 Importante |
 | **18** | Criar `projetosArg.xhtml` + `projetosSel.xhtml` (paginação e filtros) | 🟡 Importante |
 | **19** | Criar `README.md` (versões, decisões, limitações) e `docs/openapi.yaml` | 🔴 Crítico |

@@ -241,19 +241,20 @@ Nao permitir excluir projetos com status:
 - Um membro pode participar de no maximo 3 projetos simultaneos, desconsiderando projetos encerrados ou cancelados.
 - Gerente responsavel deve ser um membro valido.
 
-## REST previsto
+## REST validado
 
-Base conforme configuracao ja existente em `web.xml` para `/soa/*`.
+Base conforme configuracao atual em `web.xml` para `/webprojetos/soa/*`, usando RESTEasy 2.3.6 e resources JAX-RS manuais.
 
 ### Membros
 
-- `POST /soa/membros`
-- `GET /soa/membros`
-- `GET /soa/membros/{id}`
+- `POST /webprojetos/soa/membro`
+- `GET /webprojetos/soa/membro`
+- `GET /webprojetos/soa/membro/{idExterno}`
 
 ### Portfolio
 
-- `GET /soa/portfolio/resumo`
+- `GET /webprojetos/soa/app/portfolio`
+- `GET /webprojetos/soa/app/ping`
 
 Retorno:
 

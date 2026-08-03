@@ -23,61 +23,6 @@ paths:
       responses:
         '200':
           description: Retorna quantidades, orcamento total por status e media de dias dos projetos encerrados.
-  /projetos:
-    get:
-      summary: Lista todos os projetos (Paginação legada aplicável)
-      operationId: listarProjetos
-      responses:
-        '200':
-          description: Sucesso
-    post:
-      summary: Cria um novo projeto
-      operationId: criarProjeto
-      responses:
-        '201':
-          description: Projeto criado com sucesso
-        '400':
-          description: Erro de validação (ex: regras do risco, status inicial diferente de EM_ANALISE)
-  /projetos/{id}:
-    get:
-      summary: Busca projeto pelo ID
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: Sucesso
-        '404':
-          description: Projeto não encontrado
-    put:
-      summary: Atualiza um projeto (Máquina de status, recálculo de risco)
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: Projeto atualizado
-        '400':
-          description: Erro de validação de negócio
-    delete:
-      summary: Exclui logicamente um projeto
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-      responses:
-        '204':
-          description: Projeto excluído (Status alterado ou indisponibilizado)
-        '400':
-          description: Exclusão negada (Projeto Iniciado, Em Andamento ou Encerrado)
   /membro:
     get:
       summary: Lista todos os membros

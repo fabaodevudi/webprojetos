@@ -1,56 +1,102 @@
-# Desafio WebProjetos - Portfólio V2 (Legado jCompany)
+# WebProjetos - jCompany 5.5.6 no Tomcat
 
-## Introdução
+Sistema legado de gestao de projetos implementado sobre jCompany 5.5.6, JSF 1.2, Trinidad, Struts/Seam, Hibernate 3 e Tomcat 7 com Java 8.
 
-Este projeto consiste na modernização e implementação de regras de negócio avançadas para um sistema de gestão de projetos (WebProjetos), desenvolvido sobre a arquitetura do framework legado **jCompany 5.5.6 (Java 5/6, JPA 1, Struts/JSF 1.2, Hibernate 3)**.
+## Estado Atual
 
-Todas as implementações respeitam as rígidas limitações e os hooks de arquitetura do framework, contornando seus problemas conhecidos através de soluções arquiteturais nativas (como injeção de dependência explícita usando getters com `PlcIocModeloUtil`, contorno de `ClassCastException` em coleções Master-Detail com `plcf:iteracao`, etc).
+Validado em 2026-08-03:
 
-## O que foi desenvolvido
+- Aplicacao sobe no Tomcat em `http://localhost:8080/webprojetos/`.
+- Login de desenvolvimento funciona com `admin/admin`.
+- Caso de uso de projetos abre em `/webprojetos/f/n/projetosmdt`.
+- RESTEasy 2.3.6 funciona em `/webprojetos/soa/*`.
+- API mock externa de membros roda em WireMock na porta local `8081`.
+- Banco de desenvolvimento atual e Oracle XE no Docker.
 
-1. **Gestão de Projetos Avançada (`ProjetoEntity`, `ProjetoAS`)**
-   - Regras de negócio complexas rodando de forma coesa (validação de orçamento, gerente responsável, máquina de estado).
-   - Injeção das regras de negócio através do Application Service `ProjetoAS`, interceptando os eventos de lifecycle do jCompany (`antesPersistencia`, `antesExclusao`).
-   - Bloqueios transacionais de exclusão para projetos nos estados Início, Em Andamento e Encerrado.
-   
-2. **Motor de Risco (`CalculadoraRiscoProjeto`)**
-   - Separação de conceitos em Padrões de Projeto (Strategy/Calculation Engine).
-   - Criação de Domain Objects imutáveis (`DadosRiscoProjeto`) para garantir que DTOs sejam _Thread-Safe_.
-   - Abstração da lógica temporal usando estritamente `java.util.Calendar` (limitação explícita do ambiente sem Java 8).
+## Como Subir
 
-3. **Integração de Membros (Anti-Corruption Layer e Espelho Local)**
-   - Integração com uma "API Legada Externa" de membros controlada através do `MembroRestGateway` e seu contrato `MembroGateway`.
-   - Política restrita e assíncrona: membros consultados de fora são espelhados localmente (`MembroEntity`) para a tabela `MEMBRO`, sendo utilizados puramente em modo _Read-Only_ para amarração (relational mapping) de Projetos.
-   
-4. **Resumo do Portfólio (APIs REST)**
-   - Abertura de APIs legadas expondo endpoints via JAX-RS mapeadas pelo `web.xml` (segurança reforçada).
-   - Cálculos nativos no PostgreSQL extraindo contagem, orçamento, media temporal em dias dos projetos encerrados e número de membros únicos envolvidos, devolvendo tudo em um payload simplificado (DTO `PortfolioResumoDTO`).
-   - `ExceptionMappers` para retornar códigos HTTP adequados caso a API falhe (ex. HTTP 404 e 503).
+Na raiz deste repositorio:
 
-5. **Ajuste Visões e Segurança (XHTML / `web.xml`)**
-   - Criação das roles `ADMIN`, `GESTOR`, `USUARIO`.
-   - Limitação de recursos REST para somente leitura e escrita.
-   - Refatoração total do `<plcf:tabela>` (que causa crashes silenciosos ao deletar) para `<plcf:iteracao>`.
-   
-6. **Qualidade e Testes Unitários**
-   - Validações configuradas usando JUnit 4.
-   - Configuração de rastreabilidade (JaCoCo) nos módulos de núcleo e comuns (Exigindo mais de 70%).
-   - Verificações de borda rigorosas de negócio.
+```bash
+mvn clean package -Dmaven.test.skip=true -f "Code Group/Ibrowse/Jcompany/webprojetos/projeto-pom.xml"
+cd "Code Group/docker"
+docker compose up -d --force-recreate
+```
 
-## Decisões Técnicas de Contorno de Legado (Limitações Assumidas)
-- **`@Version` Herdado:** Para evitar o crash nativo do Hibernate 3 + jCompany em entidades com herança, os campos `VS_VERSAO` de concorrência otimista não foram redeclarados. O `AppBaseEntity` dita as regras.
-- **Coleções Master-Detail:** Devido à quebra nativa, toda manutenção de `ProjetoMembro` feita pelas telas migrou de Table UI elements para Iteration Layouts + Bootstrap Grid, permitindo o correto binding das exclusões pontuais.
-- **Transação:** Todos os blocos transacionais não geridos por hooks do AS são controlados usando explicitamente a anotação padrão `@PlcTransacaoGravacao`.
-- **Cálculo de Média de Tempo:** Foi padronizada em "Dias de Duração Média", porque uma regra baseada em "Média de meses completos" para projetos legados produz flutuações e indefinições bizarras durante anos bissextos. Usamos os dias contados por milissegundos divididos.
+O compose sobe:
 
-## Execução
+- `jcompany-db`: Oracle XE 11g em `localhost:1521`.
+- `jcompany-tomcat`: Tomcat 7 em `localhost:8080`.
+- `jcompany-membro-mock`: WireMock em `localhost:8081`.
 
-1. Execute o script PostgreSQL em `src/main/database/001_schema_postgresql.sql`.
-2. Garanta a criação das Sequences corretas.
-3. Inicie o servidor JBOSS/Tomcat no perfil de Desenvolvimento.
-4. Execute Maven `clean install` para verificar os testes e validações JaCoCo.
+O WAR montado no Tomcat e:
 
----
+```text
+Code Group/Ibrowse/Jcompany/webprojetos/target/webprojetos-1.0.war
+```
 
-### Equipe responsável: 
-Desafio implementado via Pair-Programming automatizado (Assistente AI & Desenvolvedor) - 2026.
+## Banco
+
+O ambiente funcional atual usa Oracle XE, schema `DB_CONTABILIDADE`.
+
+Scripts versionados:
+
+- `webprojetos_modelo/src/main/database/001_webprojetos_projetos_oracle.sql`
+- `webprojetos_modelo/src/main/database/003_membro_id_externo_oracle.sql`
+- `webprojetos_modelo/src/main/database/001_schema_postgresql.sql` permanece como referencia de portabilidade, nao como ambiente validado atual.
+
+A migration `003_membro_id_externo_oracle.sql` adiciona a coluna `MEMBRO.ID_EXTERNO`, necessaria para sincronizar membros vindos da API mock.
+
+## REST
+
+Decisao atual: usar resources JAX-RS manuais registrados no `web.xml`, nao controladores automaticos `@SPlcControle`.
+
+Endpoints validados:
+
+```text
+GET  /webprojetos/soa/app/ping       -> 200
+GET  /webprojetos/soa/app/portfolio  -> 200
+GET  /webprojetos/soa/membro         -> 200
+GET  /webprojetos/soa/membro/1       -> 200
+GET  /webprojetos/soa/membro/999     -> 404
+POST /webprojetos/soa/membro         -> 201
+```
+
+Mock externo:
+
+```text
+GET  http://localhost:8081/membros
+GET  http://localhost:8081/membros/1
+GET  http://localhost:8081/membros/2
+POST http://localhost:8081/membros
+```
+
+O Tomcat acessa o mock via rede Docker por:
+
+```text
+http://membro-mock:8080
+```
+
+## Compatibilidade Legada
+
+O jCompany 5.5.6 espera APIs antigas do Hibernate. Para o REST acessar a fachada do jCompany no Tomcat, o WAR foi alinhado com:
+
+- `hibernate-core:3.3.0.SP1`
+- `hibernate-annotations:3.2.0.ga`
+- `hibernate-commons-annotations:3.0.0.ga`
+- `resteasy-jaxrs:2.3.6.Final`
+- `jaxrs-api:2.3.6.Final`
+
+Nao trocar essas versoes sem retestar login, tela JSF e endpoints REST.
+
+## Validacao Rapida
+
+```bash
+curl -i http://localhost:8080/webprojetos/soa/app/ping
+curl -i http://localhost:8080/webprojetos/soa/app/portfolio
+curl -i http://localhost:8080/webprojetos/soa/membro
+curl -i http://localhost:8080/webprojetos/soa/membro/1
+curl -i http://localhost:8080/webprojetos/soa/membro/999
+```
+
+Para validar tela protegida, acesse `http://localhost:8080/webprojetos/` e entre com `admin/admin`.

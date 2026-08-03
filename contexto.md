@@ -524,3 +524,46 @@ Ele define a modelagem prevista:
 10. Reiniciar `jcompany-tomcat`.
 11. Validar tela em `/webprojetos/f/n/projetosmdt`.
 12. Validar gravacao no Oracle quando a mudanca afetar persistencia.
+
+## Atualizacao REST - 2026-08-03
+
+Estado validado:
+
+- servidor de execucao: Tomcat 7 com Java 8;
+- banco atual: Oracle XE 11g no container `jcompany-db`;
+- mock externo de membros: WireMock no container `jcompany-membro-mock`;
+- aplicacao: `http://localhost:8080/webprojetos/`;
+- mock local: `http://localhost:8081/membros`;
+- URL interna usada pelo Tomcat: `http://membro-mock:8080`.
+
+Comando de build/deploy:
+
+```bash
+mvn clean package -Dmaven.test.skip=true -f "Code Group/Ibrowse/Jcompany/webprojetos/projeto-pom.xml"
+cd "Code Group/docker"
+docker compose up -d --force-recreate
+```
+
+Endpoints REST validados:
+
+```text
+GET  /webprojetos/soa/app/ping       -> 200
+GET  /webprojetos/soa/app/portfolio  -> 200
+GET  /webprojetos/soa/membro         -> 200
+GET  /webprojetos/soa/membro/1       -> 200
+GET  /webprojetos/soa/membro/999     -> 404
+POST /webprojetos/soa/membro         -> 201
+```
+
+Decisao tecnica vigente:
+
+- nao usar `@SPlcControle` para REST nesta entrega;
+- usar resources JAX-RS manuais (`AppResource`, `MembroResource`) registrados no `web.xml`;
+- manter `PlcMasterFilter` mapeado tambem para `/soa/*`;
+- manter Hibernate alinhado a versao antiga esperada pelo jCompany 5.5.6.
+
+Migration aplicada no Oracle em execucao:
+
+- `Code Group/Ibrowse/Jcompany/webprojetos_modelo/src/main/database/003_membro_id_externo_oracle.sql`
+
+Ela adiciona `MEMBRO.ID_EXTERNO` e `UK_MEMBRO_ID_EXTERNO`, necessarios para o espelho local da API mock.
