@@ -1,0 +1,104 @@
+openapi: 3.0.3
+info:
+  title: Desafio WebProjetos API (jCompany 6 Legado)
+  description: |
+    API RESTful do sistema de Gestão de Projetos e Membros, baseada na infraestrutura legada do framework jCompany 6 (JAX-RS / RESTEasy 2.x).
+    Esta documentação cobre os endpoints gerados automaticamente pelo mecanismo `@SPlcControle` e expostos sob o interceptador do jCompany.
+  version: 1.0.0
+servers:
+  - url: /webprojetos/soa/service
+    description: Contexto local
+paths:
+  /projetos:
+    get:
+      summary: Lista todos os projetos (Paginação legada aplicável)
+      operationId: listarProjetos
+      responses:
+        '200':
+          description: Sucesso
+    post:
+      summary: Cria um novo projeto
+      operationId: criarProjeto
+      responses:
+        '201':
+          description: Projeto criado com sucesso
+        '400':
+          description: Erro de validação (ex: regras do risco, status inicial diferente de EM_ANALISE)
+  /projetos/{id}:
+    get:
+      summary: Busca projeto pelo ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Sucesso
+        '404':
+          description: Projeto não encontrado
+    put:
+      summary: Atualiza um projeto (Máquina de status, recálculo de risco)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Projeto atualizado
+        '400':
+          description: Erro de validação de negócio
+    delete:
+      summary: Exclui logicamente um projeto
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Projeto excluído (Status alterado ou indisponibilizado)
+        '400':
+          description: Exclusão negada (Projeto Iniciado, Em Andamento ou Encerrado)
+  /membro:
+    get:
+      summary: Lista todos os membros
+      description: Integra com a API externa e sincroniza o espelho local.
+      responses:
+        '200':
+          description: Sucesso
+        '503':
+          description: API externa indisponível
+    post:
+      summary: Cria membro na API externa e espelha localmente
+      responses:
+        '201':
+          description: Sucesso
+        '503':
+          description: Erro de integração
+  /membro/{idExterno}:
+    get:
+      summary: Busca membro pelo ID externo
+      parameters:
+        - name: idExterno
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Sucesso
+        '404':
+          description: Membro não encontrado na API externa
+        '503':
+          description: API externa indisponível
+  /portfolio:
+    get:
+      summary: Resumo gerencial do Portfólio de projetos
+      responses:
+        '200':
+          description: Retorna quantidades, orçamento total por status e a média de dias dos projetos encerrados.
