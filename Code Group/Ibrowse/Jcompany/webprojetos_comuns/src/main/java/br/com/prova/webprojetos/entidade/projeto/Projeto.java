@@ -4,6 +4,9 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.EnumType;
@@ -35,10 +38,14 @@ public abstract class Projeto extends AppBaseEntity {
 	@Column(name = "OID_PROJETO", nullable = false, length = 9)
 	private Long id;
 
+	@NotNull
+	@Size(max = 120)
 	@Column(name = "NM_PROJETO", nullable = false, length = 120)
 	private String nome;
 
-	@Column(name = "DS_PROJETO", nullable = true, length = 4000)
+	@NotNull
+	@Size(max = 4000)
+	@Column(name = "DS_PROJETO", nullable = false, length = 4000)
 	private String descricao;
 
 	@Temporal(TemporalType.TIMESTAMP)
@@ -56,21 +63,23 @@ public abstract class Projeto extends AppBaseEntity {
 	@Column(name = "VR_ORCAMENTO_TOTAL", nullable = true, length = 15, precision = 15, scale = 2)
 	private BigDecimal orcamentoTotal;
 
+	@NotNull
 	@Enumerated(EnumType.STRING)
 	@Column(name = "TP_STATUS", nullable = false, length = 30)
 	private StatusProjeto status = StatusProjeto.EM_ANALISE;
 
+	@NotNull
 	@Enumerated(EnumType.STRING)
 	@Column(name = "TP_RISCO", nullable = false, length = 30)
-	private RiscoProjeto risco = RiscoProjeto.NAO_AVALIADO;
+	private RiscoProjeto risco;
 
 	@Valid
 	@ManyToOne(targetEntity = MembroEntity.class, fetch = FetchType.LAZY)
 	@JoinColumn(name = "OID_GERENTE", referencedColumnName = "OID_MEMBRO", nullable = true)
 	private MembroEntity gerenteResponsavel;
 
+	@Valid
 	@OneToMany(targetEntity = ProjetoMembroEntity.class, fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "projeto")
-	@JoinColumn(name = "OID_PROJETO")
 	private List<ProjetoMembro> membros;
 
 	public Long getId() {
