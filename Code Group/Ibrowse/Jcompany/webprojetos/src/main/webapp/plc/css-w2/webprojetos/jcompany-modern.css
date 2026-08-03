@@ -362,7 +362,7 @@ div.plc-corpo textarea {
 	width: 100%;
 }
 
-.webprojetos-form-section .row > [class*="col-"] span:not(.af_outputLabel) {
+.webprojetos-form-section .row > [class*="col-"] span:not(.af_outputLabel):not([id^="vinculado-"]):not(.plc-botao):not(.ico) {
 	display: block !important;
 	float: none !important;
 	line-height: normal !important;
@@ -613,6 +613,11 @@ div.plc-rodape-classico {
 	line-height: normal !important;
 	margin: 0 !important;
 	padding: 0 !important;
+	width: 100% !important;
+}
+
+.webprojetos-form-section .row > [class*="col-"] .webprojetos-vinculado-field span[id^="vinculado-"] {
+	display: inline-flex !important;
 	width: 100% !important;
 }
 
