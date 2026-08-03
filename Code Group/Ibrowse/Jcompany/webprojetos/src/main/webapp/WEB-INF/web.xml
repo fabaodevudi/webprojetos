@@ -77,22 +77,14 @@
  </context-param>
  
  
- <!-- Parametros para auto complete e rest - comentados para Tomcat
-   <context-param>
-      <param-name>resteasy.scan</param-name>
-      <param-value>true</param-value>
-   </context-param>
-   <context-param>
-      <param-name>resteasy.resource.method-interceptors</param-name>
-      <param-value>
-         org.jboss.resteasy.core.ResourceMethodSecurityInterceptor
-      </param-value>
-   </context-param>   
-   <context-param>
-      <param-name>resteasy.servlet.mapping.prefix</param-name>
-      <param-value>/soa</param-value>
-   </context-param>
- -->
+	 <context-param>
+	  <param-name>resteasy.servlet.mapping.prefix</param-name>
+	  <param-value>/soa</param-value>
+	 </context-param>
+	 <context-param>
+	  <param-name>resteasy.resources</param-name>
+	  <param-value>br.com.prova.webprojetos.rest.AppResource</param-value>
+	 </context-param>
 
  <context-param>
   <param-name>org.jboss.seam.core.init.debug</param-name>
@@ -201,6 +193,10 @@
   <url-pattern>/plcjsecurity.auto.cadastro.do</url-pattern>
  </filter-mapping> 
  <filter-mapping>
+  <filter-name>PlcMasterFilter</filter-name>
+  <url-pattern>/soa/*</url-pattern>
+ </filter-mapping>
+ <filter-mapping>
   <filter-name>PlcTrinidadFilter</filter-name>
   <servlet-name>FacesServlet</servlet-name>
  </filter-mapping>
@@ -222,18 +218,14 @@
   <listener-class>org.jboss.seam.servlet.SeamListener</listener-class>
  </listener>
  
-  <!-- Parametros para auto complete e rest -->
-
-    <!--
- 	<listener>
-      <listener-class>org.jboss.resteasy.plugins.server.servlet.ResteasyBootstrap</listener-class>
-    </listener>
-   
-    <servlet>
-      <servlet-name>Resteasy</servlet-name>
-      <servlet-class>org.jboss.resteasy.plugins.server.servlet.HttpServletDispatcher</servlet-class>
-    </servlet>
-    -->
+	 <listener>
+	  <listener-class>org.jboss.resteasy.plugins.server.servlet.ResteasyBootstrap</listener-class>
+	 </listener>
+	   
+	 <servlet>
+	  <servlet-name>Resteasy</servlet-name>
+	  <servlet-class>org.jboss.resteasy.plugins.server.servlet.HttpServletDispatcher</servlet-class>
+	 </servlet>
 
  <servlet>
   <servlet-name>FacesServlet</servlet-name>
@@ -281,13 +273,10 @@
   <url-pattern>/d/*</url-pattern>
  </servlet-mapping>
    
- <!-- Resteasy servlet-mapping comentado para Tomcat -->
- <!--
-   <servlet-mapping>
-      <servlet-name>Resteasy</servlet-name>
-      <url-pattern>/soa/*</url-pattern>
-   </servlet-mapping>
- -->
+	 <servlet-mapping>
+	  <servlet-name>Resteasy</servlet-name>
+	  <url-pattern>/soa/*</url-pattern>
+	 </servlet-mapping>
 
  <servlet-mapping>
 	<servlet-name>PlcExportacaoJsfServlet</servlet-name>
