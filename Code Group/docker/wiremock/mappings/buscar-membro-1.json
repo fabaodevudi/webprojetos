@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/membros/1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=UTF-8"
+    },
+    "jsonBody": {
+      "id": 1,
+      "nome": "Ana Silva",
+      "email": "ana.silva@example.com"
+    }
+  }
+}

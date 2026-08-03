@@ -87,7 +87,7 @@
 	 </context-param>
 	 <context-param>
 	  <param-name>membro.api.urlBase</param-name>
-	  <param-value></param-value>
+	  <param-value>http://membro-mock:8080</param-value>
 	 </context-param>
 
  <context-param>

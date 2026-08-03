@@ -23,6 +23,15 @@ services:
       - ../Ibrowse/Jcompany/webprojetos/target/webprojetos-1.0.war:/usr/local/tomcat/webapps/webprojetos.war
     depends_on:
       - db
+      - membro-mock
+
+  membro-mock:
+    image: wiremock/wiremock:3.6.0
+    container_name: jcompany-membro-mock
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./wiremock:/home/wiremock
 
 volumes:
   oracledata:
