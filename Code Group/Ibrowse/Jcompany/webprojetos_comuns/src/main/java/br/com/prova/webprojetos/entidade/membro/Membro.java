@@ -30,6 +30,9 @@ public abstract class Membro extends AppBaseEntity {
 	@Column(name = "DS_EMAIL", nullable = true, length = 160)
 	private String email;
 
+	@Column(name = "ID_EXTERNO", nullable = true)
+	private Long idExterno;
+
 	@Enumerated(EnumType.STRING)
 	@Column(name = "TP_ATRIBUICAO", nullable = false, length = 30)
 	private AtribuicaoMembro atribuicao = AtribuicaoMembro.ANALISTA;
@@ -60,6 +63,14 @@ public abstract class Membro extends AppBaseEntity {
 
 	public void setEmail(String email) {
 		this.email = email;
+	}
+
+	public Long getIdExterno() {
+		return idExterno;
+	}
+
+	public void setIdExterno(Long idExterno) {
+		this.idExterno = idExterno;
 	}
 
 	public AtribuicaoMembro getAtribuicao() {

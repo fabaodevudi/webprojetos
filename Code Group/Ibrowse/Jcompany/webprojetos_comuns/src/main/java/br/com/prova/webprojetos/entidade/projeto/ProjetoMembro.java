@@ -42,16 +42,14 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 	private MembroEntity membro;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "TP_ATRIBUICAO", nullable = false, length = 30)
-	private AtribuicaoMembro atribuicao = AtribuicaoMembro.ANALISTA;
+	@Column(name = "TP_PAPEL", nullable = false, length = 20)
+	private PapelMembroProjeto papel;
 
 	@Temporal(TemporalType.TIMESTAMP)
 	@Column(name = "DT_ENTRADA", nullable = true, length = 11)
 	private Date dataEntrada;
 
-	@Temporal(TemporalType.TIMESTAMP)
-	@Column(name = "DT_SAIDA", nullable = true, length = 11)
-	private Date dataSaida;
+
 
 	public Long getId() {
 		return id;
@@ -77,12 +75,12 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 		this.membro = membro;
 	}
 
-	public AtribuicaoMembro getAtribuicao() {
-		return atribuicao;
+	public PapelMembroProjeto getPapel() {
+		return papel;
 	}
 
-	public void setAtribuicao(AtribuicaoMembro atribuicao) {
-		this.atribuicao = atribuicao;
+	public void setPapel(PapelMembroProjeto papel) {
+		this.papel = papel;
 	}
 
 	public Date getDataEntrada() {
@@ -93,11 +91,5 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 		this.dataEntrada = dataEntrada;
 	}
 
-	public Date getDataSaida() {
-		return dataSaida;
-	}
 
-	public void setDataSaida(Date dataSaida) {
-		this.dataSaida = dataSaida;
-	}
 }
