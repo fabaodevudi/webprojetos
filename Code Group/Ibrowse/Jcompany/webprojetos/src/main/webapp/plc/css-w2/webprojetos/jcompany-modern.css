@@ -710,7 +710,9 @@ div.plc-rodape-classico {
 	align-items: end !important;
 	display: grid !important;
 	gap: 16px !important;
-	grid-template-columns: minmax(360px, 1fr) minmax(220px, 320px) 42px;
+	grid-template-columns: minmax(420px, 680px) minmax(220px, 320px) 42px;
+	justify-content: start;
+	max-width: 1080px;
 }
 
 .webprojetos-member-row > [class*="col-"] {
