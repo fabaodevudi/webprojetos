@@ -19,7 +19,8 @@
 		com.powerlogic.jcompany.dominio.tipo.PlcSimNao.class,
 		br.com.prova.webprojetos.entidade.projeto.StatusProjeto.class,
 		br.com.prova.webprojetos.entidade.projeto.RiscoProjeto.class,
-		br.com.prova.webprojetos.entidade.projeto.AtribuicaoMembro.class
+		br.com.prova.webprojetos.entidade.projeto.AtribuicaoMembro.class,
+		br.com.prova.webprojetos.entidade.projeto.PapelMembroProjeto.class
 	},
 	classesLookup = {}
 )

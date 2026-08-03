@@ -1,20 +1,13 @@
 package br.com.prova.webprojetos.entidade.projeto;
 
 public enum StatusProjeto {
-	EM_ANALISE("Em analise"),
-	PLANEJADO("Planejado"),
-	EM_ANDAMENTO("Em andamento"),
-	SUSPENSO("Suspenso"),
-	CONCLUIDO("Concluido"),
-	CANCELADO("Cancelado");
+    EM_ANALISE,
+    INICIADO,
+    ENCERRADO;
 
-	private final String descricao;
-
-	StatusProjeto(String descricao) {
-		this.descricao = descricao;
-	}
-
-	public String getDescricao() {
-		return descricao;
-	}
+    public boolean podeIrPara(StatusProjeto novoStatus) {
+        if (this == EM_ANALISE && novoStatus == INICIADO) return true;
+        if (this == INICIADO && novoStatus == ENCERRADO) return true;
+        return false;
+    }
 }
