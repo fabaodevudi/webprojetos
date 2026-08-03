@@ -604,9 +604,10 @@ div.plc-rodape-classico {
 	width: 100%;
 }
 
+.webprojetos-form-section span[id^="vinculado-"],
 .webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] {
 	align-items: center !important;
-	display: flex !important;
+	display: inline-flex !important;
 	float: none !important;
 	gap: 4px;
 	line-height: normal !important;
@@ -615,6 +616,7 @@ div.plc-rodape-classico {
 	width: 100% !important;
 }
 
+.webprojetos-form-section span[id^="vinculado-"] > input[type="text"],
 .webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] > input[type="text"] {
 	box-sizing: border-box !important;
 	height: 30px !important;
@@ -622,17 +624,20 @@ div.plc-rodape-classico {
 	min-height: 30px !important;
 }
 
+.webprojetos-form-section span[id^="vinculado-"] > input[type="text"]:first-child,
 .webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] > input[type="text"]:first-child {
 	flex: 0 0 62px;
 	width: 62px !important;
 }
 
+.webprojetos-form-section span[id^="vinculado-"] > input[id^="lookup_"],
 .webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] > input[id^="lookup_"] {
 	flex: 1 1 auto;
 	min-width: 0;
 	width: auto !important;
 }
 
+.webprojetos-form-section span[id^="vinculado-"] > span.plc-botao,
 .webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] > span.plc-botao {
 	align-items: center !important;
 	box-sizing: border-box !important;
@@ -651,10 +656,29 @@ div.plc-rodape-classico {
 	width: 38px !important;
 }
 
+.webprojetos-form-section span[id^="vinculado-"] > span.plc-botao .ico,
 .webprojetos-form-section .webprojetos-vinculado-field span[id^="vinculado-"] > span.plc-botao .ico {
 	display: inline-block !important;
 	float: none !important;
 	margin: 0 !important;
+}
+
+.webprojetos-selection-filters {
+	display: grid !important;
+	gap: 14px 16px !important;
+	grid-template-columns: minmax(88px, 0.42fr) minmax(190px, 1fr);
+}
+
+.webprojetos-selection-filters > [class*="col-"] {
+	max-width: none !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	width: auto !important;
+}
+
+.webprojetos-selection-filters > [class*="col-"]:nth-child(3),
+.webprojetos-selection-filters > [class*="col-"]:nth-child(4) {
+	grid-column: span 2;
 }
 
 .webprojetos-selection-table {
@@ -706,5 +730,13 @@ div.plc-rodape-classico {
 
 	.webprojetos-field-wide {
 		grid-column: auto;
+	}
+
+	.webprojetos-selection-filters {
+		grid-template-columns: 1fr !important;
+	}
+
+	.webprojetos-selection-filters > [class*="col-"] {
+		grid-column: auto !important;
 	}
 }

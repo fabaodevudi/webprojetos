@@ -11,20 +11,20 @@
 	<ui:composition>
 		<div class="webprojetos-form-section">
 			<div class="webprojetos-section-title">Filtros</div>
-			<div class="row g-3 align-items-start webprojetos-form-row">
-				<div class="col-12 col-sm-6 col-lg-2">
+			<div class="row g-3 align-items-start webprojetos-form-row webprojetos-selection-filters">
+				<div class="col-12 col-sm-4 col-lg-2 webprojetos-selection-filter-id">
 					<plcf:titulo tituloChave="label.id"/>
 					<plcf:texto id="id" value="#{plcLogicaItens.argumentos.id.valor}" tamanho="10" tamanhoMaximo="19" formato="numerico" ajudaChave="ajuda.id"/>
 				</div>
-				<div class="col-12 col-sm-6 col-lg-4">
+				<div class="col-12 col-sm-8 col-lg-4">
 					<plcf:titulo tituloChave="label.nome"/>
 					<plcf:texto id="nome" value="#{plcLogicaItens.argumentos.nome.valor}" tamanho="40" tamanhoMaximo="120" ajudaChave="ajuda.nome"/>
 				</div>
-				<div class="col-12 col-sm-6 col-lg-4">
+				<div class="col-12 col-sm-8 col-lg-4">
 					<plcf:titulo tituloChave="label.email"/>
 					<plcf:texto id="email" value="#{plcLogicaItens.argumentos.email.valor}" tamanho="40" tamanhoMaximo="160" ajudaChave="ajuda.email"/>
 				</div>
-				<div class="col-12 col-sm-6 col-lg-2">
+				<div class="col-12 col-sm-4 col-lg-2">
 					<plcf:titulo tituloChave="label.atribuicao"/>
 					<plcf:comboEstatico id="atribuicao" value="#{plcLogicaItens.argumentos.atribuicao.valor}" dominio="AtribuicaoMembro" exibeBranco="S" ajudaChave="ajuda.atribuicao"/>
 				</div>
