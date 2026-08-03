@@ -1,0 +1,13 @@
+<configuracoes>
+  <host>localhost</host>
+  <port>8080</port>
+  <protocolo>http</protocolo>
+  <tipoLogin>GLOBAL</tipoLogin>
+  <usuario>admin</usuario>
+  <senha>senha</senha>  
+  <path>webprojetos</path>
+  <navegador>
+    <tipo>FIREFOX</tipo>
+    <!-- caminhoNavegador>/usr/lib/firefox/firefox-bin</caminhoNavegador-->
+  </navegador>
+</configuracoes>

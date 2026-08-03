@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:fn="http://java.sun.com/jsf/functions"
+	xmlns:plcf="http://www.powerlogic.com.br/plcf"
+	xmlns:tr="http://myfaces.apache.org/trinidad"
+	xmlns:trh="http://myfaces.apache.org/trinidad/html">
+<head>
+    <link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/jquery/ui/themes/ui.all.css" type="text/css" charset="UTF-8" />
+    <link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/itunes/jquery/jquery-ui-1.7.custom.css" type="text/css" charset="UTF-8" />	
+    <link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/plc.geral.css" type="text/css" charset="UTF-8" />
+</head>
+<style type="text/css">
+	div.plc-topo, div.plc-topo-classico {
+		float: left;
+		width: 100%;
+		height: 60px;
+		position: relative;
+	}
+</style>
+
+<body>
+	<ui:composition>		
+			<f:loadBundle basename="ApplicationResources" var="msg" />	
+					<div id="nomeAplicacao" class="plc-topo-aplicacao">
+						<a href="#{request.contextPath}" class="webprojetos-brand">
+							<i class="bi bi-kanban"></i>
+							<span>WebProjetos</span>
+						</a>
+					</div>
+					
+					<div id="plc-topo-menu" class="plc-topo-menu">
+					
+					<div id="tituloPagina" class="plc-topo-titulo">
+						<ui:insert name="plc-titulo"><label jsfc="plcf:titulo" inlineStyle="font-size:30px; color: white; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;" tituloChave="#{plcAliasPrefixoAction}.titulo" ></label></ui:insert>
+						<br></br>
+						<br></br>
+						<ui:insert name="plc-titulo4"><label jsfc="plcf:titulo" inlineStyle="color: white; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;" value=" Usu&#225;rio: #{sessionScope.USER_INFO['loginUsuario']} - #{sessionScope.loginNome} |">usuario</label></ui:insert>
+						<ui:insert name="plc-titulo5"><label jsfc="plcf:titulo" inlineStyle="color: white; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;" value=" Vers&#227;o: ${initParam['versaoAplicacao']}">usuario</label></ui:insert>
+					</div>
+				
+					<c:if test="${metadados['parcialAjaxUsa'] == 'S'}">
+						<script type="text/javascript">
+							document.title = "#{msg[plcAliasPrefixoAction.replace('/','').concat('.titulo')]}";
+						</script>
+					</c:if>		
+					
+					<div id="nomeAplicacao2" class="plc-topo-aplicacao plc-topo-aplicacao-secundaria">
+						<a href="#{request.contextPath}" class="webprojetos-brand webprojetos-brand-small">
+							<i class="bi bi-grid-1x2"></i>
+							<span>WebProjetos</span>
+						</a>
+					</div>
+					
+					<div style="display: inline;">
+						<div class="plc-topo-menu-item" >
+							<a href="#{request.contextPath}" id="plc-topo-menu-link2" class="ico iHome" title="#{jCompanyResources['jcompany.rodape.home']}" >Home</a>
+						</div>						
+						<div class="plc-topo-menu-item" >
+							<a href="#" onclick="jQuery('#plc-acao-desconecta').click();" id="plc-topo-menu-link1" class="ico iDesconectar" title="#{jCompanyResources['jcompany.evt.desconectar']}" >Desconectar</a>
+						</div>	
+					</div>
+				  </div>		
+		
+	</ui:composition>	
+	
+</body>
+</html>

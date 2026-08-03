@@ -1,0 +1,23 @@
+<!DOCTYPE aspectwerkz PUBLIC
+    "-//AspectWerkz//DTD//EN"
+    "http://aspectwerkz.codehaus.org/dtd/aspectwerkz.dtd">
+
+<aspectwerkz>
+    <system id="webapp">
+        <aspect class="com.powerlogic.jcompany.comuns.aop.PlcAspect" name="plcaspect">
+
+	    	<pointcut name="allClasses" expression="
+	    					(execution(!private * br.com.prova.webprojetos..*.*(..))
+							OR execution(!private * com.powerlogic.jcompany..*.*(..)))
+	    					AND !within(com.powerlogic.jcompany.comuns.aop..*)
+	    					AND !within(com.powerlogic.jcompany.comuns.helper..*)
+	    					AND !within(com.powerlogic.jcompany.comuns.profiling..*)
+	    					AND !execution(public void com.powerlogic.jcompany.controle.jsf.seam.bundle.PlcResourceBundle.setBundleNamesJcompany())
+	    					AND !execution(public void com.powerlogic.jcompany.controle.jsf.PlcDominiosLookupService.transfereDeCacheParaMapa())
+	    					AND !execution(public void com.powerlogic.jcompany.controle.jsf.PlcStartupConfigurator.inicio())
+	    					"/>	    	
+         	<advice name="trace" type="around" bind-to="allClasses"/>
+	    	
+        </aspect>
+    </system>
+</aspectwerkz>

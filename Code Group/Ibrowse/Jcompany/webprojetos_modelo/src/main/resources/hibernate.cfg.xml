@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="show_sql">true</property>
+        <property name="jdbc.use_streams_for_binary">true</property>
+        <property name="query.substitutions">true 1, false 0, yes 'S', no 'N'</property>
+        <property name="connection.driver_class">oracle.jdbc.OracleDriver</property>
+        <property name="connection.pool_size">1</property>  
+        <property name="connection.datasource">java:comp/env/jdbc/webprojetos</property>      
+        <property name="connection.provider_class">com.powerlogic.jcompany.persistencia.hibernate.PlcConnectionProvider</property>     
+        <property name="cache.provider_class">org.hibernate.cache.NoCacheProvider</property>   
+        <property name="current_session_context_class">thread</property>               
+        <property name="statement_cache.size">0</property> 
+        <property name="jdbc.batch_size">0</property>
+        <property name="connection.charSet">utf-8</property>
+        <property name="hibernate.max_fetch_depth">2</property>
+        <property name="use_outer_join">true</property>
+        <property name="dialect">org.hibernate.dialect.Oracle10gDialect</property>
+        <property name="hibernate.default_schema">db_contabilidade</property> 
+     	<property name="format_sql">true</property>
+
+     	<property name="plc.manyToOneLazyOtimiza">S</property>
+     	<property name="plc.updateOtimiza">S</property>
+    	<property name="plc.autoDetectDialect">S</property>
+     	<property name="plc.auditoriaRigida">S</property>
+		
+		<mapping class="br.com.prova.webprojetos.entidade.postgre.SegUsuarioEntity"/>
+		<mapping class="br.com.prova.webprojetos.entidade.membro.MembroEntity"/>
+		<mapping class="br.com.prova.webprojetos.entidade.projeto.ProjetoEntity"/>
+		<mapping class="br.com.prova.webprojetos.entidade.projeto.ProjetoMembroEntity"/>
+	</session-factory>
+</hibernate-configuration>

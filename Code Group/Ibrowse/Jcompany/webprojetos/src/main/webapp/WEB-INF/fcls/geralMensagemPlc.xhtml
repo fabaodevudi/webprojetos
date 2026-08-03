@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> 
+<ui:composition xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:plcf="http://www.powerlogic.com.br/plcf"
+	xmlns:tr="http://myfaces.apache.org/trinidad"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:trh="http://myfaces.apache.org/trinidad/html">
+	<div>
+	<tr:iterator value="#{plcComponenteVisual.listaCores}" var="itemCor" varStatus="status" rows="0" >
+
+		<c:set var="requestCor" value="#{not empty itemCor[1] and not empty requestScope[itemCor[1]]}"/>
+
+		<tr:group rendered="#{requestCor and itemCor[0] == 'msgVermelho'}">
+			<div class="ui-corner-all plc-msg-erro">
+				<tr:iterator value="#{requestScope[itemCor[1]]}" var="mensagem" varStatus="statusMensagem" rows="0">
+					<span class="ico iAlertaVermelho"></span> 
+					<p><h:outputText value="#{mensagem}" escape="false"/></p>
+				</tr:iterator>
+			</div>						
+		</tr:group>
+		<tr:group rendered="#{requestCor and itemCor[0] == 'msgAzul'}">
+			<div class="ui-corner-all plc-msg-ok">
+				<tr:iterator value="#{requestScope[itemCor[1]]}" var="mensagem" varStatus="statusMensagem" rows="0">
+					<span class="ico iAlertaSucesso"></span> 
+					<p><h:outputText value="#{mensagem}" escape="false"/></p>
+				</tr:iterator>
+			</div>						
+		</tr:group>
+		<tr:group rendered="#{requestCor and itemCor[0] == 'msgAmarelo'}">
+			<div class="ui-corner-all plc-msg-advertencia">
+				<tr:iterator value="#{requestScope[itemCor[1]]}" var="mensagem" varStatus="statusMensagem" rows="0">
+					<span class="ico iAlerta"></span> 
+					<p><h:outputText value="#{mensagem}" escape="false"/></p>
+				</tr:iterator>
+			</div>						
+		</tr:group>
+		<tr:group rendered="#{requestCor and itemCor[0] == 'msgVerde'}">
+			<div class="ui-corner-all plc-msg-livre">
+				<tr:iterator value="#{requestScope[itemCor[1]]}" var="mensagem" varStatus="statusMensagem" rows="0">
+					<span class="ico iAlertaSucesso"></span> 
+					<p><h:outputText value="#{mensagem}" escape="false"/></p>
+				</tr:iterator>
+			</div>						
+		</tr:group>
+
+	</tr:iterator>
+	</div>
+</ui:composition>

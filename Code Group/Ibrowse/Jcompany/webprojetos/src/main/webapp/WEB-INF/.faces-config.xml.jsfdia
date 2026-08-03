@@ -1,0 +1,740 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PROCESS model-entity="JSFProcess">
+ <PROCESS-ITEM NAME="rules:#*" PATH="/*" SHAPE="32,17,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#*:0" NAME="item" PATH="/*" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT
+    ID="logout::#fcls#public#loginDesconectaPlc.xhtml" NAME="output"
+    PATH="/fcls/public/loginDesconectaPlc.xhtml"
+    TARGET="rules:#fcls#public#loginDesconectaPlc.xhtml" TITLE="logout" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#fcls#public#loginDesconectaPlc.xhtml"
+  PATH="/fcls/public/loginDesconectaPlc.xhtml" SHAPE="240,33,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#acoestab" PATH="/n/acoestab"
+  SHAPE="32,481,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#acoestab:0" NAME="item" PATH="/n/acoestab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#acoestab" NAME="output"
+    PATH="/n/acoestab" TARGET="rules:#n#acoestab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#acoessel" PATH="/n/acoessel"
+  SHAPE="32,129,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#acoessel:0" NAME="item" PATH="/n/acoessel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#acoessel" NAME="output"
+    PATH="/n/acoessel" TARGET="rules:#n#acoessel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#acoesman" NAME="output1"
+    PATH="/n/acoesman" TARGET="rules:#n#acoesman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#acoesman" NAME="output2"
+    PATH="/n/acoesman" TARGET="rules:#n#acoesman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#tiposdocumentostab"
+  PATH="/n/tiposdocumentostab" SHAPE="240,497,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#tiposdocumentostab:0" NAME="item"
+   PATH="/n/tiposdocumentostab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#tiposdocumentostab"
+    NAME="output" PATH="/n/tiposdocumentostab"
+    TARGET="rules:#n#tiposdocumentostab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#tiposdocumentossel"
+  PATH="/n/tiposdocumentossel" SHAPE="32,305,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#tiposdocumentossel:0" NAME="item"
+   PATH="/n/tiposdocumentossel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#tiposdocumentossel"
+    NAME="output" PATH="/n/tiposdocumentossel"
+    TARGET="rules:#n#tiposdocumentossel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#tiposdocumentosman" NAME="output1"
+    PATH="/n/tiposdocumentosman" TARGET="rules:#n#tiposdocumentosman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#tiposdocumentosman" NAME="output2"
+    PATH="/n/tiposdocumentosman" TARGET="rules:#n#tiposdocumentosman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#fluxodocumentotab"
+  PATH="/n/fluxodocumentotab" SHAPE="448,481,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#fluxodocumentotab:0" NAME="item"
+   PATH="/n/fluxodocumentotab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#fluxodocumentotab"
+    NAME="output" PATH="/n/fluxodocumentotab"
+    TARGET="rules:#n#fluxodocumentotab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#tramitardocumentostab"
+  PATH="/n/tramitardocumentostab" SHAPE="656,497,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#tramitardocumentostab:0" NAME="item"
+   PATH="/n/tramitardocumentostab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#tramitardocumentostab"
+    NAME="output" PATH="/n/tramitardocumentostab"
+    TARGET="rules:#n#tramitardocumentostab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#tiposdocumentosman"
+  PATH="/n/tiposdocumentosman" SHAPE="272,321,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#acoesman" PATH="/n/acoesman"
+  SHAPE="272,145,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#tramitartab" PATH="/n/tramitartab"
+  SHAPE="32,481,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#tramitartab:0" NAME="item"
+   PATH="/n/tramitartab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#tramitartab" NAME="output"
+    PATH="/n/tramitartab" TARGET="rules:#n#tramitartab"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#usuarioscertificadostab"
+  PATH="/n/usuarioscertificadostab" SHAPE="48,2881,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#usuarioscertificadostab:0" NAME="item"
+   PATH="/n/usuarioscertificadostab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#usuarioscertificadostab"
+    NAME="output" PATH="/n/usuarioscertificadostab"
+    TARGET="rules:#n#usuarioscertificadostab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+  <PROCESS-ITEM ID="rules:#n#usuarioscertificadostab:1" NAME="item1"
+   PATH="/n/usuarioscertificadostab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#usuarioscertificadostab"
+    NAME="output" PATH="/n/usuarioscertificadostab"
+    TARGET="rules:#n#usuarioscertificadostab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#segusuariosel" PATH="/n/segusuariosel"
+  SHAPE="32,481,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#segusuariosel:0" NAME="item"
+   PATH="/n/segusuariosel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#segusuariosel" NAME="output"
+    PATH="/n/segusuariosel" TARGET="rules:#n#segusuariosel"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#segusuarioman" NAME="output1"
+    PATH="/n/segusuarioman" TARGET="rules:#n#segusuarioman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#segusuarioman" NAME="output2"
+    PATH="/n/segusuarioman" TARGET="rules:#n#segusuarioman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#usuariosstatustab"
+  PATH="/n/usuariosstatustab" SHAPE="240,2897,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#usuariosstatustab:0" NAME="item"
+   PATH="/n/usuariosstatustab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#usuariosstatustab"
+    NAME="output" PATH="/n/usuariosstatustab"
+    TARGET="rules:#n#usuariosstatustab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#selecaostatusrequisicaosel"
+  PATH="/n/selecaostatusrequisicaosel" SHAPE="32,657,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#selecaostatusrequisicaosel:0" NAME="item"
+   PATH="/n/selecaostatusrequisicaosel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#selecaostatusrequisicaosel"
+    NAME="output" PATH="/n/selecaostatusrequisicaosel"
+    TARGET="rules:#n#selecaostatusrequisicaosel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#selecaostatusrequisicaoman"
+    NAME="output1" PATH="/n/selecaostatusrequisicaoman"
+    TARGET="rules:#n#selecaostatusrequisicaoman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#selecaostatusrequisicaoman"
+    NAME="output2" PATH="/n/selecaostatusrequisicaoman"
+    TARGET="rules:#n#selecaostatusrequisicaoman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#arquivostab" PATH="/n/arquivostab"
+  SHAPE="448,2881,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#arquivostab:0" NAME="item"
+   PATH="/n/arquivostab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#arquivostab" NAME="output"
+    PATH="/n/arquivostab" TARGET="rules:#n#arquivostab"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#requisicoesexternasmdt"
+  PATH="/n/requisicoesexternasmdt" SHAPE="336,961,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#requisicoesexternasmdt:0" NAME="item"
+   PATH="/n/requisicoesexternasmdt" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#requisicoesexternasmdt"
+    NAME="output" PATH="/n/requisicoesexternasmdt"
+    TARGET="rules:#n#requisicoesexternasmdt" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="abre::#n#requisicoesexternassel"
+    NAME="output1" PATH="/n/requisicoesexternassel"
+    TARGET="rules:#n#requisicoesexternassel" TITLE="abre" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#requisicoesexternassel"
+  PATH="/n/requisicoesexternassel" SHAPE="64,945,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#requisicoesexternassel:0" NAME="item"
+   PATH="/n/requisicoesexternassel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#requisicoesexternassel"
+    NAME="output" PATH="/n/requisicoesexternassel"
+    TARGET="rules:#n#requisicoesexternassel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#requisicoesexternasmdt"
+    NAME="output1" PATH="/n/requisicoesexternasmdt"
+    TARGET="rules:#n#requisicoesexternasmdt" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#requisicoesexternasmdt"
+    NAME="output2" PATH="/n/requisicoesexternasmdt"
+    TARGET="rules:#n#requisicoesexternasmdt" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+  <PROCESS-ITEM ID="rules:#n#requisicoesexternassel:1" NAME="item1"
+   PATH="/n/requisicoesexternassel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#requisicoesexternassel"
+    NAME="output" PATH="/n/requisicoesexternassel"
+    TARGET="rules:#n#requisicoesexternassel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#requisicoesexternasman"
+    NAME="output1" PATH="/n/requisicoesexternasman"
+    TARGET="rules:#n#requisicoesexternasman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#requisicoesexternasman"
+    NAME="output2" PATH="/n/requisicoesexternasman"
+    TARGET="rules:#n#requisicoesexternasman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#controleconveniosel"
+  PATH="/n/controleconveniosel" SHAPE="32,1329,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#controleconveniosel:0" NAME="item"
+   PATH="/n/controleconveniosel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#controleconveniosel"
+    NAME="output" PATH="/n/controleconveniosel"
+    TARGET="rules:#n#controleconveniosel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#controleconvenioman"
+    NAME="output1" PATH="/n/controleconvenioman"
+    TARGET="rules:#n#controleconvenioman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#controleconvenioman" NAME="output2"
+    PATH="/n/controleconvenioman" TARGET="rules:#n#controleconvenioman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#produtoestoquesel"
+  PATH="/n/produtoestoquesel" SHAPE="32,1505,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#produtoestoquesel:0" NAME="item"
+   PATH="/n/produtoestoquesel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#produtoestoquesel"
+    NAME="output" PATH="/n/produtoestoquesel"
+    TARGET="rules:#n#produtoestoquesel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#produtoestoqueman" NAME="output1"
+    PATH="/n/produtoestoqueman" TARGET="rules:#n#produtoestoqueman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#produtoestoqueman" NAME="output2"
+    PATH="/n/produtoestoqueman" TARGET="rules:#n#produtoestoqueman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#bancotesourariasel"
+  PATH="/n/bancotesourariasel" SHAPE="32,1681,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#bancotesourariasel:0" NAME="item"
+   PATH="/n/bancotesourariasel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#bancotesourariasel"
+    NAME="output" PATH="/n/bancotesourariasel"
+    TARGET="rules:#n#bancotesourariasel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#bancotesourariaman" NAME="output1"
+    PATH="/n/bancotesourariaman" TARGET="rules:#n#bancotesourariaman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#bancotesourariaman" NAME="output2"
+    PATH="/n/bancotesourariaman" TARGET="rules:#n#bancotesourariaman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#itensdespesassel"
+  PATH="/n/itensdespesassel" SHAPE="32,1857,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#itensdespesassel:0" NAME="item"
+   PATH="/n/itensdespesassel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#itensdespesassel"
+    NAME="output" PATH="/n/itensdespesassel"
+    TARGET="rules:#n#itensdespesassel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#itensdespesasman" NAME="output1"
+    PATH="/n/itensdespesasman" TARGET="rules:#n#itensdespesasman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#itensdespesasman" NAME="output2"
+    PATH="/n/itensdespesasman" TARGET="rules:#n#itensdespesasman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#pessoacontacorrentefornecedorsel"
+  PATH="/n/pessoacontacorrentefornecedorsel" SHAPE="32,2033,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#pessoacontacorrentefornecedorsel:0"
+   NAME="item" PATH="/n/pessoacontacorrentefornecedorsel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT
+    ID="mesmaPagina::#n#pessoacontacorrentefornecedorsel" NAME="output"
+    PATH="/n/pessoacontacorrentefornecedorsel"
+    TARGET="rules:#n#pessoacontacorrentefornecedorsel"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#pessoacontacorrentefornecedorman"
+    NAME="output1" PATH="/n/pessoacontacorrentefornecedorman"
+    TARGET="rules:#n#pessoacontacorrentefornecedorman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#pessoacontacorrentefornecedorman"
+    NAME="output2" PATH="/n/pessoacontacorrentefornecedorman"
+    TARGET="rules:#n#pessoacontacorrentefornecedorman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#fichadespesauosel"
+  PATH="/n/fichadespesauosel" SHAPE="32,2209,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#fichadespesauosel:0" NAME="item"
+   PATH="/n/fichadespesauosel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#fichadespesauosel"
+    NAME="output" PATH="/n/fichadespesauosel"
+    TARGET="rules:#n#fichadespesauosel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#fichadespesauoman" NAME="output1"
+    PATH="/n/fichadespesauoman" TARGET="rules:#n#fichadespesauoman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#fichadespesauoman" NAME="output2"
+    PATH="/n/fichadespesauoman" TARGET="rules:#n#fichadespesauoman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#manutencoescontratosempsel"
+  PATH="/n/manutencoescontratosempsel" SHAPE="32,2385,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#manutencoescontratosempsel:0" NAME="item"
+   PATH="/n/manutencoescontratosempsel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#manutencoescontratosempsel"
+    NAME="output" PATH="/n/manutencoescontratosempsel"
+    TARGET="rules:#n#manutencoescontratosempsel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#manutencoescontratosempman"
+    NAME="output1" PATH="/n/manutencoescontratosempman"
+    TARGET="rules:#n#manutencoescontratosempman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#manutencoescontratosempman"
+    NAME="output2" PATH="/n/manutencoescontratosempman"
+    TARGET="rules:#n#manutencoescontratosempman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#usuarioscertificadossel"
+  PATH="/n/usuarioscertificadossel" SHAPE="32,2561,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#usuarioscertificadossel:0" NAME="item"
+   PATH="/n/usuarioscertificadossel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#usuarioscertificadossel"
+    NAME="output" PATH="/n/usuarioscertificadossel"
+    TARGET="rules:#n#usuarioscertificadossel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#usuarioscertificadosman"
+    NAME="output1" PATH="/n/usuarioscertificadosman"
+    TARGET="rules:#n#usuarioscertificadosman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#usuarioscertificadosman"
+    NAME="output2" PATH="/n/usuarioscertificadosman"
+    TARGET="rules:#n#usuarioscertificadosman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#arquivocertificadoman"
+  PATH="/n/arquivocertificadoman" SHAPE="32,2737,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#arquivocertificadoman:0" NAME="item"
+   PATH="/n/arquivocertificadoman" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#arquivocertificadoman"
+    NAME="output" PATH="/n/arquivocertificadoman"
+    TARGET="rules:#n#arquivocertificadoman" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="abre::#n#arquivocertificadosel"
+    NAME="output1" PATH="/n/arquivocertificadosel"
+    TARGET="rules:#n#arquivocertificadosel" TITLE="abre" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#itenspedidostab" PATH="/n/itenspedidostab"
+  SHAPE="656,2897,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#itenspedidostab:0" NAME="item"
+   PATH="/n/itenspedidostab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#itenspedidostab"
+    NAME="output" PATH="/n/itenspedidostab"
+    TARGET="rules:#n#itenspedidostab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#manutencoescontratosempman"
+  PATH="/n/manutencoescontratosempman" SHAPE="272,2401,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#produtoestoqueman"
+  PATH="/n/produtoestoqueman" SHAPE="272,1521,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#bancotesourariaman"
+  PATH="/n/bancotesourariaman" SHAPE="272,1697,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#controleconvenioman"
+  PATH="/n/controleconvenioman" SHAPE="272,1345,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#fichadespesauoman"
+  PATH="/n/fichadespesauoman" SHAPE="272,2225,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#itensdespesasman"
+  PATH="/n/itensdespesasman" SHAPE="272,1873,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#segusuarioman" PATH="/n/segusuarioman"
+  SHAPE="272,497,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#arquivocertificadosel"
+  PATH="/n/arquivocertificadosel" SHAPE="256,2753,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#requisicoesexternasman"
+  PATH="/n/requisicoesexternasman" SHAPE="336,1233,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#pessoacontacorrentefornecedorman"
+  PATH="/n/pessoacontacorrentefornecedorman" SHAPE="272,2049,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#usuarioscertificadosman"
+  PATH="/n/usuarioscertificadosman" SHAPE="272,2577,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#selecaostatusrequisicaoman"
+  PATH="/n/selecaostatusrequisicaoman" SHAPE="272,849,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#historicocomprasitenssel"
+  PATH="/n/historicocomprasitenssel" SHAPE="32,3777,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#historicocomprasitenssel:0" NAME="item"
+   PATH="/n/historicocomprasitenssel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#historicocomprasitenssel"
+    NAME="output" PATH="/n/historicocomprasitenssel"
+    TARGET="rules:#n#historicocomprasitenssel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#historicocomprasitensman"
+    NAME="output1" PATH="/n/historicocomprasitensman"
+    TARGET="rules:#n#historicocomprasitensman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#historicocomprasitensman"
+    NAME="output2" PATH="/n/historicocomprasitensman"
+    TARGET="rules:#n#historicocomprasitensman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#tramitdocumentosobsaprovreprovacaotab"
+  PATH="/n/tramitdocumentosobsaprovreprovacaotab" SHAPE="32,6385,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#tramitdocumentosobsaprovreprovacaotab:0"
+   NAME="item" PATH="/n/tramitdocumentosobsaprovreprovacaotab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT
+    ID="mesmaPagina::#n#tramitdocumentosobsaprovreprovacaotab"
+    NAME="output" PATH="/n/tramitdocumentosobsaprovreprovacaotab"
+    TARGET="rules:#n#tramitdocumentosobsaprovreprovacaotab"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#consultarequisicoestab"
+  PATH="/n/consultarequisicoestab" SHAPE="240,6401,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#consultarequisicoestab:0" NAME="item"
+   PATH="/n/consultarequisicoestab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#consultarequisicoestab"
+    NAME="output" PATH="/n/consultarequisicoestab"
+    TARGET="rules:#n#consultarequisicoestab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#tramitacaomultiplosfluxosselecstatustab"
+  PATH="/n/tramitacaomultiplosfluxosselecstatustab" SHAPE="448,6385,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#tramitacaomultiplosfluxosselecstatustab:0"
+   NAME="item" PATH="/n/tramitacaomultiplosfluxosselecstatustab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT
+    ID="mesmaPagina::#n#tramitacaomultiplosfluxosselecstatustab"
+    NAME="output" PATH="/n/tramitacaomultiplosfluxosselecstatustab"
+    TARGET="rules:#n#tramitacaomultiplosfluxosselecstatustab"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#servicosreinfsel"
+  PATH="/n/servicosreinfsel" SHAPE="32,4065,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#servicosreinfsel:0" NAME="item"
+   PATH="/n/servicosreinfsel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#servicosreinfsel"
+    NAME="output" PATH="/n/servicosreinfsel"
+    TARGET="rules:#n#servicosreinfsel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#servicosreinfcon" NAME="output1"
+    PATH="/n/servicosreinfcon" TARGET="rules:#n#servicosreinfcon"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#servicosreinfcon" NAME="output2"
+    PATH="/n/servicosreinfcon" TARGET="rules:#n#servicosreinfcon"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#produtoncmsel" PATH="/n/produtoncmsel"
+  SHAPE="48,4241,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#produtoncmsel:0" NAME="item"
+   PATH="/n/produtoncmsel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#produtoncmsel" NAME="output"
+    PATH="/n/produtoncmsel" TARGET="rules:#n#produtoncmsel"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#produtoncmcon" NAME="output1"
+    PATH="/n/produtoncmcon" TARGET="rules:#n#produtoncmcon"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#produtoncmcon" NAME="output2"
+    PATH="/n/produtoncmcon" TARGET="rules:#n#produtoncmcon" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+  <PROCESS-ITEM ID="rules:#n#produtoncmsel:1" NAME="item1"
+   PATH="/n/produtoncmsel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#produtoncmsel" NAME="output"
+    PATH="/n/produtoncmsel" TARGET="rules:#n#produtoncmsel"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#produtoncmman" NAME="output1"
+    PATH="/n/produtoncmman" TARGET="rules:#n#produtoncmman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#produtoncmman" NAME="output2"
+    PATH="/n/produtoncmman" TARGET="rules:#n#produtoncmman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#cadastroprodutoman"
+  PATH="/n/cadastroprodutoman" SHAPE="288,4641,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#cadastroprodutoman:0" NAME="item"
+   PATH="/n/cadastroprodutoman" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#cadastroprodutoman"
+    NAME="output" PATH="/n/cadastroprodutoman"
+    TARGET="rules:#n#cadastroprodutoman" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="abre::#n#cadastroprodutosel" NAME="output1"
+    PATH="/n/cadastroprodutosel" TARGET="rules:#n#cadastroprodutosel"
+    TITLE="abre" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#cadastroprodutosel"
+  PATH="/n/cadastroprodutosel" SHAPE="48,4625,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#cadastroprodutosel:0" NAME="item"
+   PATH="/n/cadastroprodutosel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#cadastroprodutosel"
+    NAME="output" PATH="/n/cadastroprodutosel"
+    TARGET="rules:#n#cadastroprodutosel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#cadastroprodutoman" NAME="output1"
+    PATH="/n/cadastroprodutoman" TARGET="rules:#n#cadastroprodutoman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#cadastroprodutoman" NAME="output2"
+    PATH="/n/cadastroprodutoman" TARGET="rules:#n#cadastroprodutoman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#unidadesestoquessel"
+  PATH="/n/unidadesestoquessel" SHAPE="32,4801,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#unidadesestoquessel:0" NAME="item"
+   PATH="/n/unidadesestoquessel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#unidadesestoquessel"
+    NAME="output" PATH="/n/unidadesestoquessel"
+    TARGET="rules:#n#unidadesestoquessel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#unidadesestoquesman"
+    NAME="output1" PATH="/n/unidadesestoquesman"
+    TARGET="rules:#n#unidadesestoquesman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#unidadesestoquesman" NAME="output2"
+    PATH="/n/unidadesestoquesman" TARGET="rules:#n#unidadesestoquesman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#gruposprodutossel"
+  PATH="/n/gruposprodutossel" SHAPE="32,4977,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#gruposprodutossel:0" NAME="item"
+   PATH="/n/gruposprodutossel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#gruposprodutossel"
+    NAME="output" PATH="/n/gruposprodutossel"
+    TARGET="rules:#n#gruposprodutossel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#gruposprodutosman" NAME="output1"
+    PATH="/n/gruposprodutosman" TARGET="rules:#n#gruposprodutosman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#gruposprodutosman" NAME="output2"
+    PATH="/n/gruposprodutosman" TARGET="rules:#n#gruposprodutosman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#categoriassel" PATH="/n/categoriassel"
+  SHAPE="32,5153,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#categoriassel:0" NAME="item"
+   PATH="/n/categoriassel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#categoriassel" NAME="output"
+    PATH="/n/categoriassel" TARGET="rules:#n#categoriassel"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#categoriasman" NAME="output1"
+    PATH="/n/categoriasman" TARGET="rules:#n#categoriasman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#categoriasman" NAME="output2"
+    PATH="/n/categoriasman" TARGET="rules:#n#categoriasman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#servicoreinfsel" PATH="/n/servicoreinfsel"
+  SHAPE="32,5329,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#servicoreinfsel:0" NAME="item"
+   PATH="/n/servicoreinfsel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#servicoreinfsel"
+    NAME="output" PATH="/n/servicoreinfsel"
+    TARGET="rules:#n#servicoreinfsel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#servicoreinfman" NAME="output1"
+    PATH="/n/servicoreinfman" TARGET="rules:#n#servicoreinfman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#servicoreinfman" NAME="output2"
+    PATH="/n/servicoreinfman" TARGET="rules:#n#servicoreinfman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#justificativasdespesastab"
+  PATH="/n/justificativasdespesastab" SHAPE="656,6401,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#justificativasdespesastab:0" NAME="item"
+   PATH="/n/justificativasdespesastab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#justificativasdespesastab"
+    NAME="output" PATH="/n/justificativasdespesastab"
+    TARGET="rules:#n#justificativasdespesastab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#observacoesprecoesttab"
+  PATH="/n/observacoesprecoesttab" SHAPE="864,6385,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#observacoesprecoesttab:0" NAME="item"
+   PATH="/n/observacoesprecoesttab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#observacoesprecoesttab"
+    NAME="output" PATH="/n/observacoesprecoesttab"
+    TARGET="rules:#n#observacoesprecoesttab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#requisicaoexternaprecotacaomdt"
+  PATH="/n/requisicaoexternaprecotacaomdt" SHAPE="288,5521,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#requisicaoexternaprecotacaomdt:0"
+   NAME="item" PATH="/n/requisicaoexternaprecotacaomdt" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT
+    ID="mesmaPagina::#n#requisicaoexternaprecotacaomdt" NAME="output"
+    PATH="/n/requisicaoexternaprecotacaomdt"
+    TARGET="rules:#n#requisicaoexternaprecotacaomdt" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="abre::#n#requisicaoexternaprecotacaosel"
+    NAME="output1" PATH="/n/requisicaoexternaprecotacaosel"
+    TARGET="rules:#n#requisicaoexternaprecotacaosel" TITLE="abre" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#requisicaoexternaprecotacaosel"
+  PATH="/n/requisicaoexternaprecotacaosel" SHAPE="48,5505,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#requisicaoexternaprecotacaosel:0"
+   NAME="item" PATH="/n/requisicaoexternaprecotacaosel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT
+    ID="mesmaPagina::#n#requisicaoexternaprecotacaosel" NAME="output"
+    PATH="/n/requisicaoexternaprecotacaosel"
+    TARGET="rules:#n#requisicaoexternaprecotacaosel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#requisicaoexternaprecotacaomdt"
+    NAME="output1" PATH="/n/requisicaoexternaprecotacaomdt"
+    TARGET="rules:#n#requisicaoexternaprecotacaomdt" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#requisicaoexternaprecotacaomdt"
+    NAME="output2" PATH="/n/requisicaoexternaprecotacaomdt"
+    TARGET="rules:#n#requisicaoexternaprecotacaomdt" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#selecaofornecedoresprecotacaotab"
+  PATH="/n/selecaofornecedoresprecotacaotab" SHAPE="1072,6401,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#selecaofornecedoresprecotacaotab:0"
+   NAME="item" PATH="/n/selecaofornecedoresprecotacaotab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT
+    ID="mesmaPagina::#n#selecaofornecedoresprecotacaotab" NAME="output"
+    PATH="/n/selecaofornecedoresprecotacaotab"
+    TARGET="rules:#n#selecaofornecedoresprecotacaotab"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#fornecedorescomprassel"
+  PATH="/n/fornecedorescomprassel" SHAPE="32,5681,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#fornecedorescomprassel:0" NAME="item"
+   PATH="/n/fornecedorescomprassel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#fornecedorescomprassel"
+    NAME="output" PATH="/n/fornecedorescomprassel"
+    TARGET="rules:#n#fornecedorescomprassel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#fornecedorescomprasman"
+    NAME="output1" PATH="/n/fornecedorescomprasman"
+    TARGET="rules:#n#fornecedorescomprasman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#fornecedorescomprasman"
+    NAME="output2" PATH="/n/fornecedorescomprasman"
+    TARGET="rules:#n#fornecedorescomprasman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#digitacaocotacaofornectab"
+  PATH="/n/digitacaocotacaofornectab" SHAPE="32,6497,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#digitacaocotacaofornectab:0" NAME="item"
+   PATH="/n/digitacaocotacaofornectab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#digitacaocotacaofornectab"
+    NAME="output" PATH="/n/digitacaocotacaofornectab"
+    TARGET="rules:#n#digitacaocotacaofornectab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#emissaomapaprecoestimadoprecotacaotab"
+  PATH="/n/emissaomapaprecoestimadoprecotacaotab" SHAPE="240,6513,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#emissaomapaprecoestimadoprecotacaotab:0"
+   NAME="item" PATH="/n/emissaomapaprecoestimadoprecotacaotab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT
+    ID="mesmaPagina::#n#emissaomapaprecoestimadoprecotacaotab"
+    NAME="output" PATH="/n/emissaomapaprecoestimadoprecotacaotab"
+    TARGET="rules:#n#emissaomapaprecoestimadoprecotacaotab"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#analisecotacaoprecotacaotab"
+  PATH="/n/analisecotacaoprecotacaotab" SHAPE="448,6497,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#analisecotacaoprecotacaotab:0" NAME="item"
+   PATH="/n/analisecotacaoprecotacaotab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#analisecotacaoprecotacaotab"
+    NAME="output" PATH="/n/analisecotacaoprecotacaotab"
+    TARGET="rules:#n#analisecotacaoprecotacaotab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#statusrequisicaotab"
+  PATH="/n/statusrequisicaotab" SHAPE="656,6513,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#statusrequisicaotab:0" NAME="item"
+   PATH="/n/statusrequisicaotab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#statusrequisicaotab"
+    NAME="output" PATH="/n/statusrequisicaotab"
+    TARGET="rules:#n#statusrequisicaotab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#secretariassel" PATH="/n/secretariassel"
+  SHAPE="32,5857,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#secretariassel:0" NAME="item"
+   PATH="/n/secretariassel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#secretariassel"
+    NAME="output" PATH="/n/secretariassel"
+    TARGET="rules:#n#secretariassel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#secretariasman" NAME="output1"
+    PATH="/n/secretariasman" TARGET="rules:#n#secretariasman"
+    TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#secretariasman" NAME="output2"
+    PATH="/n/secretariasman" TARGET="rules:#n#secretariasman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#usuariossel" PATH="/n/usuariossel"
+  SHAPE="32,6033,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#usuariossel:0" NAME="item"
+   PATH="/n/usuariossel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#usuariossel" NAME="output"
+    PATH="/n/usuariossel" TARGET="rules:#n#usuariossel"
+    TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#usuariosman" NAME="output1"
+    PATH="/n/usuariosman" TARGET="rules:#n#usuariosman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#usuariosman" NAME="output2"
+    PATH="/n/usuariosman" TARGET="rules:#n#usuariosman" TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#usuarioscomprastab"
+  PATH="/n/usuarioscomprastab" SHAPE="864,6497,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#usuarioscomprastab:0" NAME="item"
+   PATH="/n/usuarioscomprastab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#usuarioscomprastab"
+    NAME="output" PATH="/n/usuarioscomprastab"
+    TARGET="rules:#n#usuarioscomprastab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#departamentosselsel"
+  PATH="/n/departamentosselsel" SHAPE="32,6209,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#departamentosselsel:0" NAME="item"
+   PATH="/n/departamentosselsel" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#departamentosselsel"
+    NAME="output" PATH="/n/departamentosselsel"
+    TARGET="rules:#n#departamentosselsel" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="edita::#n#departamentosselman"
+    NAME="output1" PATH="/n/departamentosselman"
+    TARGET="rules:#n#departamentosselman" TITLE="edita" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT ID="novo::#n#departamentosselman" NAME="output2"
+    PATH="/n/departamentosselman" TARGET="rules:#n#departamentosselman"
+    TITLE="novo" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#geracaotransporteescolartab"
+  PATH="/n/geracaotransporteescolartab" SHAPE="1072,6513,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#geracaotransporteescolartab:0" NAME="item"
+   PATH="/n/geracaotransporteescolartab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#geracaotransporteescolartab"
+    NAME="output" PATH="/n/geracaotransporteescolartab"
+    TARGET="rules:#n#geracaotransporteescolartab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#trocaempresalogintab"
+  PATH="/n/trocaempresalogintab" SHAPE="32,6609,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#trocaempresalogintab:0" NAME="item"
+   PATH="/n/trocaempresalogintab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#trocaempresalogintab"
+    NAME="output" PATH="/n/trocaempresalogintab"
+    TARGET="rules:#n#trocaempresalogintab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#n#secretariasman" PATH="/n/secretariasman"
+  SHAPE="272,5873,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#historicocomprasitensman"
+  PATH="/n/historicocomprasitensman" SHAPE="272,3969,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#fornecedorescomprasman"
+  PATH="/n/fornecedorescomprasman" SHAPE="272,5697,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#servicoreinfman" PATH="/n/servicoreinfman"
+  SHAPE="272,5345,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#servicosreinfcon"
+  PATH="/n/servicosreinfcon" SHAPE="272,4081,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#departamentosselman"
+  PATH="/n/departamentosselman" SHAPE="272,6225,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#unidadesestoquesman"
+  PATH="/n/unidadesestoquesman" SHAPE="272,4817,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#produtoncmcon" PATH="/n/produtoncmcon"
+  SHAPE="320,4257,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#gruposprodutosman"
+  PATH="/n/gruposprodutosman" SHAPE="272,4993,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#usuariosman" PATH="/n/usuariosman"
+  SHAPE="272,6049,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#categoriasman" PATH="/n/categoriasman"
+  SHAPE="272,5169,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#produtoncmman" PATH="/n/produtoncmman"
+  SHAPE="320,4529,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#n#geracaoprotocolotab"
+  PATH="/n/geracaoprotocolotab" SHAPE="32,8209,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#n#geracaoprotocolotab:0" NAME="item"
+   PATH="/n/geracaoprotocolotab" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="mesmaPagina::#n#geracaoprotocolotab"
+    NAME="output" PATH="/n/geracaoprotocolotab"
+    TARGET="rules:#n#geracaoprotocolotab" TITLE="mesmaPagina" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+</PROCESS>

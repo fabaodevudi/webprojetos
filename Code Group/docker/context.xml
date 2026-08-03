@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <WatchedResource>WEB-INF/web.xml</WatchedResource>
+    <WatchedResource>${catalina.base}/conf/web.xml</WatchedResource>
+
+    <Resource name="jdbc/webprojetos"
+              auth="Container"
+              type="javax.sql.DataSource"
+              driverClassName="oracle.jdbc.OracleDriver"
+              url="jdbc:oracle:thin:@db:1521:xe"
+              username="SYSTEM"
+              password="samae"
+              maxActive="50"
+              maxIdle="10"
+              maxWait="10000"/>
+
+    <Resource name="jdbc/jsecurity3"
+              auth="Container"
+              type="javax.sql.DataSource"
+              driverClassName="oracle.jdbc.OracleDriver"
+              url="jdbc:oracle:thin:@db:1521:xe"
+              username="SYSTEM"
+              password="samae"
+              maxActive="50"
+              maxIdle="10"
+              maxWait="10000"/>
+</Context>

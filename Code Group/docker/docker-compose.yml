@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  db:
+    image: gvenzl/oracle-xe:11-slim
+    container_name: jcompany-db
+    environment:
+      ORACLE_PASSWORD: samae
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracledata:/u01/app/oracle
+
+  tomcat:
+    image: tomcat:7-jre8
+    container_name: jcompany-tomcat
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./ojdbc-14.jar:/usr/local/tomcat/lib/ojdbc-14.jar
+      - ./tomcat-users.xml:/usr/local/tomcat/conf/tomcat-users.xml
+      - ./context.xml:/usr/local/tomcat/conf/context.xml
+      - ../Ibrowse/Jcompany/webprojetos/target/webprojetos.war:/usr/local/tomcat/webapps/webprojetos.war
+    depends_on:
+      - db
+
+volumes:
+  oracledata:

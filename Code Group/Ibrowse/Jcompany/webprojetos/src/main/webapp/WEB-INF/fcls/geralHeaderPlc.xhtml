@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> 
+<html>
+jCompany 5.5. Nova Arquitetura unificada para Javascript e CSS com Theme Roller
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets" xmlns:c="http://java.sun.com/jstl/core">
+	
+	<link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/#{sessionScope['SESSION_CACHE'].pele}/pele.css" type="text/css" charset="UTF-8" />
+	<link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/#{sessionScope['SESSION_CACHE'].pele}/jquery/jquery-ui-1.7.custom.css" type="text/css" charset="UTF-8" />
+	<link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/jquery/jquery.autocomplete.css" type="text/css" charset="UTF-8" />
+	<link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/jquery/thickbox.css" type="text/css" charset="UTF-8" />
+	<link rel="StyleSheet" href="#{request.contextPath}/plc/javascript-w2/jquery/jqGrid-3.6.4/css/ui.jqgrid.css" type="text/css" charset="UTF-8" />
+	<link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/plc.geral.css" type="text/css" charset="UTF-8" />
+	<link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/app.geral.css" type="text/css" charset="UTF-8" />
+	<link rel="StyleSheet" href="#{request.contextPath}/plc/vendor/bootstrap/css/bootstrap.min.css" type="text/css" charset="UTF-8" />
+	<link rel="StyleSheet" href="#{request.contextPath}/plc/vendor/bootstrap-icons/font/bootstrap-icons.min.css" type="text/css" charset="UTF-8" />
+	<link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/webprojetos/jcompany-modern.css" type="text/css" charset="UTF-8" />
+	
+	<script type="text/javascript" charset="UTF-8">
+		function setContextPath() {
+			plcGeral.contextPath = "#{request.contextPath}";
+			plcGeral.parcialAjaxUsa = #{metadados['parcialAjaxUsa'] == 'S'};
+		}
+	</script>
+	
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/jquery-1.4.2.min.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript/PlcGeral.js?v=2" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/ui/jquery-ui-min.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/cookie/jquery.cookie.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/ui/i18n/ui.datepicker-pt-BR.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/jquery.bgiframe.min.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/jquery.ajaxQueue.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/jquery.autocomplete.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/jquery.autogrow.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/jquery.maskinput.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/jqGrid-3.6.4/js/i18n/grid.locale-pt-br.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/jqGrid-3.6.4/js/jquery.jqGrid.min.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/jquery/starRating/jquery.starRating.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/fckeditor/fckeditor.js" type="text/javascript" charset="UTF-8" />
+	<script src="#{request.contextPath}/plc/javascript-w2/app.geral.js" type="text/javascript" charset="UTF-8" />
+	
+	<c:if test="${estiloApresentacaoPlc == 'texto'}">
+		<script>
+			setFuncaoOnLoad('gerarImpressaoInteligente()');   
+		</script>
+	</c:if>
+	<c:if test="${visualizaCampoPlc == 'p'}">
+		<script>
+			setFuncaoOnLoad('gerarCamposProtegidos()');   
+		</script>
+	</c:if>
+	<c:if test="${estiloApresentacaoPlc == 'protegido'}">
+		<script>
+			setFuncaoOnLoad('gerarCamposProtegidos()');   
+		</script>
+	</c:if>
+
+	<script type="text/javascript">
+	  jQuery(function(){
+			jQuery("a.ui-state-default").hover(
+				function(){ jQuery(this).addClass("ui-state-hover"); },
+				function(){ jQuery(this).removeClass("ui-state-hover"); }
+			)
+			jQuery("span.ui-state-default").hover(
+				function(){ jQuery(this).addClass("ui-state-hover"); },
+				function(){ jQuery(this).removeClass("ui-state-hover"); }
+			)
+			jQuery("button.ui-state-default").hover(
+				function(){ jQuery(this).addClass("ui-state-hover"); },
+				function(){ jQuery(this).removeClass("ui-state-hover"); }
+			)
+		});
+	</script>
+	
+	<ui:insert name="plc-header-complemento"></ui:insert>
+	
+</ui:composition>
+</html>

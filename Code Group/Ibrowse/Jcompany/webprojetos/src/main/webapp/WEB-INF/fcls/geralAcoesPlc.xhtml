@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> 
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+				xmlns:tr="http://myfaces.apache.org/trinidad"
+				xmlns:plcf="http://www.powerlogic.com.br/plcf"
+				xmlns:plct="http://www.powerlogic.com.br/plct"
+				xmlns:c="http://java.sun.com/jstl/core">
+<div id="plc-corpo-acao-generico" class="plc-corpo-acao-generico">
+
+	<ui:insert name="plc-acao-retorna-multisel">	
+		<c:if test="#{not empty indMultiSelPlc}">
+			<button onclick="retornarMultiSelJSF();" title="Retorna Selecionados" class="botao_menu ui-state-default plc-botao" type="button" name="botaoAcaoMultiSel" id="botaoAcaoMultiSel">Retorna Selecionados</button>
+		</c:if>
+	</ui:insert>
+	
+	<ui:insert name="plc-acao-bpm">	
+		<ui:include src="/WEB-INF/fcls/geralAcoesBPM.xhtml" />
+	</ui:insert>
+	
+	<c:if test="#{sessionScope.SESSION_CACHE['formAcaoExibeTexto']=='I' or sessionScope.SESSION_CACHE['formAcaoExibeTexto']=='G'}">
+		<ui:include src="/WEB-INF/fcls/geralAcoesIconesPlc.xhtml" />
+	</c:if>
+	
+	<ui:insert name="plc-acao-demanda">	 
+		<plcf:botaoAcao id="botaoAcaoRecuperaPorDemanda" acao="recuperaDetalhePorDemanda" partialSubmit="true" limpaForm="false" validaForm="false"  botaoArrayID="RECUPERA_POR_DEMANDA" styleClass="ui-helper-hidden" />
+	</ui:insert>	
+	
+	<ui:insert name="plc-acao-clonar">	 
+		<plcf:botaoAcao id="botaoAcaoClonar_EXIBE_ALERTA_ALTERACAO" urlIcone="ico iClonar" acao="clona" limpaForm="true"  partialSubmit="true" label="jcompany.evt.clonar" botaoArrayID="CLONAR" validaForm="false" immediate="false" blocking="true" rendered="#{requestScope.exibeClonarPlc=='S' and requestScope.exibe_jcompany_evt_clonar!='N'}" />
+	</ui:insert>
+
+	<ui:insert name="plc-acao-limpar">	 
+		<plcf:botaoAcao id="botaoAcaoLimparArgs_LIMPAR_ARGS" urlIcone="ico iLimpar" acao="limpaArgs" limpaForm="true"  partialSubmit="true" label="jcompany.evt.limpar" botaoArrayID="LIMPAR_ARGS" validaForm="false" immediate="false" blocking="true" rendered="#{requestScope.exibeLimparPlc=='S' and requestScope.exibe_jcompany_evt_limpar_args!='N'}" />
+	</ui:insert>
+		
+	<ui:insert name="plc-acao-novo">	 	
+		<c:if test="#{requestScope.exibeIncluirPlc=='S' and requestScope.exibe_jcompany_evt_incluir!='N'}">
+			<input id="botaoAcaoNovo_EXIBE_ALERTA_ALTERACAO" name="botaoAcaoNovo_EXIBE_ALERTA_ALTERACAO" type="button" value="F7-Novo" class="botao_menu ui-state-default plc-botao webprojetos-botao-novo" onclick="window.location='#{request.contextPath}/f/n/projetosmdt'; return false;" />
+		</c:if>
+	</ui:insert>
+		
+	<plcf:botaoAcao acao="editaVisualizaDocumento" partialSubmit="false" label="jcompany.evt.editar.documento" id="botaoAcaoEditaDocumento" urlIcone="ico iEditar"
+		       botaoArrayID="VIS_DOCUMENTO" immediate="false" validaForm="false"   blocking="true" rendered="#{requestScope.exibeVisualizarDocumentoPlc !='N' and (sessionScope.mcPlc!='t' || sessionScope.mcPlc!='texto') and requestScope.visualizaDocumentoPlc=='S' }"	/>
+
+	<plcf:botaoAcao acao="editaVisualizaDocumento" id="botaoAcaoVisualizaDocumento" partialSubmit="false" label="jcompany.evt.visualizar.documento" urlIcone="ico iVisualizar"
+		       botaoArrayID="VIS_DOCUMENTO" immediate="false" validaForm="false" rendered="#{requestScope.exibeVisualizarDocumentoPlc !='N' and requestScope.visualizaDocumentoPlc!='S' and requestScope.exibe_jcompany_evt_visualizar_documento!='N'}" blocking="true"	/>
+	
+	<ui:insert name="plc-acao-gravar">	 	           
+		<plcf:botaoAcao id="botaoAcaoGravar" urlIcone="ico iGravar" acao="grava" partialSubmit="#{!(request.getRequestURI() != null and (request.getRequestURI().contains ('plc/personalizarLeiautePlc') or request.getRequestURI().contains ('plc/personalizarPelePlc')))}"  label="jcompany.evt.gravar" botaoArrayID="GRAVAR" rendered="#{requestScope.exibeGravarPlc=='S' and empty requestScope.estiloApresentacaoPlc and requestScope.exibe_jcompany_evt_gravar!='N'}" hotKey="#{requestScope.gravarHotKey}" alertaExcluirDetalhe="jcompany.alerta.excluir.detalhe.tabular" onclick="acionaPartialLoading(); jQuery.plc.acao('botaoAcaoGravar');"/>
+	</ui:insert>
+		
+	<ui:insert name="plc-acao-excluir">	
+		<plcf:botaoAcao id="botaoAcaoExcluir" urlIcone="ico iExcluir" acao="exclui" partialSubmit="true" limpaForm="true" immediate="false" validaForm="false"  onclick="if (!execExclusao()) return false;" label="jcompany.evt.excluir" botaoArrayID="EXCLUIR" rendered="#{requestScope.exibeExcluirPlc=='S' and empty requestScope.estiloApresentacaoPlc and requestScope.exibe_jcompany_evt_excluir!='N'}" alertaExcluir="jcompany.alerta.excluir" 
+				alertaExcluirDetalhe="jcompany.alerta.excluir.detalhe" blocking="true" />
+	</ui:insert>
+	
+	<ui:insert name="plc-acao-abrir">	
+		<plcf:botaoAcao id="botaoAcaoAbrir_EXIBE_ALERTA_ALTERACAO" urlIcone="ico iAbrir" acao="abre" destino="abre" label="jcompany.evt.abrir" 
+		botaoArrayID="ABRIR" immediate="true" validaForm="false" limpaForm="false" 
+		rendered="#{requestScope.exibeAbrirPlc=='S' and requestScope.exibe_jcompany_evt_abrir!='N'}" hotKey="#{requestScope.abrirHotKey}" 
+		blocking="true" />
+	</ui:insert>
+	
+	<ui:insert name="plc-acao-pesquisar">	
+		<plcf:botaoAcao id="botaoAcaoPesquisar" urlIcone="ico iPesquisar" onclick="acionaPartialLoading();" acao="pesquisa" validaForm="#{plcControleConversacao.pesquisarValida}" partialSubmit="true" label="jcompany.evt.pesquisar" botaoArrayID="PESQUISAR" rendered="#{requestScope.exibePesquisarPlc=='S' and requestScope.exibe_jcompany_evt_pesquisar!='N'}" hotKey="#{requestScope.pesquisarHotKey}" blocking="true"/>
+		<script type="text/javascript">
+			//<![CDATA[
+				function acionaPartialLoading() {
+					var el = jQuery('<div id="partial-loading" class="partial-loading"><div class="spinner-icon"></div></div>');
+					if (jQuery('#barraAcoes').length != 0) {
+						jQuery('#barraAcoes').append(el);
+					} else if (jQuery('#plc-corpo-acao').length != 0) {
+						jQuery('#plc-corpo-acao').append(el);
+					} else {
+						jQuery('body').append(el);
+					}
+				}
+			//]]>
+		</script>		
+	</ui:insert>
+
+	<ui:insert name="plc-acao-pesquisar-detalhe">	
+		<plcf:botaoAcao id="botaoAcaoPesquisarDetalhe" urlIcone="ico iPesquisar" acao="pesquisaDetalhe" validaForm="#{plcControleConversacao.pesquisarValida}" partialSubmit="false" label="jcompany.evt.pesquisar.detalhe" botaoArrayID="PESQUISAR" rendered="#{requestScope.detalheFiltro}" hotKey="#{requestScope.pesquisarHotKey}" blocking="true"/>
+	</ui:insert>
+		
+	<ui:insert name="plc-acao-relatorio">	
+		<plcf:botaoAcao id="botaoAcaoGerarRelatorio" urlIcone="ico iRelatorio" acao="geraRelatorio" label="jcompany.evt.gerar.relatorio" botaoArrayID="GERAR_RELATORIO" rendered="#{requestScope.exibeGerarRelatorioPlc=='S' and requestScope.exibe_jcompany_evt_gerar_relatorio!='N'}" blocking="true"/>
+	</ui:insert>
+	
+	<ui:include src="jbpmImagem.xhtml" />
+	
+	<ui:insert name="plc-acao-treeview">
+		<c:if test="#{requestScope.explorerUsaPlc == 'S'}">
+			<a href="javascript:return false;" type="button" onclick="submeteUrl('#{requestScope.explorerLinkPlc}');return false;">
+				<img class="plc-icone-acao-fixo" src="#{request.contextPath}/plc/midia/treeview.png" />
+			</a>
+		</c:if>
+	</ui:insert>
+	
+	<c:if test="#{sessionScope.SESSION_CACHE['formAcaoExibeTexto']!='I'}">
+		<ui:insert name="plc-acao-imprimir">	
+			<plct:imprimir estiloExibicao="somenteIcone" urlIconeBase="/plc/midia"/>
+		</ui:insert>
+	</c:if>
+	
+	<ui:insert name="plc-acao-ajudar">
+		<plct:ajudar/>
+	</ui:insert>
+	
+	<c:if test="#{plcControleConversacao.modoPlc == 'alteracaoPlc'}">
+		<script type="text/javascript">
+			//<![CDATA[
+				configuraEventos();		
+				msgAlteracao = '#{msg["jcompany.msg.verifica.alteracao"]}';	
+			//]]>
+		</script>
+	</c:if>	
+	<script type="text/javascript" defer="defer">setTimeout(function(){plcAjax.executaScriptsInternos(getRootDocument());}, 0);</script>
+	
+</div>
+</ui:composition>

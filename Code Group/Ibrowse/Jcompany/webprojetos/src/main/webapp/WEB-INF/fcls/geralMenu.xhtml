@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+      xmlns:h="http://java.sun.com/jsf/html" 
+      xmlns:f="http://java.sun.com/jsf/core" 
+      xmlns:ui="http://java.sun.com/jsf/facelets" 
+      xmlns:plcf="http://www.powerlogic.com.br/plcf">
+	<head>
+	</head>
+	<body>
+		<ui:composition>
+			<!-- Inicio Do menu Cadastro -->
+			<ul>
+				<li>
+					<a>
+						<span class="ico iLeiautepadrao"/>
+						<label jsfc="plcf:titulo" titulo="Cadastro">Cadastro</label>
+					</a>
+					<ul class="ui-state-hover">
+						<li>
+							<a href="#{request.contextPath}/f/n/projetosmdt">
+								<label jsfc="plcf:titulo" titulo="Projetos">Projetos</label>
+							</a>
+						</li>
+						<li>
+							<a href="#{request.contextPath}/f/n/membros">
+								<label jsfc="plcf:titulo" titulo="Membros">Membros</label>
+							</a>
+						</li>
+					</ul>
+				</li>
+			</ul>
+			<!-- Inicio Do menu Atividade -->
+			<ul>
+				<li>
+					<a>
+						<span class="ico iLeiautepadrao"/>
+						<label jsfc="plcf:titulo" titulo="Atividade">Atividade</label>
+					</a>
+					<ul class="ui-state-hover">
+						<li>
+							<a href="#{request.contextPath}/f/n/statusprojetos">
+								<label jsfc="plcf:titulo" titulo="Status dos Projetos">Status dos Projetos</label>
+							</a>
+						</li>
+						<li>
+							<a href="#{request.contextPath}/f/n/alocacaomembros">
+								<label jsfc="plcf:titulo" titulo="Alocação de Membros">Alocação de Membros</label>
+							</a>
+						</li>
+					</ul>
+				</li>
+			</ul>
+			<!-- Inicio Do menu Consultas -->
+			<ul>
+				<li>
+					<a>
+						<span class="ico iLeiautepadrao"/>
+						<label jsfc="plcf:titulo" titulo="Consultas">Consultas</label>
+					</a>
+					<ul class="ui-state-hover">
+						<li>
+							<a href="#{request.contextPath}/f/n/projetossel?fwPlc=projetosmdt">
+								<label jsfc="plcf:titulo" titulo="Consultar Projetos">Consultar Projetos</label>
+							</a>
+						</li>
+						<li>
+							<a href="#{request.contextPath}/f/n/membrossel">
+								<label jsfc="plcf:titulo" titulo="Consultar Membros">Consultar Membros</label>
+							</a>
+						</li>
+					</ul>
+				</li>
+			</ul>
+			<!-- Inicio Do menu Relatorios -->
+			<ul>
+				<li>
+					<a>
+						<span class="ico iLeiautepadrao"/>
+						<label jsfc="plcf:titulo" titulo="Relatórios">Relatórios</label>
+					</a>
+					<ul class="ui-state-hover">
+						<li>
+							<a href="#{request.contextPath}/f/n/portfolio">
+								<label jsfc="plcf:titulo" titulo="Portfólio">Portfólio</label>
+							</a>
+						</li>
+					</ul>
+				</li>
+			</ul>
+		</ui:composition>
+	</body>
+</html>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:f="http://java.sun.com/jsf/core"
+	  xmlns:h="http://java.sun.com/jsf/html"
+	  xmlns:c="http://java.sun.com/jstl/core"
+	  xmlns:ui="http://java.sun.com/jsf/facelets" cellpadding="0"
+	cellspacing="0" width="694" height="715" border="0"
+	style="overflow: hidden;
+	width: 77%;
+	background-color: #07539c;
+	font-weight: bold;
+	line-height: 28px;">
+
+<head>
+<title>
+<f:loadBundle basename="jCompanyResources" var="msg" />
+#{msg['jcompany.autenticacao']}
+</title>
+<script type="text/javascript">
+function redirect(url) {
+	document.location=url;
+}
+</script>
+
+<style type="text/css">
+	.fundo {
+		content: ' ';
+	    display: block;
+	    position: absolute;
+	    width: 100%;
+	    height: 100%;
+	    z-index: -2;
+	    background: #eef3f8;
+	}
+	
+	.figuraEsquerdaNova {
+		background: url(${request.contextPath}/plc/midia/logo.png) 0 5px no-repeat;
+		background-size: contain;
+		display: block;
+	    position: absolute;
+	    width: 18%;
+	    height: 20%;
+	    margin-left: 4%;
+	    top: 2%;
+		z-index: -1;
+	}
+	
+	.loginContainer {
+		background-color: #ffffff;
+		border-radius: 3px;
+		padding-top: 30px;
+		margin-top: -20px;
+		width: 450px;
+		margin-left: -75px;
+	}
+	
+	.btn-login-botao-logout {
+		color: #ffffff !important;
+	}
+	
+	#base {
+	    overflow: hidden;
+	    min-height: 100%;
+	    top: 0%;
+	}
+</style>
+<meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+<link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/#{sessionScope['SESSION_CACHE'].pele}/pele.css" 	type="text/css" charset="UTF-8" />
+<link rel="StyleSheet" href="#{request.contextPath}/plc/css-w2/plc.geral.css" type="text/css" charset="UTF-8" />
+</head>
+
+<div style="float: left;">
+	<a class="figuraEsquerdaNova" href="#"/>
+</div>
+<div id="base" class="fundo"/>
+
+<body scroll="no">
+	<h:form>
+		<div class="plc-login" align="center" style="padding-bottom: 100px;">
+	
+			<div class="loginContainer">
+				<div class="ui-state-highlight plc-msg-ok plc-login-mensagem" style="-webkit-border-radius: 6px;">
+					<span class="ico iAlerta"></span>
+					<p>#{msg['jcompany.sessao.encerrada']}</p>
+				</div>
+				<div class="plc-login-botao">
+					<input type="button" class="btn-login-botao-logout" value="RETORNAR" onclick="redirect('#{request.contextPath}');"/> 
+				</div>
+			</div>
+		</div>	
+	</h:form>
+</body>
+</html>

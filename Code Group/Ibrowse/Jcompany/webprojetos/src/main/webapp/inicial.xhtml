@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<ui:composition template="/fcls/template/PlcGeralTemplate.xhtml">
+<ui:define name="plc-titulo">Web Projetos</ui:define>
+<ui:define name="plc-header-complemento">
+	<meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="stylesheet" href="#{request.contextPath}/plc/vendor/bootstrap/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="#{request.contextPath}/plc/vendor/bootstrap-icons/font/bootstrap-icons.min.css" />
+	<style type="text/css">
+		#corpo_geral {
+			background: #eef3f8;
+			color: #1f2937;
+			font-family: Arial, Helvetica, sans-serif;
+		}
+		#plc-corpo {
+			background: #eef3f8;
+			border: 0;
+			padding: 0;
+		}
+		.webprojetos-home {
+			padding: 24px;
+		}
+		.webprojetos-hero {
+			background: #ffffff;
+			border: 1px solid #d9e5f2;
+			border-radius: 8px;
+			box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+		}
+		.section-label {
+			color: #64748b;
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 0;
+			text-transform: uppercase;
+		}
+		.menu-card {
+			background: #ffffff;
+			border: 1px solid #d9e5f2;
+			border-radius: 8px;
+			height: 100%;
+			transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+		}
+		.menu-card:hover {
+			border-color: #9ec5fe;
+			box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+			transform: translateY(-2px);
+		}
+		.menu-icon {
+			align-items: center;
+			background: #e8f2ff;
+			border-radius: 8px;
+			color: #0b4f8f;
+			display: inline-flex;
+			font-size: 22px;
+			height: 44px;
+			justify-content: center;
+			width: 44px;
+		}
+		.menu-links a {
+			align-items: center;
+			border-radius: 6px;
+			color: #334155;
+			display: flex;
+			font-size: 14px;
+			justify-content: space-between;
+			padding: 9px 10px;
+			text-decoration: none;
+		}
+		.menu-links a:hover {
+			background: #f1f7ff;
+			color: #0b4f8f;
+		}
+		.status-pill {
+			background: #e8f2ff;
+			border: 1px solid #c7ddf5;
+			border-radius: 999px;
+			color: #0b4f8f;
+			font-size: 13px;
+			padding: 7px 12px;
+		}
+		.webprojetos-topo {
+			align-items: center;
+			background: #0b4f8f;
+			color: #ffffff;
+			display: flex;
+			justify-content: space-between;
+			min-height: 64px;
+			padding: 12px 24px;
+		}
+		.webprojetos-marca {
+			align-items: center;
+			display: flex;
+			font-size: 22px;
+			font-weight: 700;
+		}
+		.webprojetos-marca-icone {
+			align-items: center;
+			background: rgba(255, 255, 255, 0.14);
+			border: 1px solid rgba(255, 255, 255, 0.24);
+			border-radius: 8px;
+			display: inline-flex;
+			height: 38px;
+			justify-content: center;
+			margin-right: 12px;
+			width: 38px;
+		}
+		.webprojetos-sair {
+			border: 1px solid rgba(255, 255, 255, 0.65);
+			border-radius: 6px;
+			color: #ffffff;
+			font-size: 13px;
+			padding: 8px 12px;
+			text-decoration: none;
+		}
+		.webprojetos-sair:hover {
+			background: rgba(255, 255, 255, 0.12);
+			color: #ffffff;
+		}
+		.webprojetos-rodape {
+			background: #ffffff;
+			border-top: 1px solid #d9e5f2;
+			color: #64748b;
+			font-size: 13px;
+			padding: 12px 24px;
+		}
+	</style>
+	<script src="#{request.contextPath}/plc/vendor/bootstrap/js/bootstrap.bundle.min.js" type="text/javascript" />
+</ui:define>
+<ui:define name="plc-topo">
+	<div class="webprojetos-topo">
+		<div class="webprojetos-marca">
+			<span class="webprojetos-marca-icone"><i class="bi bi-kanban"></i></span>
+			<span>Web Projetos</span>
+		</div>
+		<a class="webprojetos-sair" href="#{request.contextPath}/f/fcls/public/loginDesconectaPlc.xhtml">
+			<i class="bi bi-box-arrow-right"></i> Sair
+		</a>
+	</div>
+</ui:define>
+<ui:define name="plc-rodape">
+	<div class="webprojetos-rodape">
+		Web Projetos
+	</div>
+</ui:define>
+<ui:define name="plc-corpo">
+	<div class="webprojetos-home">
+		<main class="container-fluid px-0">
+			<section class="webprojetos-hero p-4 p-lg-5 mb-4">
+				<div class="row align-items-center g-4">
+					<div class="col-lg-8">
+						<div class="section-label mb-2">Portfolio de Projetos</div>
+						<h1 class="h3 fw-bold mb-3">Menu inicial do WebProjetos</h1>
+						<p class="text-secondary mb-0">
+							Base jCompany preparada para cadastro, acompanhamento e consulta do ciclo de vida dos projetos.
+						</p>
+					</div>
+					<div class="col-lg-4">
+						<div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+							<span class="status-pill"><i class="bi bi-shield-check me-1"></i>Login ativo</span>
+							<span class="status-pill"><i class="bi bi-diagram-3 me-1"></i>MVC2 jCompany</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="row g-4">
+				<div class="col-md-6 col-xl-3">
+					<div class="menu-card p-4">
+						<div class="menu-icon mb-3"><i class="bi bi-folder-plus"></i></div>
+						<h2 class="h5 fw-bold">Cadastro</h2>
+						<p class="text-secondary small">Registros principais do portfolio.</p>
+						<div class="menu-links">
+							<a href="#{request.contextPath}/f/n/projetosmdt">Projetos <i class="bi bi-arrow-right-short"></i></a>
+							<a href="#{request.contextPath}/f/n/membros">Membros <i class="bi bi-arrow-right-short"></i></a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-xl-3">
+					<div class="menu-card p-4">
+						<div class="menu-icon mb-3"><i class="bi bi-list-check"></i></div>
+						<h2 class="h5 fw-bold">Atividade</h2>
+						<p class="text-secondary small">Operacoes sobre projetos em andamento.</p>
+						<div class="menu-links">
+							<a href="#{request.contextPath}/f/n/statusprojetos">Status dos Projetos <i class="bi bi-arrow-right-short"></i></a>
+							<a href="#{request.contextPath}/f/n/alocacaomembros">Alocacao de Membros <i class="bi bi-arrow-right-short"></i></a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-xl-3">
+					<div class="menu-card p-4">
+						<div class="menu-icon mb-3"><i class="bi bi-search"></i></div>
+						<h2 class="h5 fw-bold">Consultas</h2>
+						<p class="text-secondary small">Filtros e visualizacoes operacionais.</p>
+						<div class="menu-links">
+							<a href="#{request.contextPath}/f/n/projetossel?fwPlc=projetosmdt">Consultar Projetos <i class="bi bi-arrow-right-short"></i></a>
+							<a href="#{request.contextPath}/f/n/membrossel">Consultar Membros <i class="bi bi-arrow-right-short"></i></a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-xl-3">
+					<div class="menu-card p-4">
+						<div class="menu-icon mb-3"><i class="bi bi-bar-chart"></i></div>
+						<h2 class="h5 fw-bold">Relatorios</h2>
+						<p class="text-secondary small">Indicadores consolidados do portfolio.</p>
+						<div class="menu-links">
+							<a href="#{request.contextPath}/f/n/portfolio">Portfolio <i class="bi bi-arrow-right-short"></i></a>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+	</div>
+</ui:define>
+</ui:composition>
+</html>

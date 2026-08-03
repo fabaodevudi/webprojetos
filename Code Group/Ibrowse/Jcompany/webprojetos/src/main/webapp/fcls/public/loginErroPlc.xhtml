@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:plcf="http://www.powerlogic.com.br/plcf"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:cs="http://java.sun.com/jsp/jstl/core"
+	xmlns:fmt="http://java.sun.com/jsp/jstl/fmt"
+	xmlns:tr="http://myfaces.apache.org/trinidad"
+	xmlns:trh="http://myfaces.apache.org/trinidad/html" cellpadding="0"
+	cellspacing="0" width="694" height="715" border="0"
+	style="overflow: hidden;
+	width: 77%;
+	background-color: #07539c;
+	font-weight: bold;
+	line-height: 28px;">
+<c:if
+	test="#{initParam['jOssoUsa'] == 'S' and initParam['modoExecucao'] == 'P'}">
+	<cs:redirect url="/josso_login/" />
+</c:if>
+<head>
+<title>#{metadados['nomeAplicacao']}</title>
+<script type="text/javascript"
+	src="#{request.contextPath}/plc/javascript-w2/jquery/jquery-1.4.2.min.js" />
+
+<style type="text/css">
+.lookup {
+	width: 315px;
+	height: 27px;
+	border: 1px solid;
+	border-color: #858585 #E3E3E3 #E3E3E3 #858585 !important;
+	border-radius: 4px;
+}
+
+.fundo {
+	content: ' ';
+	display: block;
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	z-index: -2;
+}
+
+.figuraEsquerdaNova {
+	background: url(${request.contextPath}/plc/midia/logo.png) 0 5px
+		no-repeat;
+	background-size: contain;
+	display: block;
+	position: absolute;
+	width: 18%;
+	height: 20%;
+	margin-left: 4%;
+	top: 2%;
+	z-index: -1;
+}
+
+.loginTextClass {
+	color: #ffffff;
+	font-size: 30px;
+	padding-bottom: 8px;
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.card-header {
+	box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.42), 0 4px 25px 0px
+		rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+	margin: -15px 30px 0px;
+	border-radius: 3px;
+	display: block;
+	padding: 7px;
+	height: 30px;
+	position: relative;
+	background-color: #07539c;
+}
+
+.loginContainer {
+	background-color: #ffffff;
+	border-radius: 3px;
+	padding-top: 40px;
+	margin-top: -29px;
+	width: 450px;
+	margin-left: -75px;
+}
+
+div.plc-login label {
+	color: #07539c;
+	font-weight: bold;
+	font-size: 12px !important;
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+div.plc-login-mensagem {
+	text-align: left;
+	font-weight: bold !important;
+}
+
+div.plc-login-botao input {
+	color: #ffffff !important;
+}
+
+#base {
+	overflow: hidden;
+	min-height: 100%;
+	top: 0%;
+}
+</style>
+
+<script type="text/javascript">
+
+		$(document).ready(function(){							
+			$('#id_j_username').focus();	
+	
+			//Obtem os dados informados e verifica se o usuário está cadastrado.
+			$('#botaoLogin').click(function(data){
+				$.post('#{request.contextPath}/l.login',{'id_j_username' : $("#id_j_username").val()} , function(data2) {						
+					var divForm = document.getElementById('form');												
+					var divMensagem = document.createElement("div");
+					divMensagem.id = "mensagem";
+					divMensagem.className = "ui-corner-all ui-state-error plc-msg-erro plc-login-mensagem";												
+					if(data2 != ""){
+						$.each($.parseJSON(data2).msgObrigatoria, function(i,item){								
+							var span = document.createElement ("span");
+				            span.className = "ico iAlerta";						
+				            divMensagem.appendChild(span);
+							var p = document.createElement("p");								
+				            p.innerHTML = item;
+							divMensagem.appendChild(p);																
+						});
+						divForm.replaceChild(divMensagem,document.getElementById("mensagem"));
+					} else {
+						$('#botaoLoginSubmit').trigger('click');
+					}												
+			    });			  			    		
+			});
+		    		    
+		});
+	</script>
+
+	<script avaliar="S">
+		$(function() {
+			$("input").keydown(function(event) {
+				if (event.keyCode == 13 || event.wich == 13) {
+					$('#botaoLogin').click();
+			    }
+			});
+		});
+	</script>
+
+
+
+<link rel="StyleSheet"
+	href="#{request.contextPath}/plc/css-w2/#{sessionScope['SESSION_CACHE'].pele}/pele.css"
+	type="text/css" charset="UTF-8" />
+<link rel="StyleSheet"
+	href="#{request.contextPath}/plc/css-w2/plc.geral.css" type="text/css"
+	charset="UTF-8" />
+</head>
+
+<div id="base" class="fundo" />
+
+<body scroll="no">
+<form method="post" action="j_security_check">
+<div class="plc-login" align="center" style="padding-bottom: 100px;">
+<div class="card-header">
+<h1 class="loginTextClass">Web Projetos</h1>
+</div>
+
+<div id="form" class="loginContainer">
+<div id="mensagem" style="display: none;"
+	class="ui-corner-all ui-state-error plc-msg-erro plc-login-mensagem"></div>
+
+<div
+	class="ui-corner-all ui-state-error plc-msg-erro plc-login-mensagem">
+<span class="ico iAlerta"></span>
+<p><label jsfc="plcf:titulo"
+	tituloChave="jcompany.erro.senhasNaoConferem" /></p>
+</div>
+<div class="plc-usuario">
+<div><label jsfc="plcf:titulo"
+	tituloChave="jcompany.login.usuario" for="j_password" /></div>
+<div><input class="loginTexto" name="j_username" type="text"
+	id="id_j_username" style="width: 307px;" /></div>
+</div>
+<div class="plc-senha">
+<div><label jsfc="plcf:titulo" tituloChave="jcompany.login.senha"
+	for="j_password" /></div>
+<div><input class="loginTexto" type="password" name="j_password"
+	style="width: 307px;" /></div>
+</div>
+<div>
+<div class="plc-login-botao"><input id="botaoLoginSubmit"
+	type="submit" style="display: none;" /> <input id="botaoLogin"
+	class="plc-login-botao" name="btnLogin" type="button" value="ENTRAR"
+	title="ENTRAR" /></div>
+</div>
+</div>
+</div>
+</form>
+</body>
+</html>

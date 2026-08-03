@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+
+	<parent>
+		<groupId>powerlogic.app</groupId>
+		<artifactId>projeto-webprojetos</artifactId>
+		<version>1.0</version>
+		<relativePath>../webprojetos/projeto-pom.xml</relativePath>
+	</parent>
+
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>powerlogic.app</groupId>
+	<artifactId>webprojetos_comuns</artifactId>
+	<name>webprojetos_comuns</name>
+	
+	
+	<dependencies>
+		<dependency>
+			<groupId>powerlogic.jcompany</groupId>
+			<artifactId>jcompany_comuns</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>eclipsebirt-core</groupId>
+			<artifactId>eclipsebirt-core</artifactId>
+			<version>2.2.1.1</version>
+		</dependency>
+		<dependency>
+			<groupId>eclipsebirt-engine</groupId>
+			<artifactId>eclipsebirt-engine</artifactId>
+			<version>2.2.1.1</version>
+		</dependency>
+		<dependency>
+			<groupId>eclipsebirt-modelapi</groupId>
+			<artifactId>eclipsebirt-modelapi</artifactId>
+			<version>2.2.1.1</version>
+		</dependency>
+	</dependencies>
+	
+	<!-- Para a utilizao no jBoss 5, descomentar os codigos abaixo -->
+	
+	<!-- build>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+				<excludes>
+					<exclude>META-INF/persistence.xml</exclude>
+				</excludes>
+			</resource>
+		</resources>
+	</build -->
+
+</project> 

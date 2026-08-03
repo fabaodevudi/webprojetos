@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<components xmlns:core="http://jboss.com/products/seam/core"
+			xmlns:transaction="http://jboss.com/products/seam/transaction">
+
+    <component name="org.jboss.seam.core.init">
+        <property name="debug">false</property>
+        <property name="transactionManagementEnabled">false</property>
+    </component>
+    <!-- component class="org.jboss.seam.core.Microcontainer"></component-->
+	<core:init transaction-management-enabled="false"/>
+	<transaction:no-transaction />
+    <component name="org.jboss.seam.core.manager">
+		<property name="conversationTimeout">1200000</property>
+		<property name="concurrentRequestTimeout">100000</property>
+	</component>
+</components>

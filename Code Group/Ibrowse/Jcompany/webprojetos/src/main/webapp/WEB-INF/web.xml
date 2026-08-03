@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.5"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd">
+ <display-name>webprojetos</display-name>
+ <!-- comentar caso utilize ejb no jBoss sem cluster -->
+ <distributable/>
+ <!-- comentar caso utilize ejb no jBoss sem cluster -->
+ 
+ <!-- [INSERT FRAGMENT HERE] -->
+ 
+ 
+ <!-- Parametros para verificação de esquema no startup -->
+ <context-param>
+	<description>Endereço JNDI para pegar o Pool de Conexões com o SGBD. Para os relatorios gerados internos.</description>
+	<param-name>jndiRelatorioInternos</param-name>
+	<param-value>java:comp/env/jdbc/webprojetos</param-value>
+</context-param>
+ <context-param>
+	<description>D-Desenvolvimento, T-Teste, P-Producao.</description>
+	<param-name>modoExecucao</param-name>
+	<param-value>D</param-value>
+ </context-param>
+ 
+ <context-param>
+		<description>Versão Sistema</description>
+		<param-name>versaoAplicacao</param-name>
+		<param-value>01.00.46</param-value>
+</context-param>
+
+<!--
+ <context-param>
+ 	<description>Ativa/Desativa a verificação de Esquema automática no Startup</description>
+	<param-name>verificaEsquema</param-name>
+	<param-value>S</param-value>
+ </context-param>
+ -->
+
+ <context-param>
+   <param-name>com.sun.faces.enableRestoreView11Compatibility</param-name>
+   <param-value>true</param-value>
+</context-param>
+
+ <context-param>
+  <param-name>com.sun.faces.expressionFactory</param-name>
+  <param-value>org.apache.el.ExpressionFactoryImpl</param-value>
+ </context-param>
+ <context-param>
+  <param-name>javax.faces.STATE_SAVING_METHOD</param-name>
+  <param-value>server</param-value>
+ </context-param>
+ <context-param>
+  <description>A aplicação usa o serviço de profiler jSecurity</description>
+  <param-name>jsecurityUsa</param-name>
+  <param-value>S</param-value>
+ </context-param>
+ <context-param>
+  <description>Este é o nome da aplicação como deve aparecer em relatórios, consultas, etc</description>
+  <param-name>nomeAplicacao</param-name>
+  <param-value>WEBPROJETOS</param-value>
+ </context-param>
+ <context-param>
+  <description>Sigla da aplicação para aparecer nos títulos de páginas e onde mais for desejado</description>
+  <param-name>siglaAplicacao</param-name>
+  <param-value>WEBPROJETOS</param-value>
+ </context-param>
+ <!--  
+ <context-param>
+  <param-name>org.apache.myfaces.trinidad.CLIENT_STATE_METHOD</param-name>
+  <param-value>all</param-value>
+ </context-param> 	 
+ -->
+ 
+ <context-param>
+  <param-name>org.apache.myfaces.trinidad.CLIENT_STATE_MAX_TOKENS</param-name>
+  <param-value>100</param-value>
+ </context-param>
+ 
+ 
+ <!-- Parametros para auto complete e rest -->
+
+   <context-param>
+      <param-name>resteasy.scan</param-name>
+      <param-value>true</param-value>
+   </context-param>
+   <context-param>
+      <param-name>resteasy.resource.method-interceptors</param-name>
+      <param-value>
+         org.jboss.resteasy.core.ResourceMethodSecurityInterceptor
+      </param-value>
+   </context-param>   
+   <context-param>
+      <param-name>resteasy.servlet.mapping.prefix</param-name>
+      <param-value>/soa</param-value>
+   </context-param>
+
+ <context-param>
+  <param-name>org.jboss.seam.core.init.debug</param-name>
+  <param-value>false</param-value>
+ </context-param>
+ 
+	<context-param>
+	  <param-name>facelets.LIBRARIES</param-name>
+	  <param-value>/WEB-INF/plcf.taglib.xml;/WEB-INF/plct.taglib.xml</param-value>
+	</context-param>
+ 
+ <context-param>
+  <param-name>javax.faces.DEFAULT_SUFFIX</param-name>
+  <param-value>.jsp</param-value>
+ </context-param>
+ 
+  <context-param>
+    <param-name>facelets.VIEW_MAPPINGS</param-name>
+    <param-value>*.xhtml</param-value>
+  </context-param> 
+  
+ 
+ <context-param>
+      <param-name>org.apache.myfaces.trinidad.ALTERNATE_VIEW_HANDLER</param-name>
+      <param-value>com.sun.facelets.FaceletViewHandler</param-value>
+</context-param> 
+ 
+ <context-param>
+   <param-name>facelets.DEVELOPMENT</param-name>
+   <param-value>true</param-value>
+</context-param>
+ 
+ <context-param>
+  <!-- Maximum memory per request (in bytes) -->
+  <param-name>org.apache.myfaces.trinidad.UPLOAD_MAX_MEMORY</param-name>
+  <!-- Use 500K -->
+  <param-value>15360000</param-value>
+ </context-param>
+ <context-param>
+  <!-- Maximum disk space per request (in bytes) -->
+  <param-name>org.apache.myfaces.trinidad.UPLOAD_MAX_DISK_SPACE</param-name>
+  <!-- Use 5,000K -->
+  <param-value>15360000</param-value>
+ </context-param>
+ <context-param>
+  <!-- directory to store temporary files -->
+  <param-name>org.apache.myfaces.trinidad.UPLOAD_TEMP_DIR</param-name>
+  <!-- Use a TrinidadUploads subdirectory of /tmp -->
+  <param-value>c:/tmp/</param-value>
+ </context-param>
+  <context-param>
+  <param-name>htmlFormatoPlc</param-name>
+  <param-value>Transitional</param-value>
+ </context-param>
+ <filter>
+  <description>Coloca o padrão "utf-8" no request, para o caso da maioria das páginas</description>
+  <filter-name>PlcMasterFilter</filter-name>
+  <filter-class>com.powerlogic.jcompany.controle.filter.PlcMasterFilter</filter-class>
+ </filter>
+ <filter>
+  <filter-name>PlcClienteFilter</filter-name>
+  <filter-class>com.powerlogic.jcompany.controle.filter.PlcCacheFilter</filter-class>
+  <init-param>
+   <param-name>Cache-Control</param-name>
+   <param-value>max-age=3600</param-value>
+  </init-param>
+ </filter>
+ <filter>
+  <filter-name>PlcTrinidadFilter</filter-name>
+  <filter-class>com.powerlogic.jcompany.controle.jsf.filter.PlcTrinidadFilter</filter-class>
+ </filter>
+ <filter-mapping>
+  <filter-name>PlcClienteFilter</filter-name>
+  <url-pattern>/plc/css-w2/*</url-pattern>
+ </filter-mapping>
+ <filter-mapping>
+  <filter-name>PlcClienteFilter</filter-name>
+  <url-pattern>/plc/javascript/*</url-pattern>
+ </filter-mapping>
+ <filter-mapping>
+  <filter-name>PlcClienteFilter</filter-name>
+  <url-pattern>/plc/javascript-w2/*</url-pattern>
+ </filter-mapping> 
+ <filter-mapping>
+  <filter-name>PlcClienteFilter</filter-name>
+  <url-pattern>/plc/midia/*</url-pattern>
+ </filter-mapping>
+ <filter-mapping>
+  <filter-name>PlcMasterFilter</filter-name>
+  <url-pattern>/plc/jsps/*</url-pattern>
+ </filter-mapping>
+ <filter-mapping>
+  <filter-name>PlcMasterFilter</filter-name>
+  <url-pattern>/plc/recursos/*</url-pattern>
+ </filter-mapping>
+ <filter-mapping>
+  <filter-name>PlcMasterFilter</filter-name>
+  <url-pattern>/plc/doc/*</url-pattern>
+ </filter-mapping>
+ <filter-mapping>
+  <filter-name>PlcMasterFilter</filter-name>
+  <servlet-name>FacesServlet</servlet-name>
+ </filter-mapping>
+ <filter-mapping>
+  <filter-name>PlcMasterFilter</filter-name>
+  <url-pattern>/plcjsecurity.auto.cadastro.do</url-pattern>
+ </filter-mapping> 
+ <filter-mapping>
+  <filter-name>PlcTrinidadFilter</filter-name>
+  <servlet-name>FacesServlet</servlet-name>
+ </filter-mapping>
+ <!-- Java CDI -->
+ <!-- Comentar caso utilize jBoss 5  -->
+ <listener>
+   <listener-class>com.powerlogic.jcompany.controle.listener.PlcWeldListener</listener-class>
+ </listener>
+ <!-- Comentar caso utilize jBoss 5  -->
+ <listener>
+  <listener-class>br.com.prova.webprojetos.controle.listener.AppServletContextListener</listener-class>
+ </listener>
+ <listener>
+  <listener-class>br.com.prova.webprojetos.controle.listener.AppHttpSessionListener</listener-class>
+ </listener>
+ <listener>
+  <listener-class>org.jboss.seam.servlet.SeamListener</listener-class>
+ </listener>
+ 
+  <!-- Parametros para auto complete e rest -->
+
+ 	<listener>
+      <listener-class>org.jboss.resteasy.plugins.server.servlet.ResteasyBootstrap</listener-class>
+   </listener>
+   
+   <servlet>
+      <servlet-name>Resteasy</servlet-name>
+      <servlet-class>org.jboss.resteasy.plugins.server.servlet.HttpServletDispatcher</servlet-class>
+   </servlet>
+
+ <servlet>
+  <servlet-name>FacesServlet</servlet-name>
+  <servlet-class>javax.faces.webapp.FacesServlet</servlet-class>
+  <load-on-startup>1</load-on-startup>
+ </servlet>
+ <servlet>
+  <servlet-name>DownloadServlet</servlet-name>
+  <servlet-class>com.powerlogic.jcompany.controle.jsf.servlet.PlcDownloadImagemServlet</servlet-class>
+  <load-on-startup>1</load-on-startup>
+ </servlet>
+ <servlet>
+	<servlet-name>PlcExportacaoJsfServlet</servlet-name>
+	<servlet-class>com.powerlogic.jcompany.controle.jsf.servlet.PlcExportacaoJsfServlet</servlet-class>
+	<load-on-startup>1</load-on-startup>
+ </servlet>
+ <servlet>
+  <servlet-name>PlcTrinidadResourceServlet</servlet-name>
+  <servlet-class>com.powerlogic.jcompany.controle.jsf.servlet.PlcTrinidadResourceServlet</servlet-class>
+ </servlet>
+<servlet>
+	<servlet-name>PlcLog4jConfigurationServlet</servlet-name>
+	<servlet-class>com.powerlogic.jcompany.controle.servlet.PlcLog4jConfigurationServlet</servlet-class>
+	<load-on-startup>1</load-on-startup>
+</servlet>
+
+<servlet>
+  <display-name>LoginRegistroParametrosServlet</display-name>
+  <servlet-name>LoginRegistroParametrosServlet</servlet-name>
+  <servlet-class>br.com.prova.webprojetos.controle.servlet.LoginRegistroParametrosServlet</servlet-class>
+  <load-on-startup>1</load-on-startup>
+ </servlet>
+
+<servlet-mapping>
+	<servlet-name>PlcLog4jConfigurationServlet</servlet-name>
+	<url-pattern>/plc/log4j</url-pattern>
+</servlet-mapping>
+ 
+ <servlet-mapping>
+  <servlet-name>FacesServlet</servlet-name>
+  <url-pattern>/f/*</url-pattern>
+ </servlet-mapping>
+ <servlet-mapping>
+  <servlet-name>DownloadServlet</servlet-name>
+  <url-pattern>/d/*</url-pattern>
+ </servlet-mapping>
+   
+ <!-- Parametros para auto complete e rest -->
+ 
+   <servlet-mapping>
+      <servlet-name>Resteasy</servlet-name>
+      <url-pattern>/soa/*</url-pattern>
+   </servlet-mapping>
+
+ <servlet-mapping>
+	<servlet-name>PlcExportacaoJsfServlet</servlet-name>
+	<url-pattern>/exportacaojsf/*</url-pattern>
+</servlet-mapping>	
+
+ <!-- This cannot be configured currently -->
+ <servlet-mapping>
+  <servlet-name>PlcTrinidadResourceServlet</servlet-name>
+  <url-pattern>/adf/*</url-pattern>
+ </servlet-mapping>
+ 
+  <servlet-mapping>
+  <servlet-name>LoginRegistroParametrosServlet</servlet-name>
+  <url-pattern>/l.login/*</url-pattern>
+ </servlet-mapping>
+ <session-config>
+  <session-timeout>30</session-timeout>
+ </session-config>
+ <welcome-file-list>
+  <welcome-file>f/inicial.xhtml</welcome-file>
+ </welcome-file-list>
+ <error-page>
+  <error-code>403</error-code>
+  <location>/f/fcls/erros/erro403.xhtml</location>
+ </error-page>
+ <error-page>
+  <error-code>503</error-code>
+  <location>/f/fcls/erros/erro503.xhtml</location>
+ </error-page>
+ <error-page>
+  <error-code>400</error-code>
+  <location>/f/fcls/erros/erro400.xhtml</location>
+ </error-page>
+ <error-page>
+  <error-code>408</error-code>
+  <location>/f/fcls/erros/erro408.xhtml</location>
+ </error-page>
+ <error-page>
+  <error-code>597</error-code>
+  <location>/f/fcls/erros/erro597.xhtml</location>
+ </error-page>
+ <error-page>
+  <error-code>599</error-code>
+  <location>/f/fcls/erros/erro599.xhtml</location>
+ </error-page>
+ <error-page>
+  <error-code>401</error-code>
+  <location>/f/fcls/erros/erro401.xhtml</location>
+ </error-page>
+ <error-page>
+  <error-code>500</error-code>
+  <location>/f/fcls/erros/erro500.xhtml</location>
+ </error-page>
+ <error-page>
+  <error-code>404</error-code>
+  <location>/f/fcls/erros/erro404.xhtml</location>
+ </error-page>
+ <security-constraint>
+  <display-name>Páginas Públicas</display-name>
+  <web-resource-collection>
+   <web-resource-name>Páginas Públicas</web-resource-name>
+   <url-pattern>/f/n/autenticidadedocumentotramitanexocon</url-pattern>
+  </web-resource-collection>
+ </security-constraint>
+ <security-constraint>
+  <display-name>Restrição de Página Inicial</display-name>
+  <web-resource-collection>
+   <web-resource-name>Todas as Páginas</web-resource-name>
+   <url-pattern>/inicial.xhtml</url-pattern>
+   <url-pattern>/f/*</url-pattern>
+   <url-pattern>/plc/jsps/geralUsuOnlinePlc.jsp</url-pattern>
+  </web-resource-collection>
+  <auth-constraint>
+   <role-name>Membros</role-name>
+   <role-name>Demo</role-name>
+   <role-name>Administrador</role-name>
+  </auth-constraint>
+ </security-constraint>
+ <security-constraint>
+  <display-name>Acessos do Menu Área Técnica</display-name>
+  <web-resource-collection>
+   <web-resource-name>Geração de DDL</web-resource-name>
+   <url-pattern>/f/t/plc/esquema</url-pattern>
+  </web-resource-collection>
+  <web-resource-collection>
+   <web-resource-name>Log4j</web-resource-name>
+   <url-pattern>/plc/log4j</url-pattern>
+  </web-resource-collection>
+  <auth-constraint>
+   <description>Área Técnica</description>
+   <role-name>AreaTecnica</role-name>
+  </auth-constraint>
+ </security-constraint>
+  <security-constraint>
+  <display-name>Url's Erro</display-name>
+  <web-resource-collection>
+   <web-resource-name>Url's Erro</web-resource-name>
+   <url-pattern>/f/fcls/erros/erro400.xhtml</url-pattern>
+   <url-pattern>/f/fcls/erros/erro401.xhtml</url-pattern>
+   <url-pattern>/f/fcls/erros/erro403.xhtml</url-pattern>
+   <url-pattern>/f/fcls/erros/erro404.xhtml</url-pattern>
+   <url-pattern>/f/fcls/erros/erro408.xhtml</url-pattern>
+   <url-pattern>/f/fcls/erros/erro500.xhtml</url-pattern>
+   <url-pattern>/f/fcls/erros/erro503.xhtml</url-pattern>
+   <url-pattern>/f/fcls/erros/erro597.xhtml</url-pattern>
+   <url-pattern>/f/fcls/erros/erro599.xhtml</url-pattern>
+  </web-resource-collection>
+ </security-constraint>
+  <security-constraint>
+  <display-name>jCompany</display-name>
+  <web-resource-collection>
+   <web-resource-name>jCompany</web-resource-name>
+	<description>Acesso aos actions restritos do jCompany</description>
+	<url-pattern>/plc/esquema.do</url-pattern>
+	<url-pattern>/plc/hqlinterativoPlc.do</url-pattern>
+	<url-pattern>/plc/dispatchPlc.do</url-pattern>
+	<url-pattern>/plc/reiniciaPlc.do</url-pattern>
+	<url-pattern>/plc/trocarMonitPerfPlc.do</url-pattern>
+	<url-pattern>/plc/trocarAopNivelPlc.do</url-pattern>
+	<url-pattern>/plc/infoPlc.do</url-pattern>
+	<url-pattern>/plc/infoPlc.do</url-pattern>
+	<url-pattern>/plc/personalizarVariaveis.do</url-pattern>
+	<url-pattern>/plc/monitoraTomcatPlc.do</url-pattern>
+	<url-pattern>/plc/monitoraMemoriaPlc.do</url-pattern>
+	<url-pattern>/plc/monitoraULTPlc.do</url-pattern>
+	<url-pattern>/plc/monitoraULTPlc.do</url-pattern>
+  </web-resource-collection>
+  <auth-constraint>
+   <description>Somente estas roles podem  acessar</description>
+   <role-name>Administrador</role-name>
+   <role-name>AreaTecnica</role-name>
+  </auth-constraint>
+ </security-constraint>
+ 
+ <login-config>
+  <auth-method>FORM</auth-method>
+  <realm-name>default</realm-name>
+  <form-login-config>
+   <form-login-page>/f/fcls/public/loginPlc.xhtml</form-login-page>
+   <form-error-page>/f/fcls/public/loginErroPlc.xhtml</form-error-page>
+  </form-login-config>
+ </login-config>
+ <security-role>
+  <role-name>Suporte</role-name>
+ </security-role>
+ <security-role>
+  <description>Area de RH</description>
+  <role-name>RH</role-name>
+ </security-role>
+ <security-role>
+  <role-name>Administrador</role-name>
+ </security-role>
+ <security-role>
+  <description>Usuários para demonstração</description>
+  <role-name>Demo</role-name>
+ </security-role>
+ <security-role>
+  <description>Todos os usuários com Login</description>
+  <role-name>Membros</role-name>
+ </security-role>
+ <security-role>
+  <description>Area Técnica</description>
+  <role-name>AreaTecnica</role-name>
+ </security-role>
+ <resource-ref>
+  <description>Endereço JNDI para pegar o Pool de Conexões com o SGBD. Este
+			pool deve ser configurado no Application Server e registrado
+			com o endereço acima: jdbc/webprojetos</description>
+  <res-ref-name>jdbc/webprojetos</res-ref-name>
+  <res-type>javax.sql.DataSource</res-type>
+  <res-auth>Container</res-auth>
+  <res-sharing-scope>Shareable</res-sharing-scope>
+ </resource-ref>
+ <resource-ref>
+  <description>Datasource de Seguranca</description>
+  <res-ref-name>jdbc/jsecurity3</res-ref-name>
+  <res-type>javax.sql.DataSource</res-type>
+  <res-auth>Container</res-auth>
+  <res-sharing-scope>Shareable</res-sharing-scope>
+ </resource-ref>
+ <!--  Java CDI -->
+ <!-- Comentar caso utilize jBoss 5  -->
+ <resource-env-ref>
+   <resource-env-ref-name>BeanManager</resource-env-ref-name>
+   <resource-env-ref-type>javax.enterprise.inject.spi.BeanManager</resource-env-ref-type>
+ </resource-env-ref>
+ <!-- Comentar caso utilize jBoss 5  -->
+ 
+
+ 
+</web-app>

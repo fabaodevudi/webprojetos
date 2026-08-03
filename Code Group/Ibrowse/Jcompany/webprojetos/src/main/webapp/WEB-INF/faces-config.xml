@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config xmlns="http://java.sun.com/xml/ns/javaee" 
+              xmlns:xi="http://www.w3.org/2001/XInclude" 
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+              version="1.2" 
+              xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-facesconfig_1_2.xsd">
+  <application>
+    <default-render-kit-id>com.powerlogic.jsf.renderkit</default-render-kit-id>
+    <navigation-handler>com.powerlogic.jcompany.controle.jsf.navigation.PlcNavigationManager</navigation-handler>
+    <view-handler>com.powerlogic.jcompany.controle.jsf.viewhandler.PlcFaceletsViewHandler</view-handler>
+  </application>
+
+  <navigation-rule>
+    <from-view-id>/*</from-view-id>
+    <navigation-case>
+      <from-outcome>logout</from-outcome>
+      <to-view-id>/fcls/public/loginDesconectaPlc.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <display-name>Cadastro de Projetos</display-name>
+    <from-view-id>/n/projetosmdt</from-view-id>
+    <navigation-case>
+      <from-outcome>mesmaPagina</from-outcome>
+      <to-view-id>/n/projetosmdt</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>novo</from-outcome>
+      <to-view-id>/n/projetosmdt</to-view-id>
+      <redirect/>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>abre</from-outcome>
+      <to-view-id>/n/projetossel</to-view-id>
+      <redirect/>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <display-name>Consulta de Projetos</display-name>
+    <from-view-id>/n/projetossel</from-view-id>
+    <navigation-case>
+      <from-outcome>mesmaPagina</from-outcome>
+      <to-view-id>/n/projetossel</to-view-id>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>edita</from-outcome>
+      <to-view-id>/n/projetosmdt</to-view-id>
+      <redirect/>
+    </navigation-case>
+    <navigation-case>
+      <from-outcome>novo</from-outcome>
+      <to-view-id>/n/projetosmdt</to-view-id>
+      <redirect/>
+    </navigation-case>
+  </navigation-rule>
+
+  <lifecycle>
+    <phase-listener>br.com.prova.webprojetos.controle.listener.AppPhaseListener</phase-listener>
+  </lifecycle>
+</faces-config>

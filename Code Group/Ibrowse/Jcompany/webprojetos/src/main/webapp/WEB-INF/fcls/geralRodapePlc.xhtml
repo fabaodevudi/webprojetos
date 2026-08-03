@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+	  xmlns:c="http://java.sun.com/jstl/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:tr="http://myfaces.apache.org/trinidad"
+	  xmlns:trh="http://myfaces.apache.org/trinidad/html"
+	  xmlns:plcf="http://www.powerlogic.com.br/plcf"  style="background-color:#1C3F69;" >
+<head>
+</head>
+<body>
+	<div id="plc-rodape" class="ui-widget plc-rodape" >
+		<ui:composition>
+		  <f:loadBundle basename="jCompanyResources" var="jCompanyResources" />  
+		  <tr:form id="rodape">
+<h1 style="visibility:hidden;width:1px;height:1px;">
+<plcf:botaoAcao acao="desconecta" label="jcompany.evt.desconectar" styleClass="display:none" botaoArrayID="DESCONECTAR" id="plc-acao-desconecta" class="plc-acao-desconecta" />
+</h1>
+</tr:form>
+		  		<div id="plc-rodape-bemvindo" class="plc-rodape-bemvindo" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+					<span class="ico iBemvindo"></span>
+					<div class="plc-rodape-bemvindo-t1">#{jCompanyResources['label.seja.bem.vindo']}</div>
+					<div class="plc-rodape-bemvindo-t2">#{sessionScope.USER_INFO['loginUsuario']}.</div>
+				</div>					
+				<div id="plc-rodape-timeout" class="plc-rodape-timeout" title="#{jCompanyResources['label.timeout']}" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+					<span class="ico iTempologado"></span> Tempo sessão: <em>#{plcComponenteVisual.maxInactiveInterval / 60}m</em>
+				</div>
+			
+				<div id="plc-rodape-timeout" class="plc-rodape-timeout" title="#{jCompanyResources['label.timeout']}" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+			        <span class="ico iHoralogin"></span> Hora login: <em>#{plcComponenteVisual.horas}:#{plcComponenteVisual.minutos}</em>
+				</div>
+		</ui:composition>
+	</div>
+</body>
+</html>

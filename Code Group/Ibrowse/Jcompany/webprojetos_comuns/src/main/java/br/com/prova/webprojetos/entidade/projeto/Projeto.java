@@ -1,0 +1,163 @@
+package br.com.prova.webprojetos.entidade.projeto;
+
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
+import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.MappedSuperclass;
+import javax.persistence.OneToMany;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+import javax.validation.Valid;
+
+import br.com.prova.webprojetos.entidade.AppBaseEntity;
+import br.com.prova.webprojetos.entidade.membro.MembroEntity;
+
+import com.powerlogic.jcompany.dominio.valida.PlcValidacaoUnificada;
+
+@MappedSuperclass
+@PlcValidacaoUnificada
+public abstract class Projeto extends AppBaseEntity {
+	private static final long serialVersionUID = 1L;
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.AUTO, generator = "SE_PROJETO")
+	@Column(name = "OID_PROJETO", nullable = false, length = 9)
+	private Long id;
+
+	@Column(name = "NM_PROJETO", nullable = false, length = 120)
+	private String nome;
+
+	@Column(name = "DS_PROJETO", nullable = true, length = 4000)
+	private String descricao;
+
+	@Temporal(TemporalType.TIMESTAMP)
+	@Column(name = "DT_INICIO", nullable = true, length = 11)
+	private Date dataInicio;
+
+	@Temporal(TemporalType.TIMESTAMP)
+	@Column(name = "DT_PREVISAO_TERMINO", nullable = true, length = 11)
+	private Date previsaoTermino;
+
+	@Temporal(TemporalType.TIMESTAMP)
+	@Column(name = "DT_REAL_TERMINO", nullable = true, length = 11)
+	private Date dataRealTermino;
+
+	@Column(name = "VR_ORCAMENTO_TOTAL", nullable = true, length = 15, precision = 15, scale = 2)
+	private BigDecimal orcamentoTotal;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "TP_STATUS", nullable = false, length = 30)
+	private StatusProjeto status = StatusProjeto.EM_ANALISE;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "TP_RISCO", nullable = false, length = 30)
+	private RiscoProjeto risco = RiscoProjeto.NAO_AVALIADO;
+
+	@Valid
+	@ManyToOne(targetEntity = MembroEntity.class, fetch = FetchType.LAZY)
+	@JoinColumn(name = "OID_GERENTE", referencedColumnName = "OID_MEMBRO", nullable = true)
+	private MembroEntity gerenteResponsavel;
+
+	@OneToMany(targetEntity = ProjetoMembroEntity.class, fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "projeto")
+	@JoinColumn(name = "OID_PROJETO")
+	private List<ProjetoMembro> membros;
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getNome() {
+		return nome;
+	}
+
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
+
+	public String getDescricao() {
+		return descricao;
+	}
+
+	public void setDescricao(String descricao) {
+		this.descricao = descricao;
+	}
+
+	public Date getDataInicio() {
+		return dataInicio;
+	}
+
+	public void setDataInicio(Date dataInicio) {
+		this.dataInicio = dataInicio;
+	}
+
+	public Date getPrevisaoTermino() {
+		return previsaoTermino;
+	}
+
+	public void setPrevisaoTermino(Date previsaoTermino) {
+		this.previsaoTermino = previsaoTermino;
+	}
+
+	public Date getDataRealTermino() {
+		return dataRealTermino;
+	}
+
+	public void setDataRealTermino(Date dataRealTermino) {
+		this.dataRealTermino = dataRealTermino;
+	}
+
+	public BigDecimal getOrcamentoTotal() {
+		return orcamentoTotal;
+	}
+
+	public void setOrcamentoTotal(BigDecimal orcamentoTotal) {
+		this.orcamentoTotal = orcamentoTotal;
+	}
+
+	public StatusProjeto getStatus() {
+		return status;
+	}
+
+	public void setStatus(StatusProjeto status) {
+		this.status = status;
+	}
+
+	public RiscoProjeto getRisco() {
+		return risco;
+	}
+
+	public void setRisco(RiscoProjeto risco) {
+		this.risco = risco;
+	}
+
+	public MembroEntity getGerenteResponsavel() {
+		return gerenteResponsavel;
+	}
+
+	public void setGerenteResponsavel(MembroEntity gerenteResponsavel) {
+		this.gerenteResponsavel = gerenteResponsavel;
+	}
+
+	public List<ProjetoMembro> getMembros() {
+		return membros;
+	}
+
+	public void setMembros(List<ProjetoMembro> membros) {
+		this.membros = membros;
+	}
+}

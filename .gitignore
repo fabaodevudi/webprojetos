@@ -1,0 +1,28 @@
+# Ignore legacy/unrelated projects at root
+/Ibrowse/
+/jaguar/
+
+# Ignore manuals and framework code inside Code Group
+Code Group/manual/
+Code Group/jaguar/
+
+# Ignore Maven build output
+**/target/
+
+# Ignore IDE-specific files
+**/.project
+**/.classpath
+**/.settings/
+**/.idea/
+**/*.iml
+**/*.ipr
+**/*.iws
+
+# Ignore temporary, log, and local environment files
+**/*.tmp
+**/*.swp
+**/*~
+**/.DS_Store
+**/Thumbs.db
+**/cookie.txt
+**/portfolio_cookie.txt

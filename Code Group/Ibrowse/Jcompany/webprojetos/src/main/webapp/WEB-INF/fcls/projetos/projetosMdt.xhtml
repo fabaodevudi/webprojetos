@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:plcf="http://www.powerlogic.com.br/plcf"
+	xmlns:tr="http://myfaces.apache.org/trinidad"
+	xmlns:trh="http://myfaces.apache.org/trinidad/html">
+	<ui:composition>
+		<div class="webprojetos-form-section">
+			<div class="webprojetos-section-title">Dados do Projeto</div>
+			<div class="row g-3 align-items-start webprojetos-form-row">
+				<div class="col-12 col-xl-8 webprojetos-required-field">
+					<plcf:titulo tituloChave="label.nome"/>
+					<plcf:texto id="nome" value="#{plcEntidade.nome}" tamanho="80" tamanhoMaximo="120" ajudaChave="ajuda.nome" obrigatorio="S"/>
+				</div>
+				<div class="col-12 col-md-6 col-xl-4 webprojetos-required-field">
+					<plcf:titulo tituloChave="label.status"/>
+					<plcf:comboEstatico id="status" value="#{plcEntidade.status}" dominio="StatusProjeto" exibeBranco="N" ajudaChave="ajuda.status"/>
+				</div>
+			</div>
+			<div class="row g-3 align-items-start webprojetos-form-row">
+				<div class="col-12 col-md-6 col-xl-3 webprojetos-required-field">
+					<plcf:titulo tituloChave="label.risco"/>
+					<plcf:comboEstatico id="risco" value="#{plcEntidade.risco}" dominio="RiscoProjeto" exibeBranco="N" ajudaChave="ajuda.risco"/>
+				</div>
+				<div class="col-12 col-sm-6 col-md-3 col-xl-2 webprojetos-date-field">
+					<plcf:titulo tituloChave="label.dataInicio"/>
+					<h:inputText id="dataInicio" value="#{plcEntidade.dataInicio}" maxlength="10">
+						<f:convertDateTime pattern="dd/MM/yyyy" locale="pt_BR" timeZone="America/Sao_Paulo" />
+					</h:inputText>
+				</div>
+				<div class="col-12 col-sm-6 col-md-3 col-xl-2 webprojetos-date-field">
+					<plcf:titulo tituloChave="label.previsaoTermino"/>
+					<h:inputText id="previsaoTermino" value="#{plcEntidade.previsaoTermino}" maxlength="10">
+						<f:convertDateTime pattern="dd/MM/yyyy" locale="pt_BR" timeZone="America/Sao_Paulo" />
+					</h:inputText>
+				</div>
+				<div class="col-12 col-md-6 col-xl-3 webprojetos-money-field">
+					<plcf:titulo tituloChave="label.orcamentoTotal"/>
+					<plcf:numerico id="orcamentoTotal" value="#{plcEntidade.orcamentoTotal}" tamanho="15" tamanhoMaximo="15" numCasas="2" ajudaChave="ajuda.orcamentoTotal"/>
+				</div>
+			</div>
+			<div class="row g-3 align-items-start webprojetos-form-row">
+				<div class="col-12">
+					<plcf:titulo tituloChave="label.descricao"/>
+					<plcf:area id="descricao" value="#{plcEntidade.descricao}" numLinhas="5" colunas="120" ajudaChave="ajuda.descricao"/>
+				</div>
+			</div>
+		</div>
+	</ui:composition>
+</html>

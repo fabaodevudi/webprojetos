@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<Context displayName="webprojetos" 
+         docBase="webprojetos" 
+         path="webprojetos" 
+         privileged="true" swallowOutput="off">
+
+ <Resource name="jdbc/webprojetos" type="javax.sql.DataSource"
+			  driverClassName="oracle.jdbc.OracleDriver"
+		  	  url="jdbc:oracle:thin:@172.16.0.119:1521:prova"
+		  	  username="seguro_prova" password="homologacao"
+		  	  maxActive="50" maxWait="-1" maxIdle="10"
+		  	  removeAbandoned="true" logAbandoned="true" /> 
+	    
+	<Resource name="jdbc/jsecurity3" type="javax.sql.DataSource" driverClassName="oracle.jdbc.OracleDriver"	
+			  url="jdbc:oracle:thin:@172.16.0.118:1521:prova"
+			  username="postgre"
+			  password="portal"
+			  maxActive="500"
+			  maxWait="-1"
+			  maxIdle="10" 
+			  removeAbandoned="true" 
+			  logAbandoned="false" />
+ 
+  <Realm className="org.apache.catalina.realm.JAASRealm"
+			appName="jsecurity"
+			userClassNames="com.powerlogic.jsecurity.jaas.User"
+			roleClassNames="com.powerlogic.jsecurity.jaas.Role"
+			debug="0"/>	
+
+</Context>
+

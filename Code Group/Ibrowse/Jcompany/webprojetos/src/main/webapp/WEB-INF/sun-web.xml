@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sun-web-app PUBLIC "-//Sun Microsystems, Inc.//DTD Application Server 8.1 Servlet 2.4//EN" "http://www.sun.com/software/appserver/dtds/sun-web-app_2_4-1.dtd">
+<sun-web-app>
+  <context-root>/webprojetos</context-root>
+  
+  <security-role-mapping>
+    <role-name>Administrador</role-name>
+    <group-name>Administrador</group-name>
+  </security-role-mapping>
+  <security-role-mapping>
+    <role-name>Membros</role-name>
+    <group-name>Membros</group-name>
+  </security-role-mapping>
+  <security-role-mapping>
+    <role-name>AreaTecnica</role-name>
+    <group-name>AreaTecnica</group-name>
+  </security-role-mapping>
+  
+</sun-web-app>

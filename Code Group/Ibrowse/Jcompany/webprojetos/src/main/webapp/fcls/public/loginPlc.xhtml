@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:plcf="http://www.powerlogic.com.br/plcf"
+	xmlns:plct="http://www.powerlogic.com.br/plct"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:cs="http://java.sun.com/jsp/jstl/core"
+	xmlns:fmt="http://java.sun.com/jsp/jstl/fmt"
+	xmlns:tr="http://myfaces.apache.org/trinidad"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	xmlns:trh="http://myfaces.apache.org/trinidad/html" cellpadding="0"
+	cellspacing="0" width="694" height="715" border="0"
+	style="overflow: hidden;
+	width: 77%;
+	background-color: #07539c;
+	font-weight: bold;
+	line-height: 28px;">
+<c:if
+	test="#{initParam['jOssoUsa'] == 'S' and initParam['modoExecucao'] == 'P' and fn:contains(header['User-Agent'], 'Mozilla') }">
+	<cs:redirect url="/josso_login/" />
+</c:if>
+
+<head>
+<title>#{metadados['nomeAplicacao']}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script type="text/javascript"
+	src="#{request.contextPath}/plc/javascript-w2/jquery/jquery-1.4.2.min.js" />
+<link rel="stylesheet" href="#{request.contextPath}/plc/vendor/bootstrap/css/bootstrap.min.css" />
+<link rel="stylesheet" href="#{request.contextPath}/plc/vendor/bootstrap-icons/font/bootstrap-icons.min.css" />
+
+<style type="text/css">
+html,
+body {
+	min-height: 100%;
+}
+body {
+	background: #eef3f8;
+	color: #1f2937;
+	font-family: Arial, Helvetica, sans-serif;
+}
+.login-shell {
+	min-height: 100vh;
+}
+.login-side {
+	background: #0b4f8f;
+	color: #ffffff;
+	min-height: 100vh;
+	padding: 48px;
+}
+.login-brand {
+	align-items: center;
+	background: rgba(255, 255, 255, 0.14);
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	border-radius: 8px;
+	display: inline-flex;
+	font-size: 26px;
+	height: 52px;
+	justify-content: center;
+	width: 52px;
+}
+.login-card {
+	background: #ffffff;
+	border: 1px solid #d9e5f2;
+	border-radius: 8px;
+	box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+	max-width: 440px;
+	width: 100%;
+}
+.form-label {
+	color: #334155;
+	font-size: 13px;
+	font-weight: 700;
+}
+.btn-primary {
+	background: #0b4f8f;
+	border-color: #0b4f8f;
+}
+.btn-primary:hover {
+	background: #083f73;
+	border-color: #083f73;
+}
+div.plc-login-mensagem {
+	text-align: left;
+	font-weight: bold !important;
+}
+</style>
+
+	<script type="text/javascript">
+		$(document).ready(function(){							
+			$('#id_j_username').focus();	
+	
+			//Obtem os dados informados e verifica se o usuário está cadastrado.
+			$('#botaoLogin').click(function(data){
+				$.post('#{request.contextPath}/l.login',{'id_j_username' : $("#id_j_username").val()} , function(data2) {						
+					var divForm = document.getElementById('form');												
+					var divMensagem = document.createElement("div");
+					divMensagem.id = "mensagem";
+					divMensagem.className = "ui-corner-all ui-state-error plc-msg-erro plc-login-mensagem";												
+					if(data2 != ""){
+						$.each($.parseJSON(data2).msgObrigatoria, function(i,item){								
+							var span = document.createElement ("span");
+				            span.className = "ico iAlerta";						
+				            divMensagem.appendChild(span);
+							var p = document.createElement("p");								
+				            p.innerHTML = item;
+							divMensagem.appendChild(p);																
+						});
+						divForm.replaceChild(divMensagem,document.getElementById("mensagem"));
+					} else {
+						$('#botaoLoginSubmit').trigger('click');
+					}												
+			    });			  			    		
+			});
+		    		    
+		});
+	</script>
+
+	<script avaliar="S">
+		$(function() {
+			$("input").keydown(function(event) {
+				if (event.keyCode == 13 || event.wich == 13) {
+					$('#botaoLogin').click();
+			    }
+			});
+		});
+	</script>
+
+<link rel="StyleSheet"
+	href="#{request.contextPath}/plc/css-w2/#{sessionScope['SESSION_CACHE'].pele}/pele.css"
+	type="text/css" charset="UTF-8" />
+<link rel="StyleSheet"
+	href="#{request.contextPath}/plc/css-w2/plc.geral.css" type="text/css"
+	charset="UTF-8" />
+</head>
+
+<c:choose>
+	<c:when test="#{plct:cacheService('ERRO_INI_PLC') != null}">
+		<body
+			onLoad="redireciona('#{request.contextPath}/f/fcls/erros/erro597.xhtml');" />
+	</c:when>
+	<c:otherwise>
+		<body onkeypress="submitEnter(this,event)">
+
+		<form method="post" action="#{request.contextPath}/j_security_check">
+		<div class="container-fluid login-shell">
+			<div class="row min-vh-100">
+				<div class="col-lg-6 d-none d-lg-flex login-side flex-column justify-content-between">
+					<div>
+						<div class="login-brand mb-4"><i class="bi bi-kanban"></i></div>
+						<h1 class="display-6 fw-bold mb-3">Web Projetos</h1>
+						<p class="lead mb-0">Gestão de portfólio de projetos sobre a infraestrutura jCompany.</p>
+					</div>
+					<div class="small opacity-75">Base MVC2 autenticada</div>
+				</div>
+				<div class="col-lg-6 d-flex align-items-center justify-content-center p-4">
+					<div id="form" class="login-card p-4 p-md-5">
+						<div class="mb-4">
+							<div class="text-uppercase text-secondary small fw-bold mb-2">Acesso ao sistema</div>
+							<h2 class="h4 fw-bold mb-0">Entrar no Web Projetos</h2>
+						</div>
+						<div id="mensagem" style="display: none;"
+							class="alert alert-danger plc-login-mensagem"></div>
+						<div class="mb-3">
+							<label class="form-label" for="id_j_username">Usuario</label>
+							<input class="form-control form-control-lg" name="j_username" type="text"
+								id="id_j_username" />
+						</div>
+						<div class="mb-4">
+							<label class="form-label" for="j_password">Senha</label>
+							<input class="form-control form-control-lg" type="password" name="j_password" id="j_password"
+								onkeypress="submitEnter(this,event)" />
+						</div>
+						<input id="botaoLoginSubmit" type="submit" style="display: none;" />
+						<input id="botaoLogin" class="btn btn-primary btn-lg w-100" name="btnLogin" type="submit" value="ENTRAR"
+							title="ENTRAR" />
+					</div>
+				</div>
+			</div>
+		</div>
+		</form>
+		</body>
+
+	</c:otherwise>
+</c:choose>
+
+</html>

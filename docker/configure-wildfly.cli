@@ -1,0 +1,22 @@
+embed-server --server-config=standalone.xml
+
+# 1. Adicionar modulo do driver do PostgreSQL
+module add --name=org.postgresql --resources=/tmp/postgresql-42.7.3.jar --dependencies=javax.api,javax.transaction.api
+
+# 2. Registrar o driver JDBC do PostgreSQL
+/subsystem=datasources/jdbc-driver=postgres:add(driver-name=postgres,driver-module-name=org.postgresql,driver-class-name=org.postgresql.Driver)
+
+# 3. Criar Datasource para rhdemo
+data-source add --name=rhdemoDS --jndi-name=java:/jdbc/rhdemo --driver-name=postgres --connection-url=jdbc:postgresql://db:5432/samae --user-name=samae --password=samae --check-valid-connection-sql="SELECT 1" --background-validation=true
+
+# 4. Criar Datasource para portfolio
+data-source add --name=portfolioDS --jndi-name=java:/jdbc/portfolio --driver-name=postgres --connection-url=jdbc:postgresql://db:5432/samae --user-name=samae --password=samae --check-valid-connection-sql="SELECT 1" --background-validation=true
+
+# 5. Criar Datasource para webcompras (usado pelo persistence.xml)
+data-source add --name=webcomprasDS --jndi-name=java:/jdbc/webcompras --driver-name=postgres --connection-url=jdbc:postgresql://db:5432/samae --user-name=samae --password=samae --check-valid-connection-sql="SELECT 1" --background-validation=true
+
+# 6. Criar Datasource para webcompras_alias (usado pelo jboss-web.xml)
+data-source add --name=webcomprasAliasDS --jndi-name=java:jboss/java:webcompras --driver-name=postgres --connection-url=jdbc:postgresql://db:5432/samae --user-name=samae --password=samae --check-valid-connection-sql="SELECT 1" --background-validation=true
+
+# Salvar e fechar o servidor embutido
+stop-embedded-server
