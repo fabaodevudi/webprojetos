@@ -1,7 +1,5 @@
 package br.com.prova.webprojetos.servico.membro;
 
-import javax.inject.Inject;
-
 import br.com.prova.persistencia.hibernate.membro.MembroDAO;
 import br.com.prova.webprojetos.dto.MembroCriacaoDTO;
 import br.com.prova.webprojetos.dto.MembroRespostaDTO;
@@ -11,9 +9,7 @@ import br.com.prova.webprojetos.gateway.MembroIntegracaoException;
 import br.com.prova.webprojetos.gateway.MembroNaoEncontradoException;
 import br.com.prova.webprojetos.gateway.ServicoMembroIndisponivelException;
 import com.powerlogic.jcompany.comuns.PlcException;
-import com.powerlogic.jcompany.modelo.anotacoes.QPlcDefault;
-import com.powerlogic.jcompany.modelo.util.PlcIocModeloUtil;
-import com.powerlogic.jcompany.comuns.anotacao.PlcTransacaoGravacao;
+import com.powerlogic.jcompany.modelo.anotacao.PlcTransacaoGravacao;
 
 /**
  * Ponto de entrada para operações de membro.
@@ -22,19 +18,19 @@ import com.powerlogic.jcompany.comuns.anotacao.PlcTransacaoGravacao;
  */
 public class MembroService {
 
-    @Inject
     private MembroGateway gateway;
     
-    @Inject
-    @QPlcDefault
-    private PlcIocModeloUtil ioc;
+    private MembroDAO membroDAO;
 
-    private MembroDAO getMembroDAO() {
-        return (MembroDAO) ioc.getObjetoPersistencia(MembroDAO.class);
+    private MembroMapper mapper = new MembroMapper();
+
+    public void setGateway(MembroGateway gateway) {
+        this.gateway = gateway;
     }
-    
-    @Inject
-    private MembroMapper mapper;
+
+    public void setMembroDAO(MembroDAO membroDAO) {
+        this.membroDAO = membroDAO;
+    }
 
     @PlcTransacaoGravacao
     public MembroRespostaDTO criarESincronizar(MembroCriacaoDTO dto)
@@ -54,7 +50,7 @@ public class MembroService {
 
     @PlcTransacaoGravacao
     private MembroEntity sincronizarEspelho(MembroRespostaDTO dto) throws PlcException {
-        MembroEntity local = getMembroDAO().buscarPorIdExterno(dto.getId());
+        MembroEntity local = membroDAO.buscarPorIdExterno(dto.getId());
 
         if (local == null) {
             local = new MembroEntity();
@@ -63,7 +59,7 @@ public class MembroService {
 
         mapper.atualizarEntidade(dto, local);
 
-        getMembroDAO().salvaOuAtualiza(local);
+        membroDAO.salvaOuAtualiza(local);
         return local;
     }
 

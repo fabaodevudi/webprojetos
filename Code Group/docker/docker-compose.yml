@@ -20,7 +20,7 @@ services:
       - ./ojdbc-14.jar:/usr/local/tomcat/lib/ojdbc-14.jar
       - ./tomcat-users.xml:/usr/local/tomcat/conf/tomcat-users.xml
       - ./context.xml:/usr/local/tomcat/conf/context.xml
-      - ../Ibrowse/Jcompany/webprojetos/target/webprojetos.war:/usr/local/tomcat/webapps/webprojetos.war
+      - ../Ibrowse/Jcompany/webprojetos/target/webprojetos-1.0.war:/usr/local/tomcat/webapps/webprojetos.war
     depends_on:
       - db
 

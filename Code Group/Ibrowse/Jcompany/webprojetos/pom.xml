@@ -162,25 +162,25 @@
 			<groupId>org.hibernate</groupId>
 			<artifactId>hibernate-core</artifactId>
 			<version>3.6.10.Final</version>
-			<scope>provided</scope>
+			<scope>compile</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.hibernate</groupId>
 			<artifactId>hibernate-validator</artifactId>
 			<version>3.1.0.GA</version>
-			<scope>provided</scope>
+			<scope>compile</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.hibernate.javax.persistence</groupId>
 			<artifactId>hibernate-jpa-2.0-api</artifactId>
 			<version>1.0.1.Final</version>
-			<scope>provided</scope>
+			<scope>compile</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.slf4j</groupId>
 			<artifactId>slf4j-api</artifactId>
 			<version>1.6.1</version>
-			<scope>provided</scope>
+			<scope>compile</scope>
 		</dependency>
 			
         <dependency>
@@ -207,6 +207,96 @@
 			<artifactId>eclipsebirt-modelapi</artifactId>
 			<version>2.2.1.1</version>
 			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>net.sf.ezmorph</groupId>
+			<artifactId>ezmorph</artifactId>
+			<version>1.0.6</version>
+			<scope>compile</scope>
+		</dependency>
+			<dependency>
+				<groupId>net.sf.json-lib</groupId>
+				<artifactId>json-lib</artifactId>
+				<version>2.4</version>
+				<classifier>jdk15</classifier>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>javax.servlet</groupId>
+				<artifactId>jstl</artifactId>
+				<version>1.2</version>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.myfaces.trinidad</groupId>
+				<artifactId>trinidad-impl</artifactId>
+				<version>1.2.14</version>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.myfaces.trinidad</groupId>
+			<artifactId>trinidad-api</artifactId>
+			<version>1.2.14</version>
+			<scope>compile</scope>
+		</dependency>
+		<!-- JSF 1.2 API + Impl para Tomcat -->
+		<dependency>
+			<groupId>javax.faces</groupId>
+			<artifactId>jsf-api</artifactId>
+			<version>1.2_12</version>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>javax.faces</groupId>
+			<artifactId>jsf-impl</artifactId>
+			<version>1.2_12</version>
+			<scope>compile</scope>
+		</dependency>
+		<!-- Facelets -->
+			<dependency>
+				<groupId>com.sun.facelets</groupId>
+				<artifactId>jsf-facelets</artifactId>
+				<version>1.1.14</version>
+				<scope>compile</scope>
+			</dependency>
+		<!-- JBoss Seam -->
+		<dependency>
+			<groupId>org.jboss.seam</groupId>
+			<artifactId>jboss-seam</artifactId>
+			<version>2.2.2.Final</version>
+			<scope>system</scope>
+			<systemPath>${user.home}/.m2/repository/org/jboss/seam/jboss-seam/2.2.2.Final/jboss-seam-2.2.2.Final.jar</systemPath>
+		</dependency>
+		<dependency>
+			<groupId>javax.enterprise</groupId>
+			<artifactId>cdi-api</artifactId>
+			<version>1.0-SP4</version>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>javassist</groupId>
+			<artifactId>javassist</artifactId>
+			<version>3.12.1.GA</version>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>cglib</groupId>
+			<artifactId>cglib</artifactId>
+			<version>2.2.2</version>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>struts</groupId>
+			<artifactId>struts</artifactId>
+			<version>1.2.9</version>
+			<scope>compile</scope>
+		</dependency>
+		<!-- EL API -->
+		<dependency>
+			<groupId>javax.el</groupId>
+			<artifactId>el-api</artifactId>
+			<version>1.0</version>
+			<scope>compile</scope>
 		</dependency>
 	</dependencies>
 
@@ -237,6 +327,31 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-war-plugin</artifactId>
 				<version>3.3.2</version>
+				<configuration>
+					<webResources>
+						<resource>
+							<directory>${user.home}/.m2/repository/org/jboss/seam/jboss-seam/2.2.2.Final</directory>
+							<targetPath>WEB-INF/lib</targetPath>
+							<includes>
+								<include>jboss-seam-2.2.2.Final.jar</include>
+							</includes>
+						</resource>
+						<resource>
+							<directory>${user.home}/.m2/repository/org/jboss/seam/jboss-seam-ioc/2.2.2.Final</directory>
+							<targetPath>WEB-INF/lib</targetPath>
+							<includes>
+								<include>jboss-seam-ioc-2.2.2.Final.jar</include>
+							</includes>
+						</resource>
+						<resource>
+							<directory>${user.home}/.m2/repository/org/jboss/el/jboss-el/1.0_02.CR5</directory>
+							<targetPath>WEB-INF/lib</targetPath>
+							<includes>
+								<include>jboss-el-1.0_02.CR5.jar</include>
+							</includes>
+						</resource>
+					</webResources>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>

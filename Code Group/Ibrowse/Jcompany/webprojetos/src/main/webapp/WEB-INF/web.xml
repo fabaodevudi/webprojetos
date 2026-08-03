@@ -52,7 +52,7 @@
  <context-param>
   <description>A aplicação usa o serviço de profiler jSecurity</description>
   <param-name>jsecurityUsa</param-name>
-  <param-value>S</param-value>
+  <param-value>N</param-value>
  </context-param>
  <context-param>
   <description>Este é o nome da aplicação como deve aparecer em relatórios, consultas, etc</description>
@@ -77,8 +77,7 @@
  </context-param>
  
  
- <!-- Parametros para auto complete e rest -->
-
+ <!-- Parametros para auto complete e rest - comentados para Tomcat
    <context-param>
       <param-name>resteasy.scan</param-name>
       <param-value>true</param-value>
@@ -93,6 +92,7 @@
       <param-name>resteasy.servlet.mapping.prefix</param-name>
       <param-value>/soa</param-value>
    </context-param>
+ -->
 
  <context-param>
   <param-name>org.jboss.seam.core.init.debug</param-name>
@@ -206,9 +206,11 @@
  </filter-mapping>
  <!-- Java CDI -->
  <!-- Comentar caso utilize jBoss 5  -->
- <listener>
-   <listener-class>com.powerlogic.jcompany.controle.listener.PlcWeldListener</listener-class>
- </listener>
+  <!--
+  <listener>
+    <listener-class>com.powerlogic.jcompany.controle.listener.PlcWeldListener</listener-class>
+  </listener>
+  -->
  <!-- Comentar caso utilize jBoss 5  -->
  <listener>
   <listener-class>br.com.prova.webprojetos.controle.listener.AppServletContextListener</listener-class>
@@ -222,14 +224,16 @@
  
   <!-- Parametros para auto complete e rest -->
 
+    <!--
  	<listener>
       <listener-class>org.jboss.resteasy.plugins.server.servlet.ResteasyBootstrap</listener-class>
-   </listener>
+    </listener>
    
-   <servlet>
+    <servlet>
       <servlet-name>Resteasy</servlet-name>
       <servlet-class>org.jboss.resteasy.plugins.server.servlet.HttpServletDispatcher</servlet-class>
-   </servlet>
+    </servlet>
+    -->
 
  <servlet>
   <servlet-name>FacesServlet</servlet-name>
@@ -277,12 +281,13 @@
   <url-pattern>/d/*</url-pattern>
  </servlet-mapping>
    
- <!-- Parametros para auto complete e rest -->
- 
+ <!-- Resteasy servlet-mapping comentado para Tomcat -->
+ <!--
    <servlet-mapping>
       <servlet-name>Resteasy</servlet-name>
       <url-pattern>/soa/*</url-pattern>
    </servlet-mapping>
+ -->
 
  <servlet-mapping>
 	<servlet-name>PlcExportacaoJsfServlet</servlet-name>
@@ -423,6 +428,8 @@
  <security-role><role-name>GESTOR</role-name></security-role>
  <security-role><role-name>ADMIN</role-name></security-role>
 
+ <!-- Restricoes REST e Projetos comentadas para Tomcat -->
+ <!--
  <security-constraint>
   <display-name>API REST — Leitura</display-name>
   <web-resource-collection>
@@ -463,6 +470,7 @@
    <role-name>ADMIN</role-name>
   </auth-constraint>
  </security-constraint>
+ -->
 
  <login-config>
   <auth-method>FORM</auth-method>

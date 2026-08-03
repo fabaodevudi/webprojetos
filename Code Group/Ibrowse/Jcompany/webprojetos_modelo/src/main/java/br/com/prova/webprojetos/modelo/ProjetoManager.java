@@ -1,28 +1,34 @@
 package br.com.prova.webprojetos.modelo;
 
 import java.util.Set;
-import javax.inject.Inject;
 import com.powerlogic.jcompany.comuns.PlcBaseVO;
 import com.powerlogic.jcompany.comuns.PlcException;
 import com.powerlogic.jcompany.modelo.PlcBaseBO;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoEntity;
 import br.com.prova.webprojetos.servico.projeto.ProjetoAS;
-import com.powerlogic.jcompany.modelo.PlcBaseBO;
+import br.com.prova.persistencia.hibernate.projeto.ProjetoDAO;
 
 /**
  * Business Object para ProjetoEntity.
- * Auto-wiring: ProjetoEntity → ProjetoManager (sem configuração XML).
  * Não contém regras — delega inteiramente para ProjetoAS.
  */
 public class ProjetoManager extends PlcBaseBO {
 
     private ProjetoAS projetoAS;
 
-    @Inject
-    public void setProjetoAS(ProjetoAS projetoAS) {
+    private ProjetoAS getProjetoAS() {
         if (projetoAS == null) {
-            throw new IllegalArgumentException("ProjetoAS é obrigatório.");
+            try {
+                ProjetoDAO dao = (ProjetoDAO) getDAO(ProjetoDAO.class);
+                projetoAS = new ProjetoAS(dao);
+            } catch (PlcException e) {
+                throw new RuntimeException("Erro ao obter ProjetoDAO", e);
+            }
         }
+        return projetoAS;
+    }
+
+    public void setProjetoAS(ProjetoAS projetoAS) {
         this.projetoAS = projetoAS;
     }
 
@@ -33,22 +39,22 @@ public class ProjetoManager extends PlcBaseBO {
         ProjetoEntity projeto  = (ProjetoEntity) entidadeAtual;
         boolean       inclusao = (entidadeAnterior == null);
 
-        projetoAS.validarStatusInicial(projeto, inclusao);
-        projetoAS.validarDadosBasicos(projeto);
+        getProjetoAS().validarStatusInicial(projeto, inclusao);
+        getProjetoAS().validarDadosBasicos(projeto);
 
         if (!inclusao) {
             ProjetoEntity anterior = (ProjetoEntity) entidadeAnterior;
-            projetoAS.validarTransicaoStatus(anterior.getStatus(), projeto.getStatus());
+            getProjetoAS().validarTransicaoStatus(anterior.getStatus(), projeto.getStatus());
         }
 
-        Set<Long> idsAtivos = projetoAS.validarMembros(projeto);
-        projetoAS.validarGerenteResponsavel(projeto, idsAtivos);
-        projetoAS.calcularEAtualizarRisco(projeto);
+        Set<Long> idsAtivos = getProjetoAS().validarMembros(projeto);
+        getProjetoAS().validarGerenteResponsavel(projeto, idsAtivos);
+        getProjetoAS().calcularEAtualizarRisco(projeto);
     }
 
     @Override
     protected void excluiAntes(PlcBaseVO entidade) throws PlcException {
         ProjetoEntity projeto = (ProjetoEntity) entidade;
-        projetoAS.validarExclusao(projeto);
+        getProjetoAS().validarExclusao(projeto);
     }
 }

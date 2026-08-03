@@ -8,12 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import javax.inject.Inject;
-
 import com.powerlogic.jcompany.comuns.PlcException;
 import com.powerlogic.jcompany.modelo.PlcBaseAS;
-import com.powerlogic.jcompany.modelo.anotacoes.QPlcDefault;
-import com.powerlogic.jcompany.modelo.util.PlcIocModeloUtil;
 
 import br.com.prova.persistencia.hibernate.projeto.ProjetoDAO;
 import br.com.prova.webprojetos.comuns.AppException;
@@ -30,15 +26,14 @@ public class ProjetoAS extends PlcBaseAS {
     private ProjetoDAO projetoDAO;
     private final CalculadoraRiscoProjeto calculadoraRisco;
 
-    @Inject
-    public ProjetoAS(@QPlcDefault PlcIocModeloUtil ioc) {
-        this.projetoDAO = (ProjetoDAO) ioc.getObjetoPersistencia(ProjetoDAO.class);
-        this.calculadoraRisco = new CalculadoraRiscoProjeto();
-    }
-
     public ProjetoAS(ProjetoDAO projetoDAO, CalculadoraRiscoProjeto calculadoraRisco) {
         this.projetoDAO       = projetoDAO;
         this.calculadoraRisco = calculadoraRisco;
+    }
+
+    public ProjetoAS(ProjetoDAO projetoDAO) {
+        this.projetoDAO       = projetoDAO;
+        this.calculadoraRisco = new CalculadoraRiscoProjeto();
     }
 
     public void calcularEAtualizarRisco(ProjetoEntity projeto) {
@@ -65,7 +60,7 @@ public class ProjetoAS extends PlcBaseAS {
 
     public void validarExclusao(ProjetoEntity projeto) throws PlcException {
         StatusProjeto s = projeto.getStatus();
-        if (s == StatusProjeto.INICIADO || s == StatusProjeto.ENCERRADO) { // Atualizado para máquina de estados reduzida
+        if (s == StatusProjeto.INICIADO || s == StatusProjeto.ENCERRADO) {
             throw new AppException("webprojetos.projeto.exclusao.bloqueada",
                 new Object[]{ s.getDescricao() });
         }

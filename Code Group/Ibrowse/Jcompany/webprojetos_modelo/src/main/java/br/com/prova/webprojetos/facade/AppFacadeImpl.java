@@ -1,6 +1,7 @@
 package br.com.prova.webprojetos.facade;
 
 import br.com.prova.persistencia.hibernate.SegUsuarioDAO;
+import br.com.prova.persistencia.hibernate.projeto.ProjetoDAO;
 import br.com.prova.webprojetos.entidade.postgre.SegUsuarioEntity;
 import br.com.prova.webprojetos.dto.PortfolioResumoDTO;
 import br.com.prova.webprojetos.servico.projeto.ProjetoAS;
@@ -19,7 +20,8 @@ public class AppFacadeImpl extends PlcFacadeImpl implements IAppFacade, IAppFaca
 	}
 
 	public PortfolioResumoDTO recuperarPortfolio() throws PlcException {
-		ProjetoAS projetoAS = (ProjetoAS) getServicoControle(ProjetoAS.class);
+		ProjetoDAO projetoDAO = (ProjetoDAO) getDAO(ProjetoDAO.class);
+		ProjetoAS projetoAS = new ProjetoAS(projetoDAO);
 		return projetoAS.recuperarPortfolio();
 	}
 }

@@ -1,7 +1,7 @@
 package br.com.prova.webprojetos.servico.membro;
 
 import br.com.prova.webprojetos.dto.MembroRespostaDTO;
-import br.com.prova.webprojetos.entidade.membro.AtribuicaoMembro;
+import br.com.prova.webprojetos.entidade.projeto.AtribuicaoMembro;
 import br.com.prova.webprojetos.entidade.membro.MembroEntity;
 import com.powerlogic.jcompany.dominio.tipo.PlcSimNao;
 

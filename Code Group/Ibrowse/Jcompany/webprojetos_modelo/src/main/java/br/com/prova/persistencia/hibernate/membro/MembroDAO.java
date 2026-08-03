@@ -13,7 +13,7 @@ public class MembroDAO extends AppBaseDAO {
 		).setParameter("id", idExterno).uniqueResult();
 	}
 
-	public void salvaOuAtualiza(MembroEntity local) {
+	public void salvaOuAtualiza(MembroEntity local) throws PlcException {
 		getSession().saveOrUpdate(local);
 	}
 }
