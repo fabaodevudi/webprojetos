@@ -33,5 +33,16 @@ public class AppException extends PlcException {
     {
         super();
     }
-
+    
+    public AppException(String message) {
+        super(message);
+    }
+    
+    public AppException(String message, Object[] args) {
+        super(message, args);
+    }
+    
+    public AppException(String message, Throwable cause) {
+        super(message, cause);
+    }
 }

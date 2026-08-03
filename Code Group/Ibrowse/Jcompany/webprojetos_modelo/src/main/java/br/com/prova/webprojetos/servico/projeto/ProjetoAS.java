@@ -57,7 +57,7 @@ public class ProjetoAS extends PlcBaseAS {
         if (atual == null || novo == null) {
             throw new AppException("#Status atual e novo são obrigatórios.");
         }
-        if (!atual.podeIrPara(novo)) {
+        if (!atual.podeMudarPara(novo)) {
             throw new AppException("webprojetos.projeto.status.transicao.invalida",
                 new Object[]{ atual.getDescricao(), novo.getDescricao() });
         }

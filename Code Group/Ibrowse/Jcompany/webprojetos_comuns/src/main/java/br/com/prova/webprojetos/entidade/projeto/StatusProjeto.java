@@ -2,12 +2,44 @@ package br.com.prova.webprojetos.entidade.projeto;
 
 public enum StatusProjeto {
     EM_ANALISE,
+    ANALISE_REALIZADA,
+    ANALISE_APROVADA,
     INICIADO,
-    ENCERRADO;
+    PLANEJADO,
+    EM_ANDAMENTO,
+    ENCERRADO,
+    CANCELADO;
 
-    public boolean podeIrPara(StatusProjeto novoStatus) {
-        if (this == EM_ANALISE && novoStatus == INICIADO) return true;
-        if (this == INICIADO && novoStatus == ENCERRADO) return true;
-        return false;
+    /**
+     * @return true se a transição para novoStatus for permitida partindo do status atual.
+     */
+    public boolean podeMudarPara(StatusProjeto novoStatus) {
+        if (novoStatus == null) return false;
+        
+        // Pode mudar para o mesmo status (noop)
+        if (this == novoStatus) return true;
+        
+        // Estados terminais não podem mudar
+        if (this == ENCERRADO || this == CANCELADO) return false;
+        
+        // Qualquer estado não terminal pode ser cancelado
+        if (novoStatus == CANCELADO) return true;
+        
+        switch (this) {
+            case EM_ANALISE:
+                return novoStatus == ANALISE_REALIZADA;
+            case ANALISE_REALIZADA:
+                return novoStatus == ANALISE_APROVADA;
+            case ANALISE_APROVADA:
+                return novoStatus == INICIADO;
+            case INICIADO:
+                return novoStatus == PLANEJADO;
+            case PLANEJADO:
+                return novoStatus == EM_ANDAMENTO;
+            case EM_ANDAMENTO:
+                return novoStatus == ENCERRADO;
+            default:
+                return false;
+        }
     }
 }

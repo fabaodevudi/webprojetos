@@ -47,7 +47,7 @@ public class ProjetoManager extends PlcBaseBO {
     }
 
     @Override
-    protected void antesExclusao(PlcBaseVO entidade) throws PlcException {
+    protected void excluiAntes(PlcBaseVO entidade) throws PlcException {
         ProjetoEntity projeto = (ProjetoEntity) entidade;
         projetoAS.validarExclusao(projeto);
     }
