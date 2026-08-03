@@ -706,6 +706,64 @@ div.plc-rodape-classico {
 	font-weight: 700;
 }
 
+.webprojetos-member-row {
+	align-items: end !important;
+	display: grid !important;
+	gap: 16px !important;
+	grid-template-columns: minmax(360px, 1fr) minmax(220px, 320px) 42px;
+}
+
+.webprojetos-member-row > [class*="col-"] {
+	max-width: none !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	width: auto !important;
+}
+
+.webprojetos-member-row .webprojetos-vinculado-field span[id^="vinculado-"] {
+	width: 100% !important;
+}
+
+.webprojetos-role-column .af_selectOneChoice,
+.webprojetos-role-column .af_selectOneChoice_content,
+.webprojetos-role-column select {
+	width: 100% !important;
+}
+
+.webprojetos-member-action {
+	align-items: flex-end !important;
+	display: flex !important;
+	justify-content: flex-start !important;
+	padding-bottom: 0 !important;
+}
+
+.webprojetos-member-action button[id$="botaoExcluirMembro"] {
+	align-items: center !important;
+	box-sizing: border-box !important;
+	color: transparent !important;
+	display: inline-flex !important;
+	height: 30px !important;
+	justify-content: center !important;
+	line-height: 1 !important;
+	min-height: 30px !important;
+	min-width: 38px !important;
+	padding: 0 !important;
+	position: relative;
+	width: 38px !important;
+}
+
+.webprojetos-member-action button[id$="botaoExcluirMembro"] table {
+	display: none !important;
+}
+
+.webprojetos-member-action button[id$="botaoExcluirMembro"]::before {
+	color: #ffffff;
+	content: "X";
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1;
+}
+
 @media (max-width: 760px) {
 	#app {
 		margin: 8px auto 24px;
@@ -743,5 +801,13 @@ div.plc-rodape-classico {
 
 	.webprojetos-selection-filters > [class*="col-"] {
 		grid-column: auto !important;
+	}
+
+	.webprojetos-member-row {
+		grid-template-columns: 1fr !important;
+	}
+
+	.webprojetos-member-action {
+		justify-content: flex-start !important;
 	}
 }
