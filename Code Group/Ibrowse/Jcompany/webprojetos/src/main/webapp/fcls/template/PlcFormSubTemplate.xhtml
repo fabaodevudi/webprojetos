@@ -32,20 +32,20 @@
 			
 			<plcf:validacao>
 				
-				<tr:panelGroupLayout id="ajaxMensagem" partialTriggers="botaoAcaoGravar botaoAcaoPesquisar">
+				<tr:panelGroupLayout id="ajaxMensagem" partialTriggers="botaoAcaoGravar botaoAcaoExcluir botaoAcaoPesquisar">
 					<ui:insert name="plc-corpo-mensagem">
 						<ui:include src="/WEB-INF/fcls/geralMensagemPlc.xhtml" />
 					</ui:insert>
 				</tr:panelGroupLayout>
 				
-				<tr:panelGroupLayout id="ajaxAcoes" partialTriggers="botaoAcaoGravar botaoAcaoPesquisar">
+				<tr:panelGroupLayout id="ajaxAcoes" partialTriggers="botaoAcaoGravar botaoAcaoExcluir botaoAcaoPesquisar">
 					<ui:insert name="plc-corpo-acao">
 						<ui:include src="/fcls/template/PlcFormAcaoSSubTemplate.xhtml" />
 					</ui:insert>
 				</tr:panelGroupLayout>
 				
 				<!-- INI -->
-				<tr:panelGroupLayout id="ajaxFormulario" partialTriggers="botaoAcaoGravar botaoAcaoPesquisar">
+				<tr:panelGroupLayout id="ajaxFormulario" partialTriggers="botaoAcaoGravar botaoAcaoExcluir botaoAcaoPesquisar">
 				
 					<c:if test="#{sessionScope['SESSION_CACHE'].explorerAtivo and requestScope.explorerUsaPlc == 'S'}">
 						<div class="plc-form-com-treeview">
@@ -95,7 +95,7 @@
 		</tr:panelGroupLayout>
 		</h:form>
 		
-		<tr:panelGroupLayout  id="ajaxlogQA" partialTriggers="botaoAcaoGravar botaoAcaoPesquisar">
+		<tr:panelGroupLayout  id="ajaxlogQA" partialTriggers="botaoAcaoGravar botaoAcaoExcluir botaoAcaoPesquisar">
 			<c:if test="#{not empty sessionScope['modoTestePlc']}">
 				<plct:logFimDocumento/>
 			</c:if>

@@ -4,7 +4,13 @@ import br.com.prova.persistencia.hibernate.SegUsuarioDAO;
 import br.com.prova.persistencia.hibernate.projeto.ProjetoDAO;
 import br.com.prova.webprojetos.entidade.postgre.SegUsuarioEntity;
 import br.com.prova.webprojetos.dto.PortfolioResumoDTO;
+import br.com.prova.webprojetos.dto.MembroCriacaoDTO;
+import br.com.prova.webprojetos.dto.MembroRespostaDTO;
+import br.com.prova.webprojetos.gateway.MembroRestGateway;
+import br.com.prova.persistencia.hibernate.membro.MembroDAO;
+import br.com.prova.webprojetos.servico.membro.MembroService;
 import br.com.prova.webprojetos.servico.projeto.ProjetoAS;
+import java.util.List;
 import com.powerlogic.jcompany.comuns.PlcException;
 import com.powerlogic.jcompany.facade.PlcFacadeImpl;
 
@@ -23,5 +29,26 @@ public class AppFacadeImpl extends PlcFacadeImpl implements IAppFacade, IAppFaca
 		ProjetoDAO projetoDAO = (ProjetoDAO) getDAO(ProjetoDAO.class);
 		ProjetoAS projetoAS = new ProjetoAS(projetoDAO);
 		return projetoAS.recuperarPortfolio();
+	}
+
+	public MembroRespostaDTO criarMembroSincronizado(MembroCriacaoDTO dto) throws PlcException {
+		MembroService servico = new MembroService();
+		servico.setGateway(new MembroRestGateway());
+		servico.setMembroDAO((MembroDAO) getDAO(MembroDAO.class));
+		return servico.criarESincronizar(dto);
+	}
+
+	public MembroRespostaDTO buscarMembroSincronizadoPorIdExterno(Long idExterno) throws PlcException {
+		MembroService servico = new MembroService();
+		servico.setGateway(new MembroRestGateway());
+		servico.setMembroDAO((MembroDAO) getDAO(MembroDAO.class));
+		return servico.buscarESincronizarPorIdExterno(idExterno);
+	}
+
+	public List<MembroRespostaDTO> listarMembrosSincronizados() throws PlcException {
+		MembroService servico = new MembroService();
+		servico.setGateway(new MembroRestGateway());
+		servico.setMembroDAO((MembroDAO) getDAO(MembroDAO.class));
+		return servico.listarTodosESincronizar();
 	}
 }
