@@ -20,7 +20,7 @@
 					</tr>
 				</thead>
 				<tbody>
-					<plcf:iteracao id="plcLogicaItens" value="#{plcLogicaItens.itensPlc}">
+					<ui:repeat var="item" value="#{plcLogicaItens.itensPlc}">
 						<tr class="webprojetos-selection-row">
 							<td>
 								<a class="webprojetos-selection-link" href="#{request.contextPath}/f/n/#{sessionScope.actionUltManPlc}?#{item.linkEdicaoPlc}">
@@ -30,7 +30,7 @@
 							<td><h:outputText value="#{item.email}"/></td>
 							<td><h:outputText value="#{item.atribuicao}"/></td>
 						</tr>
-					</plcf:iteracao>
+					</ui:repeat>
 				</tbody>
 			</table>
 		</div>
