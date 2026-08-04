@@ -26,11 +26,9 @@
 			
 			<f:loadBundle basename="jCompanyResources" var="plcmsg"/>
 			
-			<plcf:tabela rendered="#{not empty plcLogicaItens.itensPlc}">
-				<plcf:linha>
-					
-					<plcf:celula>
-						
+			<h:panelGroup layout="block" rendered="#{not empty plcLogicaItens.itensPlc}">
+				<div class="webprojetos-selection-pagination">
+					<div class="webprojetos-selection-pagination-actions">
 						<input type="hidden" id="navDe" name="navDe" value="#{requestScope.navDe}" />
 						
 						<c:if test="#{not empty param.mcPlc}">
@@ -58,15 +56,13 @@
 						<c:if test="#{ate lt total}">
 							<plcf:botaoAcao onclick="jQuery('#navDe').val('#{requestScope.navUltima}');" action="#{plcAction.pesquisa}" partialSubmit="true" validaForm="false" urlIcone="ico iNavUltimo" />
 						</c:if>
-						
-					</plcf:celula>
+					</div>
 					
-					<plcf:celula rendered="#{not empty navIniAtual}">
+					<h:panelGroup layout="block" styleClass="webprojetos-selection-pagination-info" rendered="#{not empty navIniAtual}">
 						#{navIniAtual} &nbsp; #{plcmsg['jcompany.nav.ate']} &nbsp; #{navAte}&nbsp;  #{plcmsg['jcompany.nav.de']}&nbsp; #{total}
-					</plcf:celula>
-					
-				</plcf:linha>
-			</plcf:tabela>
+					</h:panelGroup>
+				</div>
+			</h:panelGroup>
 		</ui:composition>
 	</body>
 </html>
