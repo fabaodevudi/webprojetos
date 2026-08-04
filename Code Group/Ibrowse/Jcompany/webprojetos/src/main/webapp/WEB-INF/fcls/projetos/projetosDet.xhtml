@@ -18,7 +18,13 @@
 								<div class="col-12 col-md-5 webprojetos-member-column">
 									<plcf:titulo id="tituloMembro" titulo="Membro*"/>
 									<div class="webprojetos-vinculado-field">
-										<plcf:vinculado id="membro" value="#{item.membro}" actionSel="membrossel" propSelPop="membro" idTamanho="8" lookupTamanho="40" objMaxLen="255" autoCompletar="true" modal="S" autoRecuperacaoClasse="br.com.prova.webprojetos.entidade.membro.MembroEntity" ajudaChave="ajuda.membro"/>
+										<plcf:escondido id="membroId" value="#{item.membroId}"/>
+										<plcf:texto id="membroNome" value="#{item.membroNome}" tamanho="40" tamanhoMaximo="120" somenteLeitura="S" ajudaChave="ajuda.membro"/>
+										<span class="ui-state-default plc-botao bt webprojetos-popup-button"
+											onclick="selecaoModal('#{request.contextPath}/f/n/membrossel?atribuicao=FUNCIONARIO&amp;modoJanelaPlc=modal&amp;delimPropsPlc=','corpo:formulario:membros:#{plcItensStatus.index}:membroId#id,corpo:formulario:membros:#{plcItensStatus.index}:membroNome#nome','','900','500','10','10','membrossel',','); return false;"
+											onkeydown="selecionaPorTecla(event,this);" title="Selecionar membro">
+											<span class="ico iRecupera"></span>...
+										</span>
 									</div>
 								</div>
 								<div class="col-12 col-md-5 webprojetos-role-column">

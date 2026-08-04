@@ -21,7 +21,7 @@
 				</thead>
 				<tbody>
 					<plcf:iteracao id="plcLogicaItens" value="#{plcLogicaItens.itensPlc}">
-						<plcf:linhaSelecao id="linhaSel" action="${sessionScope.actionUltManPlc}" linkEdicao="#{item.linkEdicaoPlc}" propAgregada="membro" styleClass="webprojetos-selection-row">
+						<plcf:linhaSelecao id="linhaSel" action="${sessionScope.actionUltManPlc}" linkEdicao="#{item.linkEdicaoPlc}" propAgregada="membro" propAgregadaCampo="id#id,nome#nome" styleClass="webprojetos-selection-row">
 							<td>
 								<h:outputText styleClass="webprojetos-selection-link" value="#{item.nome}"/>
 							</td>

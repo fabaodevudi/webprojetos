@@ -41,6 +41,10 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 	@JoinColumn(name = "OID_MEMBRO", referencedColumnName = "OID_MEMBRO", nullable = true)
 	private MembroEntity membro;
 
+	private transient Long membroId;
+
+	private transient String membroNome;
+
 	@Enumerated(EnumType.STRING)
 	@Column(name = "TP_PAPEL", nullable = false, length = 30)
 	private PapelMembroProjeto papel;
@@ -73,6 +77,42 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 
 	public void setMembro(MembroEntity membro) {
 		this.membro = membro;
+		this.membroId = membro == null ? null : membro.getId();
+		this.membroNome = membro == null ? null : membro.getNome();
+	}
+
+	public Long getMembroId() {
+		if (membroId == null && membro != null) {
+			return membro.getId();
+		}
+		return membroId;
+	}
+
+	public void setMembroId(Long membroId) {
+		this.membroId = membroId;
+		if (membroId == null) {
+			this.membro = null;
+			return;
+		}
+		if (this.membro == null || !membroId.equals(this.membro.getId())) {
+			MembroEntity membroSelecionado = new MembroEntity();
+			membroSelecionado.setId(membroId);
+			this.membro = membroSelecionado;
+		}
+	}
+
+	public String getMembroNome() {
+		if (membroNome == null && membro != null) {
+			return membro.getNome();
+		}
+		return membroNome;
+	}
+
+	public void setMembroNome(String membroNome) {
+		this.membroNome = membroNome;
+		if (this.membro != null) {
+			this.membro.setNome(membroNome);
+		}
 	}
 
 	public PapelMembroProjeto getPapel() {

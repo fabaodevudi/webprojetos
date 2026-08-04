@@ -610,7 +610,49 @@ div.plc-rodape-classico {
 }
 
 .webprojetos-vinculado-field {
+	align-items: center;
+	display: flex;
+	gap: 4px;
 	width: 100%;
+}
+
+.webprojetos-vinculado-field input[type="hidden"] {
+	display: none !important;
+}
+
+.webprojetos-vinculado-field > input[type="text"],
+.webprojetos-vinculado-field > span:not([id^="vinculado-"]) input[type="text"] {
+	box-sizing: border-box !important;
+	flex: 1 1 auto;
+	height: 30px !important;
+	margin: 0 !important;
+	min-height: 30px !important;
+	min-width: 0;
+	width: auto !important;
+}
+
+.webprojetos-popup-button {
+	align-items: center !important;
+	box-sizing: border-box !important;
+	color: #ffffff !important;
+	cursor: pointer;
+	display: inline-flex !important;
+	flex: 0 0 38px;
+	font-size: 0;
+	height: 30px !important;
+	justify-content: center !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+	min-height: 30px !important;
+	min-width: 38px !important;
+	padding: 0 !important;
+	width: 38px !important;
+}
+
+.webprojetos-popup-button .ico {
+	display: inline-block !important;
+	float: none !important;
+	margin: 0 !important;
 }
 
 .webprojetos-form-section span[id^="vinculado-"],

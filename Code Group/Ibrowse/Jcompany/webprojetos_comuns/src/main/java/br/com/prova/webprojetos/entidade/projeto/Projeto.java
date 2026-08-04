@@ -78,6 +78,10 @@ public abstract class Projeto extends AppBaseEntity {
 	@JoinColumn(name = "OID_GERENTE", referencedColumnName = "OID_MEMBRO", nullable = true)
 	private MembroEntity gerenteResponsavel;
 
+	private transient Long gerenteResponsavelId;
+
+	private transient String gerenteResponsavelNome;
+
 	@Valid
 	@OneToMany(targetEntity = ProjetoMembroEntity.class, fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "projeto")
 	private List<ProjetoMembro> membros;
@@ -160,6 +164,42 @@ public abstract class Projeto extends AppBaseEntity {
 
 	public void setGerenteResponsavel(MembroEntity gerenteResponsavel) {
 		this.gerenteResponsavel = gerenteResponsavel;
+		this.gerenteResponsavelId = gerenteResponsavel == null ? null : gerenteResponsavel.getId();
+		this.gerenteResponsavelNome = gerenteResponsavel == null ? null : gerenteResponsavel.getNome();
+	}
+
+	public Long getGerenteResponsavelId() {
+		if (gerenteResponsavelId == null && gerenteResponsavel != null) {
+			return gerenteResponsavel.getId();
+		}
+		return gerenteResponsavelId;
+	}
+
+	public void setGerenteResponsavelId(Long gerenteResponsavelId) {
+		this.gerenteResponsavelId = gerenteResponsavelId;
+		if (gerenteResponsavelId == null) {
+			this.gerenteResponsavel = null;
+			return;
+		}
+		if (this.gerenteResponsavel == null || !gerenteResponsavelId.equals(this.gerenteResponsavel.getId())) {
+			MembroEntity gerente = new MembroEntity();
+			gerente.setId(gerenteResponsavelId);
+			this.gerenteResponsavel = gerente;
+		}
+	}
+
+	public String getGerenteResponsavelNome() {
+		if (gerenteResponsavelNome == null && gerenteResponsavel != null) {
+			return gerenteResponsavel.getNome();
+		}
+		return gerenteResponsavelNome;
+	}
+
+	public void setGerenteResponsavelNome(String gerenteResponsavelNome) {
+		this.gerenteResponsavelNome = gerenteResponsavelNome;
+		if (this.gerenteResponsavel != null) {
+			this.gerenteResponsavel.setNome(gerenteResponsavelNome);
+		}
 	}
 
 	public List<ProjetoMembro> getMembros() {

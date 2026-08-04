@@ -25,7 +25,13 @@
 				<div class="col-12 col-md-6 col-xl-4 webprojetos-required-field">
 					<plcf:titulo tituloChave="label.gerenteResponsavel"/>
 					<div class="webprojetos-vinculado-field">
-						<plcf:vinculado id="gerenteResponsavel" value="#{plcEntidade.gerenteResponsavel}" actionSel="membrossel" propSelPop="membro" idTamanho="8" lookupTamanho="40" objMaxLen="255" autoCompletar="true" modal="S" autoRecuperacaoClasse="br.com.prova.webprojetos.entidade.membro.MembroEntity" ajudaChave="ajuda.gerenteResponsavel"/>
+						<plcf:escondido id="gerenteResponsavelId" value="#{plcEntidade.gerenteResponsavelId}"/>
+						<plcf:texto id="gerenteResponsavelNome" value="#{plcEntidade.gerenteResponsavelNome}" tamanho="40" tamanhoMaximo="120" somenteLeitura="S" ajudaChave="ajuda.gerenteResponsavel"/>
+						<span class="ui-state-default plc-botao bt webprojetos-popup-button"
+							onclick="selecaoModal('#{request.contextPath}/f/n/membrossel?atribuicao=GERENTE&amp;modoJanelaPlc=modal&amp;delimPropsPlc=','corpo:formulario:gerenteResponsavelId#id,corpo:formulario:gerenteResponsavelNome#nome','','900','500','10','10','membrossel',','); return false;"
+							onkeydown="selecionaPorTecla(event,this);" title="Selecionar gerente">
+							<span class="ico iRecupera"></span>...
+						</span>
 					</div>
 				</div>
 				<div class="col-12 col-sm-6 col-md-3 col-xl-2 webprojetos-readonly-field">
