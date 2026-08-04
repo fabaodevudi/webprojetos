@@ -10,7 +10,7 @@ import javax.persistence.Entity;
  * Classe Concreta gerada a partir do assistente
  */
 @Entity
-@Table(name="SEG_USUARIO", schema="POSTGRE")
+@Table(name="SEG_USUARIO")
 @AccessType("field")
 
 

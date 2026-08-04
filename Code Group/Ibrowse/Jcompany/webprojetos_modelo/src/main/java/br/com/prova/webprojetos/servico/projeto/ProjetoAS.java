@@ -60,7 +60,7 @@ public class ProjetoAS extends PlcBaseAS {
 
     public void validarExclusao(ProjetoEntity projeto) throws PlcException {
         StatusProjeto s = projeto.getStatus();
-        if (s == StatusProjeto.INICIADO || s == StatusProjeto.ENCERRADO) {
+        if (s == StatusProjeto.INICIADO || s == StatusProjeto.EM_ANDAMENTO || s == StatusProjeto.ENCERRADO) {
             throw new AppException("webprojetos.projeto.exclusao.bloqueada",
                 new Object[]{ s.getDescricao() });
         }

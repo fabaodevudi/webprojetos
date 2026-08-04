@@ -83,7 +83,7 @@
 	 </context-param>
 	 <context-param>
 	  <param-name>resteasy.resources</param-name>
-	  <param-value>br.com.prova.webprojetos.rest.AppResource,br.com.prova.webprojetos.rest.MembroResource</param-value>
+	  <param-value>br.com.prova.webprojetos.rest.AppResource,br.com.prova.webprojetos.rest.MembroResource,br.com.prova.webprojetos.rest.PortfolioResource</param-value>
 	 </context-param>
 	 <context-param>
 	  <param-name>membro.api.urlBase</param-name>

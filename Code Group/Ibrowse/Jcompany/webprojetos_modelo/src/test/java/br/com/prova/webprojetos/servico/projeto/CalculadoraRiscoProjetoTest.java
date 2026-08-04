@@ -79,19 +79,21 @@ public class CalculadoraRiscoProjetoTest {
 
     @Test(expected = IllegalArgumentException.class)
     public void testOrcamentoZero() {
-        new DadosRiscoProjeto(
+        DadosRiscoProjeto dados = new DadosRiscoProjeto(
             BigDecimal.ZERO,
             criarData(2023, 1, 1),
             criarData(2023, 2, 1)
         );
+        calculadora.calcular(dados);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testPrevisaoAnteriorAoInicio() {
-        new DadosRiscoProjeto(
+        DadosRiscoProjeto dados = new DadosRiscoProjeto(
             new BigDecimal("50000.00"),
             criarData(2023, 2, 1),
             criarData(2023, 1, 1)
         );
+        calculadora.calcular(dados);
     }
 }

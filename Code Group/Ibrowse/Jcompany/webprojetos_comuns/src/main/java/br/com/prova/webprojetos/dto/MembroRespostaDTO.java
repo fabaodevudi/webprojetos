@@ -8,6 +8,7 @@ public class MembroRespostaDTO implements Serializable {
     private Long id;
     private String nome;
     private String email;
+    private String atribuicao;
 
     public MembroRespostaDTO() {}
 
@@ -19,4 +20,7 @@ public class MembroRespostaDTO implements Serializable {
     
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
+
+    public String getAtribuicao() { return atribuicao; }
+    public void setAtribuicao(String atribuicao) { this.atribuicao = atribuicao; }
 }

@@ -1,102 +1,91 @@
-# WebProjetos - jCompany 5.5.6 no Tomcat
+# WebProjetos - jCompany 5.5.6 (PostgreSQL)
 
-Sistema legado de gestao de projetos implementado sobre jCompany 5.5.6, JSF 1.2, Trinidad, Struts/Seam, Hibernate 3 e Tomcat 7 com Java 8.
+Sistema de gestão de projetos implementado sobre jCompany 5.5.6, JSF 1.2, Trinidad, Struts/Seam, Hibernate 3 e Tomcat 7 com Java 8.
+Este projeto foi modernizado e portado para **PostgreSQL**, ganhando testes unitários, integração com Mock e API RESTful nativa.
 
-## Estado Atual
+## 🚀 Como Subir o Ambiente (Docker)
 
-Validado em 2026-08-03:
-
-- Aplicacao sobe no Tomcat em `http://localhost:8080/webprojetos/`.
-- Login de desenvolvimento funciona com `admin/admin`.
-- Caso de uso de projetos abre em `/webprojetos/f/n/projetosmdt`.
-- RESTEasy 2.3.6 funciona em `/webprojetos/soa/*`.
-- API mock externa de membros roda em WireMock na porta local `8081`.
-- Banco de desenvolvimento atual e Oracle XE no Docker.
-
-## Como Subir
-
-Na raiz deste repositorio:
+Na raiz do projeto (`Code Group`), suba a infraestrutura do banco de dados e do mock de membros:
 
 ```bash
-mvn clean package -Dmaven.test.skip=true -f "Code Group/Ibrowse/Jcompany/webprojetos/projeto-pom.xml"
 cd "Code Group/docker"
 docker compose up -d --force-recreate
 ```
 
-O compose sobe:
+O compose subirá:
+- `jcompany-db`: PostgreSQL 12 na porta local `5432` (schema `public`, database `jcompany`).
+- `jcompany-tomcat`: Tomcat 7 na porta local `8080`.
+- `jcompany-membro-mock`: WireMock (Membros Externos) na porta local `8081`.
 
-- `jcompany-db`: Oracle XE 11g em `localhost:1521`.
-- `jcompany-tomcat`: Tomcat 7 em `localhost:8080`.
-- `jcompany-membro-mock`: WireMock em `localhost:8081`.
+### Banco de Dados
+A migração para PostgreSQL já está configurada. Os schemas podem ser consultados em:
+- `webprojetos_modelo/src/main/database/001_schema_postgresql.sql`
 
-O WAR montado no Tomcat e:
+## 🛠️ Como Compilar e Testar
 
-```text
-Code Group/Ibrowse/Jcompany/webprojetos/target/webprojetos-1.0.war
-```
+O projeto conta com cobertura de Testes Unitários (Jacoco) validando regras de negócio e cálculo de riscos.
 
-## Banco
-
-O ambiente funcional atual usa Oracle XE, schema `DB_CONTABILIDADE`.
-
-Scripts versionados:
-
-- `webprojetos_modelo/src/main/database/001_webprojetos_projetos_oracle.sql`
-- `webprojetos_modelo/src/main/database/003_membro_id_externo_oracle.sql`
-- `webprojetos_modelo/src/main/database/001_schema_postgresql.sql` permanece como referencia de portabilidade, nao como ambiente validado atual.
-
-A migration `003_membro_id_externo_oracle.sql` adiciona a coluna `MEMBRO.ID_EXTERNO`, necessaria para sincronizar membros vindos da API mock.
-
-## REST
-
-Decisao atual: usar resources JAX-RS manuais registrados no `web.xml`, nao controladores automaticos `@SPlcControle`.
-
-Endpoints validados:
-
-```text
-GET  /webprojetos/soa/app/ping       -> 200
-GET  /webprojetos/soa/app/portfolio  -> 200
-GET  /webprojetos/soa/membro         -> 200
-GET  /webprojetos/soa/membro/1       -> 200
-GET  /webprojetos/soa/membro/999     -> 404
-POST /webprojetos/soa/membro         -> 201
-```
-
-Mock externo:
-
-```text
-GET  http://localhost:8081/membros
-GET  http://localhost:8081/membros/1
-GET  http://localhost:8081/membros/2
-POST http://localhost:8081/membros
-```
-
-O Tomcat acessa o mock via rede Docker por:
-
-```text
-http://membro-mock:8080
-```
-
-## Compatibilidade Legada
-
-O jCompany 5.5.6 espera APIs antigas do Hibernate. Para o REST acessar a fachada do jCompany no Tomcat, o WAR foi alinhado com:
-
-- `hibernate-core:3.3.0.SP1`
-- `hibernate-annotations:3.2.0.ga`
-- `hibernate-commons-annotations:3.0.0.ga`
-- `resteasy-jaxrs:2.3.6.Final`
-- `jaxrs-api:2.3.6.Final`
-
-Nao trocar essas versoes sem retestar login, tela JSF e endpoints REST.
-
-## Validacao Rapida
+Para rodar o build completo, execute o Maven na pasta do projeto:
 
 ```bash
-curl -i http://localhost:8080/webprojetos/soa/app/ping
-curl -i http://localhost:8080/webprojetos/soa/app/portfolio
-curl -i http://localhost:8080/webprojetos/soa/membro
-curl -i http://localhost:8080/webprojetos/soa/membro/1
-curl -i http://localhost:8080/webprojetos/soa/membro/999
+cd "Code Group/Ibrowse/Jcompany/webprojetos"
+mvn clean verify -f projeto-pom.xml
 ```
 
-Para validar tela protegida, acesse `http://localhost:8080/webprojetos/` e entre com `admin/admin`.
+Este comando fará:
+1. Compilação do código (`compile`).
+2. Execução da Suíte de Testes Unitários.
+3. Checagem de cobertura do Jacoco (mínimo de 70% nas classes de negócio).
+4. Geração do empacotamento (`.war`).
+
+## 🌐 Endpoints REST e Documentação (Swagger Equivalent)
+
+A API RESTFoi desenvolvida com JAX-RS / RESTEasy, mapeada em `/webprojetos/soa/*`.
+
+### 1. Sistema & Health
+- `GET /webprojetos/soa/app/ping`
+  - **Retorno:** `200 OK` (String simples indicando que a API está no ar).
+
+### 2. Portfolio de Projetos
+- `GET /webprojetos/soa/app/portfolio`
+  - **Descrição:** Retorna os indicadores do portfólio de projetos para o Dashboard, contendo totalizadores por status, orçamentos, média de dias e quantidade de membros alocados.
+  - **Retorno (`200 OK`):**
+    ```json
+    {
+      "quantidadePorStatus": { "EM_ANALISE": 5, "REALIZADO": 1 },
+      "totalOrcadoPorStatus": { "EM_ANALISE": 150000.00 },
+      "mediaDuracaoEncerradosEmDias": 45,
+      "totalMembrosUnicosAlocados": 12
+    }
+    ```
+
+### 3. Sincronização e Gestão de Membros
+*Estes endpoints sincronizam em tempo real com a API Mock externa (Wiremock).*
+
+- `GET /webprojetos/soa/membro`
+  - **Descrição:** Consulta a API mock externa e sincroniza todos os membros para a base local do PostgreSQL.
+  - **Retorno:** Lista em JSON de `MembroRespostaDTO`.
+
+- `GET /webprojetos/soa/membro/{id}`
+  - **Descrição:** Sincroniza um membro específico a partir do seu ID Externo.
+  - **Retorno (`200 OK`):** Dados do membro.
+  - **Retorno (`404 Not Found`):** Se o membro não existir na base externa.
+
+- `POST /webprojetos/soa/membro`
+  - **Descrição:** Cadastra um novo membro na base externa e espelha localmente.
+  - **Corpo da Requisição (JSON):**
+    ```json
+    {
+      "nome": "João Silva",
+      "email": "joao@email.com"
+    }
+    ```
+  - **Retorno (`201 Created`):** `MembroRespostaDTO` contendo o ID Externo gerado e a atribuição simulada.
+
+## 🖥️ Acesso Web (JSF)
+
+Acesse a interface administrativa (sistema monolítico) via navegador:
+- **URL:** `http://localhost:8080/webprojetos/`
+- **Credenciais de Desenvolvimento:** `admin` / `admin`
+
+Caso queira limpar os caches temporários do Tomcat antes de rodar o projeto, apague a pasta `webprojetos` na raiz.

@@ -2,14 +2,16 @@ version: '3.8'
 
 services:
   db:
-    image: gvenzl/oracle-xe:11-slim
+    image: postgres:15-alpine
     container_name: jcompany-db
     environment:
-      ORACLE_PASSWORD: samae
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: samae
+      POSTGRES_DB: db_contabilidade
     ports:
-      - "1521:1521"
+      - "5432:5432"
     volumes:
-      - oracledata:/u01/app/oracle
+      - pgdata_jcompany:/var/lib/postgresql/data
 
   tomcat:
     image: tomcat:7-jre8
@@ -17,7 +19,7 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - ./ojdbc-14.jar:/usr/local/tomcat/lib/ojdbc-14.jar
+      - ./postgresql.jar:/usr/local/tomcat/lib/postgresql.jar
       - ./tomcat-users.xml:/usr/local/tomcat/conf/tomcat-users.xml
       - ./context.xml:/usr/local/tomcat/conf/context.xml
       - ../Ibrowse/Jcompany/webprojetos/target/webprojetos-1.0.war:/usr/local/tomcat/webapps/webprojetos.war
@@ -34,4 +36,4 @@ services:
       - ./wiremock:/home/wiremock
 
 volumes:
-  oracledata:
+  pgdata_jcompany:

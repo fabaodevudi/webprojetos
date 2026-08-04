@@ -143,13 +143,13 @@ public class MembroResource {
 		PreparedStatement ps = null;
 		try {
 			ps = conn.prepareStatement(
-				"update DB_CONTABILIDADE.MEMBRO " +
-				"set NM_MEMBRO = ?, DS_EMAIL = ?, TP_ATRIBUICAO = ?, ID_ATIVO = ?, DT_ULT_ALTER = sysdate, DS_USU_ALTER = ? " +
+				"update MEMBRO " +
+				"set NM_MEMBRO = ?, DS_EMAIL = ?, TP_ATRIBUICAO = COALESCE(?, 'FUNCIONARIO'), ID_ATIVO = ?, DT_ULT_ALTER = current_timestamp, DS_USU_ALTER = ? " +
 				"where ID_EXTERNO = ?"
 			);
 			ps.setString(1, membro.getNome());
 			ps.setString(2, membro.getEmail());
-			ps.setString(3, "FUNCIONARIO");
+			ps.setString(3, membro.getAtribuicao());
 			ps.setString(4, "S");
 			ps.setString(5, "rest");
 			ps.setLong(6, membro.getId().longValue());
@@ -163,14 +163,14 @@ public class MembroResource {
 		PreparedStatement ps = null;
 		try {
 			ps = conn.prepareStatement(
-				"insert into DB_CONTABILIDADE.MEMBRO " +
+				"insert into MEMBRO " +
 				"(OID_MEMBRO, VS_VERSAO, DT_ULT_ALTER, DS_USU_ALTER, NM_MEMBRO, DS_EMAIL, TP_ATRIBUICAO, ID_ATIVO, ID_EXTERNO) " +
-				"values (DB_CONTABILIDADE.SE_MEMBRO.nextval, 0, sysdate, ?, ?, ?, ?, ?, ?)"
+				"values (nextval('SE_MEMBRO'), 0, current_timestamp, ?, ?, ?, COALESCE(?, 'FUNCIONARIO'), ?, ?)"
 			);
 			ps.setString(1, "rest");
 			ps.setString(2, membro.getNome());
 			ps.setString(3, membro.getEmail());
-			ps.setString(4, "FUNCIONARIO");
+			ps.setString(4, membro.getAtribuicao());
 			ps.setString(5, "S");
 			ps.setLong(6, membro.getId().longValue());
 			ps.executeUpdate();
@@ -220,7 +220,8 @@ public class MembroResource {
 		json.append('{');
 		json.append("\"id\":").append(membro.getId() == null ? "null" : membro.getId()).append(',');
 		json.append("\"nome\":\"").append(escape(membro.getNome())).append("\",");
-		json.append("\"email\":\"").append(escape(membro.getEmail())).append("\"");
+		json.append("\"email\":\"").append(escape(membro.getEmail())).append("\",");
+		json.append("\"atribuicao\":\"").append(escape(membro.getAtribuicao())).append("\"");
 		json.append('}');
 		return json.toString();
 	}

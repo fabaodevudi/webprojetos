@@ -5,7 +5,7 @@
         <property name="show_sql">true</property>
         <property name="jdbc.use_streams_for_binary">true</property>
         <property name="query.substitutions">true 1, false 0, yes 'S', no 'N'</property>
-        <property name="connection.driver_class">oracle.jdbc.OracleDriver</property>
+        <property name="connection.driver_class">org.postgresql.Driver</property>
         <property name="connection.pool_size">1</property>  
         <property name="connection.datasource">java:comp/env/jdbc/webprojetos</property>      
         <property name="connection.provider_class">com.powerlogic.jcompany.persistencia.hibernate.PlcConnectionProvider</property>     
@@ -16,9 +16,10 @@
         <property name="connection.charSet">utf-8</property>
         <property name="hibernate.max_fetch_depth">2</property>
         <property name="use_outer_join">true</property>
-        <property name="dialect">org.hibernate.dialect.Oracle10gDialect</property>
-        <property name="hibernate.default_schema">db_contabilidade</property> 
+        <property name="dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+        <property name="hibernate.default_schema">public</property> 
      	<property name="format_sql">true</property>
+        <property name="hbm2ddl.auto">update</property>
 
      	<property name="plc.manyToOneLazyOtimiza">S</property>
      	<property name="plc.updateOtimiza">S</property>

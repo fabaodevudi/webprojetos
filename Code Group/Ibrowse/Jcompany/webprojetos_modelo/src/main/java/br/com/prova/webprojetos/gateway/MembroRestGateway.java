@@ -132,6 +132,7 @@ public class MembroRestGateway implements MembroGateway {
         dto.setId(obj.getLong("id"));
         dto.setNome(obj.getString("nome"));
         dto.setEmail(obj.optString("email"));
+        dto.setAtribuicao(obj.optString("atribuicao"));
         return dto;
     }
 
@@ -145,6 +146,7 @@ public class MembroRestGateway implements MembroGateway {
             dto.setId(obj.getLong("id"));
             dto.setNome(obj.getString("nome"));
             dto.setEmail(obj.optString("email"));
+            dto.setAtribuicao(obj.optString("atribuicao"));
             lista.add(dto);
         }
         return lista;
