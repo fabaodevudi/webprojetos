@@ -698,12 +698,26 @@ div.plc-rodape-classico {
 .webprojetos-selection-table {
 	border-collapse: collapse !important;
 	border-spacing: 0 !important;
+	display: table !important;
 	width: 100% !important;
+}
+
+.webprojetos-selection-table thead {
+	display: table-header-group !important;
+}
+
+.webprojetos-selection-table tbody {
+	display: table-row-group !important;
+}
+
+.webprojetos-selection-table tr {
+	display: table-row !important;
 }
 
 .webprojetos-selection-table th,
 .webprojetos-selection-table td {
 	border-bottom: 1px solid #e2e8f0;
+	display: table-cell !important;
 	padding: 9px 10px !important;
 	text-align: left;
 }
