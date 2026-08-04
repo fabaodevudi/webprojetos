@@ -715,6 +715,20 @@ div.plc-rodape-classico {
 	font-weight: 700;
 }
 
+.webprojetos-selection-row:hover {
+	background: #f8fafc;
+}
+
+.webprojetos-selection-link {
+	color: #0b4f8f;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.webprojetos-selection-link:hover {
+	text-decoration: underline;
+}
+
 .webprojetos-member-row {
 	align-items: start !important;
 	display: grid !important;

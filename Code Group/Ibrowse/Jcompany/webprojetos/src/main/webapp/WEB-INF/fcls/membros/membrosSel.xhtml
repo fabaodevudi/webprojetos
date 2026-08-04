@@ -21,11 +21,15 @@
 				</thead>
 				<tbody>
 					<plcf:iteracao id="plcLogicaItens" value="#{plcLogicaItens.itensPlc}">
-						<plcf:linhaSelecao id="linhaSel" action="${sessionScope.actionUltManPlc}" linkEdicao="#{item.linkEdicaoPlc}">
-							<td><h:outputText value="#{item.nome}"/></td>
+						<tr class="webprojetos-selection-row">
+							<td>
+								<a class="webprojetos-selection-link" href="#{request.contextPath}/f/n/#{sessionScope.actionUltManPlc}?#{item.linkEdicaoPlc}">
+									<h:outputText value="#{item.nome}"/>
+								</a>
+							</td>
 							<td><h:outputText value="#{item.email}"/></td>
 							<td><h:outputText value="#{item.atribuicao}"/></td>
-						</plcf:linhaSelecao>
+						</tr>
 					</plcf:iteracao>
 				</tbody>
 			</table>
