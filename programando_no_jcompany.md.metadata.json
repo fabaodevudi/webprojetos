@@ -1,0 +1,5 @@
+{
+  "summary": "Apostila técnica avançada de programação no framework jCompany/Jaguar 5.5.x, baseada na leitura integral dos Capítulos 16, 17 e 18 do manual oficial. Cobre: arquitetura MVC2-P completa, filtros Servlet e ciclo de vida JSF/Seam, Context Object e ThreadLocal, AOP via CGLib para transações, programações da camada Visão (JS/DOJO/renderização condicional), camada Controle (PlcBaseJsfAction, Services, AppServiceFactory), IoC por Service Locator em todas as camadas, fachadas de aplicação e de negócio, Business Object/Manager (PlcBaseBO) vs Application Service (PlcBaseAS), OQL/JPA-QL com construtores ricos e NamedQueries, gerenciamento manual de transações batch, agendamento temporal (TimerTask/Timer), exceções customizadas por camada, Colaborações plcControle com sistema de mensagens, configuração do Hibernate (pool, autoDetectDialect, multi-banco) e boas práticas de engenharia (constantes, logging, datas Java 5).",
+  "updatedAt": "2026-08-03T02:15:32.804786362Z",
+  "userFacing": true
+}

@@ -62,5 +62,8 @@
 				</div>
 			</div>
 		</div>
+		<ui:define name="plc-acao-excluir">	
+			<plcf:botaoAcao id="botaoAcaoExcluir" urlIcone="ico iExcluir" acao="exclui" partialSubmit="true" limpaForm="true" immediate="false" validaForm="false"  onclick="if (!confirm('Deseja realmente excluir este registro?')) return false;" label="jcompany.evt.excluir" botaoArrayID="EXCLUIR" rendered="#{requestScope.exibeExcluirPlc=='S' and empty requestScope.estiloApresentacaoPlc and requestScope.exibe_jcompany_evt_excluir!='N'}" alertaExcluir="jcompany.alerta.excluir" alertaExcluirDetalhe="jcompany.alerta.excluir.detalhe" blocking="true" />
+		</ui:define>
 	</ui:composition>
 </html>

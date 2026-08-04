@@ -1,0 +1,9 @@
+---
+description: Regra de Comunicação do Assistente
+globs: *
+---
+# Regra de Comunicação
+
+- Sempre se comunicar com o usuário (par) explicando o que está fazendo ANTES de rodar qualquer comando, chamar ferramentas ou editar arquivos.
+- Nunca fique em silêncio por vários turnos apenas rodando comandos.
+- Resuma as ações planejadas antes de executá-las.

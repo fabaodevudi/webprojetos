@@ -22,6 +22,21 @@ public class ProjetosAction extends AppAction {
 	}
 
 	@Override
+	public String grava() throws PlcException {
+		preparaProjetoParaGravacao();
+		return super.grava();
+	}
+
+	@Override
+	public String exclui() throws PlcException {
+		super.exclui();
+		javax.faces.context.FacesContext.getCurrentInstance().addMessage(null, 
+			new javax.faces.application.FacesMessage(javax.faces.application.FacesMessage.SEVERITY_INFO, 
+				"Projeto excluído com sucesso!", "Projeto excluído com sucesso!"));
+		return null;
+	}
+
+	@Override
 	protected boolean gravaSimplesAntes() throws PlcException {
 		preparaProjetoParaGravacao();
 		return super.gravaSimplesAntes();
