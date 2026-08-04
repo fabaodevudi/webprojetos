@@ -42,7 +42,7 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 	private MembroEntity membro;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "TP_PAPEL", nullable = false, length = 20)
+	@Column(name = "TP_ATRIBUICAO", nullable = false, length = 30)
 	private PapelMembroProjeto papel;
 
 	@Temporal(TemporalType.TIMESTAMP)
