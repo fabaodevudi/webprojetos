@@ -2,8 +2,13 @@ package br.com.prova.webprojetos.rest;
 
 import java.util.Iterator;
 import java.util.List;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 
+import javax.naming.InitialContext;
 import javax.servlet.ServletContext;
+import javax.sql.DataSource;
 import javax.ws.rs.GET;
 import javax.ws.rs.POST;
 import javax.ws.rs.Path;
@@ -35,6 +40,7 @@ public class MembroResource {
 	public Response listar() {
 		try {
 			List<MembroRespostaDTO> membros = criarService().listarTodosESincronizar();
+			sincronizarBancoLocal(membros);
 			return Response.ok(listaToJson(membros), MediaType.APPLICATION_JSON).build();
 		} catch (ServicoMembroIndisponivelException e) {
 			return erro(Response.Status.SERVICE_UNAVAILABLE, e);
@@ -51,6 +57,7 @@ public class MembroResource {
 	public Response buscarPorIdExterno(@PathParam("idExterno") Long idExterno) {
 		try {
 			MembroRespostaDTO membro = criarService().buscarESincronizarPorIdExterno(idExterno);
+			sincronizarBancoLocal(membro);
 			return Response.ok(membroToJson(membro), MediaType.APPLICATION_JSON).build();
 		} catch (MembroNaoEncontradoException e) {
 			return erro(Response.Status.NOT_FOUND, e);
@@ -68,6 +75,7 @@ public class MembroResource {
 	public Response criar(String corpo) {
 		try {
 			MembroRespostaDTO membro = criarService().criarESincronizar(parseCriacao(corpo));
+			sincronizarBancoLocal(membro);
 			return Response.status(Response.Status.CREATED).entity(membroToJson(membro)).type(MediaType.APPLICATION_JSON).build();
 		} catch (MembroIntegracaoException e) {
 			return erro(Response.Status.SERVICE_UNAVAILABLE, e);
@@ -88,6 +96,101 @@ public class MembroResource {
 		service.setGateway(new MembroRestGateway(urlBase));
 		service.setMembroDAO(new MembroDAO());
 		return service;
+	}
+
+	private void sincronizarBancoLocal(List<MembroRespostaDTO> membros) throws Exception {
+		for (Iterator<MembroRespostaDTO> it = membros.iterator(); it.hasNext();) {
+			sincronizarBancoLocal(it.next());
+		}
+	}
+
+	private void sincronizarBancoLocal(MembroRespostaDTO membro) throws Exception {
+		if (membro == null || membro.getId() == null) {
+			return;
+		}
+
+		Connection conn = null;
+		try {
+			conn = getDataSource().getConnection();
+			conn.setAutoCommit(false);
+
+			if (atualizarMembro(conn, membro) == 0) {
+				inserirMembro(conn, membro);
+			}
+
+			conn.commit();
+		} catch (Exception e) {
+			if (conn != null) {
+				try {
+					conn.rollback();
+				} catch (SQLException rollbackException) {
+					// Mantem a excecao original como causa visivel da falha REST.
+				}
+			}
+			throw e;
+		} finally {
+			if (conn != null) {
+				try {
+					conn.close();
+				} catch (SQLException e) {
+					// Nada a fazer no fechamento.
+				}
+			}
+		}
+	}
+
+	private int atualizarMembro(Connection conn, MembroRespostaDTO membro) throws SQLException {
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement(
+				"update DB_CONTABILIDADE.MEMBRO " +
+				"set NM_MEMBRO = ?, DS_EMAIL = ?, TP_ATRIBUICAO = ?, ID_ATIVO = ?, DT_ULT_ALTER = sysdate, DS_USU_ALTER = ? " +
+				"where ID_EXTERNO = ?"
+			);
+			ps.setString(1, membro.getNome());
+			ps.setString(2, membro.getEmail());
+			ps.setString(3, "FUNCIONARIO");
+			ps.setString(4, "S");
+			ps.setString(5, "rest");
+			ps.setLong(6, membro.getId().longValue());
+			return ps.executeUpdate();
+		} finally {
+			fechar(ps);
+		}
+	}
+
+	private void inserirMembro(Connection conn, MembroRespostaDTO membro) throws SQLException {
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement(
+				"insert into DB_CONTABILIDADE.MEMBRO " +
+				"(OID_MEMBRO, VS_VERSAO, DT_ULT_ALTER, DS_USU_ALTER, NM_MEMBRO, DS_EMAIL, TP_ATRIBUICAO, ID_ATIVO, ID_EXTERNO) " +
+				"values (DB_CONTABILIDADE.SE_MEMBRO.nextval, 0, sysdate, ?, ?, ?, ?, ?, ?)"
+			);
+			ps.setString(1, "rest");
+			ps.setString(2, membro.getNome());
+			ps.setString(3, membro.getEmail());
+			ps.setString(4, "FUNCIONARIO");
+			ps.setString(5, "S");
+			ps.setLong(6, membro.getId().longValue());
+			ps.executeUpdate();
+		} finally {
+			fechar(ps);
+		}
+	}
+
+	private DataSource getDataSource() throws Exception {
+		return (DataSource) new InitialContext().lookup("java:comp/env/jdbc/webprojetos");
+	}
+
+	private void fechar(PreparedStatement ps) {
+		if (ps != null) {
+			try {
+				ps.close();
+			} catch (SQLException e) {
+				// Nada a fazer no fechamento.
+			}
+		}
 	}
 
 	private MembroCriacaoDTO parseCriacao(String corpo) {

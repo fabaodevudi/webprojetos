@@ -9,21 +9,22 @@
 	xmlns:tr="http://myfaces.apache.org/trinidad"
 	xmlns:trh="http://myfaces.apache.org/trinidad/html">
 	<ui:composition>
-		<plcf:tabela tituloChave="selecao.argumento.titulo">
-			<plcf:linha>
-				<plcf:celula>
+		<div class="webprojetos-form-section">
+			<div class="webprojetos-section-title">Filtros</div>
+			<div class="row g-3 align-items-start webprojetos-form-row webprojetos-selection-filters">
+				<div class="col-12 col-md-2">
 					<plcf:titulo tituloChave="label.id"/>
 					<plcf:texto id="id" value="#{plcLogicaItens.argumentos.id.valor}" tamanho="10" tamanhoMaximo="19" formato="numerico" ajudaChave="ajuda.id"/>
-				</plcf:celula>
-				<plcf:celula>
+				</div>
+				<div class="col-12 col-md-6">
 					<plcf:titulo tituloChave="label.nome"/>
 					<plcf:texto id="nome" value="#{plcLogicaItens.argumentos.nome.valor}" tamanho="40" tamanhoMaximo="120" ajudaChave="ajuda.nome"/>
-				</plcf:celula>
-				<plcf:celula>
+				</div>
+				<div class="col-12 col-md-4">
 					<plcf:titulo tituloChave="label.status"/>
 					<plcf:comboEstatico id="status" value="#{plcLogicaItens.argumentos.status.valor}" dominio="StatusProjeto" exibeBranco="S" ajudaChave="ajuda.status"/>
-				</plcf:celula>
-			</plcf:linha>
-		</plcf:tabela>
+				</div>
+			</div>
+		</div>
 	</ui:composition>
 </html>

@@ -10,6 +10,7 @@ import javax.persistence.UniqueConstraint;
 import org.hibernate.annotations.AccessType;
 
 import com.powerlogic.jcompany.comuns.anotacao.PlcIoC;
+import br.com.prova.webprojetos.entidade.projeto.AtribuicaoMembro;
 
 @Entity
 @Table(name = "MEMBRO", uniqueConstraints = {@UniqueConstraint(name="uk_membro_id_externo", columnNames={"ID_EXTERNO"})})
@@ -19,7 +20,7 @@ import com.powerlogic.jcompany.comuns.anotacao.PlcIoC;
 @SuppressWarnings("serial")
 @NamedQueries({
 	@NamedQuery(name = "MembroEntity.queryMan", query = "from MembroEntity obj"),
-	@NamedQuery(name = "MembroEntity.querySel", query = "select new MembroEntity(obj.id, obj.nome, obj.email) from MembroEntity obj order by obj.nome asc"),
+	@NamedQuery(name = "MembroEntity.querySel", query = "select new MembroEntity(obj.id, obj.nome, obj.email, obj.atribuicao) from MembroEntity obj where obj.ativo = 'S' order by obj.nome asc"),
 	@NamedQuery(name = "MembroEntity.querySelLookup", query = "select new MembroEntity(obj.id, obj.nome) from MembroEntity obj where obj.id = ? order by obj.nome asc"),
 	@NamedQuery(name = "MembroEntity.recuperaFuncionariosAtivos", query = "from MembroEntity obj where obj.ativo = 'S' and obj.atribuicao = 'FUNCIONARIO'")
 })
@@ -37,6 +38,11 @@ public class MembroEntity extends Membro {
 		setId(id);
 		setNome(nome);
 		setEmail(email);
+	}
+
+	public MembroEntity(Long id, String nome, String email, AtribuicaoMembro atribuicao) {
+		this(id, nome, email);
+		setAtribuicao(atribuicao);
 	}
 
 	@Override

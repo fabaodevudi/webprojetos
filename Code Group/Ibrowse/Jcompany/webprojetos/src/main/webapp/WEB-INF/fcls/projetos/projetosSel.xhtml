@@ -9,37 +9,36 @@
 	xmlns:tr="http://myfaces.apache.org/trinidad"
 	xmlns:trh="http://myfaces.apache.org/trinidad/html">
 	<ui:composition>
-		<plcf:tabela tituloChave="selecao.lista.titulo" rendered="#{not empty plcLogicaItens.itensPlc}">
-			<plcf:linha styleClass="ui-widget-header">
-				<plcf:celula header="true" styleClass="cabecalho" inlineStyle="text-align:left">
-					<plcf:titulo tituloChave="label.nome"/>
-				</plcf:celula>
-				<plcf:celula header="true" styleClass="cabecalho" inlineStyle="text-align:left">
-					<plcf:titulo tituloChave="label.dataInicio"/>
-				</plcf:celula>
-				<plcf:celula header="true" styleClass="cabecalho" inlineStyle="text-align:left">
-					<plcf:titulo tituloChave="label.status"/>
-				</plcf:celula>
-				<plcf:celula header="true" styleClass="cabecalho" inlineStyle="text-align:left">
-					<plcf:titulo tituloChave="label.risco"/>
-				</plcf:celula>
-			</plcf:linha>
-			<plcf:iteracao id="plcLogicaItens" value="#{plcLogicaItens.itensPlc}">
-				<plcf:linhaSelecao id="linhaSel" action="${sessionScope.actionUltManPlc}" linkEdicao="#{item.linkEdicaoPlc}">
-					<plcf:celula inlineStyle="text-align:left">
-						<plcf:exibe value="#{item.nome}">nome</plcf:exibe>
-					</plcf:celula>
-					<plcf:celula inlineStyle="text-align:left">
-						<plcf:exibe value="#{item.dataInicio}">dataInicio</plcf:exibe>
-					</plcf:celula>
-					<plcf:celula inlineStyle="text-align:left">
-						<plcf:exibe value="#{item.status}">status</plcf:exibe>
-					</plcf:celula>
-					<plcf:celula inlineStyle="text-align:left">
-						<plcf:exibe value="#{item.risco}">risco</plcf:exibe>
-					</plcf:celula>
-				</plcf:linhaSelecao>
-			</plcf:iteracao>
-		</plcf:tabela>
+		<h:panelGroup layout="block" styleClass="webprojetos-form-section" rendered="#{not empty plcLogicaItens.itensPlc}">
+			<div class="webprojetos-section-title">Resultado</div>
+			<table class="webprojetos-selection-table">
+				<thead>
+					<tr>
+						<th><plcf:titulo tituloChave="label.nome"/></th>
+						<th><plcf:titulo tituloChave="label.dataInicio"/></th>
+						<th><plcf:titulo tituloChave="label.status"/></th>
+						<th><plcf:titulo tituloChave="label.risco"/></th>
+					</tr>
+				</thead>
+				<tbody>
+					<plcf:iteracao id="plcLogicaItens" value="#{plcLogicaItens.itensPlc}">
+						<plcf:linhaSelecao id="linhaSel" action="${sessionScope.actionUltManPlc}" linkEdicao="#{item.linkEdicaoPlc}">
+							<plcf:celula inlineStyle="text-align:left">
+								<plcf:exibe value="#{item.nome}">nome</plcf:exibe>
+							</plcf:celula>
+							<plcf:celula inlineStyle="text-align:left">
+								<plcf:exibe value="#{item.dataInicio}">dataInicio</plcf:exibe>
+							</plcf:celula>
+							<plcf:celula inlineStyle="text-align:left">
+								<plcf:exibe value="#{item.status}">status</plcf:exibe>
+							</plcf:celula>
+							<plcf:celula inlineStyle="text-align:left">
+								<plcf:exibe value="#{item.risco}">risco</plcf:exibe>
+							</plcf:celula>
+						</plcf:linhaSelecao>
+					</plcf:iteracao>
+				</tbody>
+			</table>
+		</h:panelGroup>
 	</ui:composition>
 </html>
