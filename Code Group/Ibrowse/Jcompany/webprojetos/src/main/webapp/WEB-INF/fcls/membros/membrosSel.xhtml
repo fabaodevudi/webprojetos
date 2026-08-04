@@ -22,15 +22,9 @@
 				<tbody>
 					<plcf:iteracao id="plcLogicaItens" value="#{plcLogicaItens.itensPlc}">
 						<plcf:linhaSelecao id="linhaSel" action="${sessionScope.actionUltManPlc}" linkEdicao="#{item.linkEdicaoPlc}">
-							<plcf:celula inlineStyle="text-align:left">
-								<plcf:exibe value="#{item.nome}">nome</plcf:exibe>
-							</plcf:celula>
-							<plcf:celula inlineStyle="text-align:left">
-								<plcf:exibe value="#{item.email}">email</plcf:exibe>
-							</plcf:celula>
-							<plcf:celula inlineStyle="text-align:left">
-								<plcf:exibe value="#{item.atribuicao}">atribuicao</plcf:exibe>
-							</plcf:celula>
+							<td><h:outputText value="#{item.nome}"/></td>
+							<td><h:outputText value="#{item.email}"/></td>
+							<td><h:outputText value="#{item.atribuicao}"/></td>
 						</plcf:linhaSelecao>
 					</plcf:iteracao>
 				</tbody>
