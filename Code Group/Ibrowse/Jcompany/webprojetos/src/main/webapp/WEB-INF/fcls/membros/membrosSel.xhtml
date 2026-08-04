@@ -9,6 +9,25 @@
 	xmlns:tr="http://myfaces.apache.org/trinidad"
 	xmlns:trh="http://myfaces.apache.org/trinidad/html">
 	<ui:composition>
+		<script type="text/javascript">
+			//<![CDATA[
+			function webprojetosSelecionaMembro(id, lookup, urlEdicao) {
+				var modoJanela = '#{param.modoJanelaPlc}';
+				if (modoJanela == 'popup' || modoJanela == 'modal') {
+					var prop = '#{empty param.propriedade ? (empty param.propAgregada ? (empty param.propSelPop ? "membro" : param.propSelPop) : param.propAgregada) : param.propriedade}';
+					var retorno = prop + '#' + id + ',' + prop + 'Lookup#' + escape(lookup || '');
+					if (modoJanela == 'modal' && typeof devolveSelecaoModal == 'function') {
+						devolveSelecaoModal(retorno);
+					} else {
+						devolveSelecao(retorno);
+					}
+					return false;
+				}
+				window.location.href = urlEdicao;
+				return false;
+			}
+			//]]>
+		</script>
 		<div class="webprojetos-form-section">
 			<div class="webprojetos-section-title">Resultado</div>
 			<table class="webprojetos-selection-table">
@@ -21,9 +40,9 @@
 				</thead>
 				<tbody>
 					<ui:repeat var="item" value="#{plcLogicaItens.itensPlc}">
-						<tr class="webprojetos-selection-row">
+						<tr class="webprojetos-selection-row" onclick="return webprojetosSelecionaMembro('#{item.id}', this.getAttribute('data-lookup'), '#{request.contextPath}/f/n/#{sessionScope.actionUltManPlc}?#{item.linkEdicaoPlc}');" data-lookup="#{item.nome}">
 							<td>
-								<a class="webprojetos-selection-link" href="#{request.contextPath}/f/n/#{sessionScope.actionUltManPlc}?#{item.linkEdicaoPlc}">
+								<a class="webprojetos-selection-link" href="#{request.contextPath}/f/n/#{sessionScope.actionUltManPlc}?#{item.linkEdicaoPlc}" onclick="return webprojetosSelecionaMembro('#{item.id}', this.parentNode.parentNode.getAttribute('data-lookup'), this.href);">
 									<h:outputText value="#{item.nome}"/>
 								</a>
 							</td>
