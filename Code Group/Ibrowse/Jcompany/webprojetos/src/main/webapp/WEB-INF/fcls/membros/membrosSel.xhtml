@@ -15,7 +15,8 @@
 				var modoJanela = '#{param.modoJanelaPlc}';
 				if (modoJanela == 'popup' || modoJanela == 'modal') {
 					var prop = '#{empty param.propriedade ? (empty param.propAgregada ? (empty param.propSelPop ? "membro" : param.propSelPop) : param.propAgregada) : param.propriedade}';
-					var retorno = prop + '#' + id + ',' + prop + 'Lookup#' + escape(lookup || '');
+					var lookupSeguro = escape(lookup || '');
+					var retorno = prop + '#' + id + ',lookup_' + prop + '#' + lookupSeguro + ',' + prop + 'Lookup#' + lookupSeguro;
 					if (modoJanela == 'modal' && typeof devolveSelecaoModal == 'function') {
 						devolveSelecaoModal(retorno);
 					} else {
