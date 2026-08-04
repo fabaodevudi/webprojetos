@@ -23,9 +23,7 @@
 					<plcf:iteracao id="plcLogicaItens" value="#{plcLogicaItens.itensPlc}">
 						<plcf:linhaSelecao id="linhaSel" action="${sessionScope.actionUltManPlc}" linkEdicao="#{item.linkEdicaoPlc}" propAgregada="membro" styleClass="webprojetos-selection-row">
 							<td>
-								<a class="webprojetos-selection-link" href="#{request.contextPath}/f/n/#{sessionScope.actionUltManPlc}?#{item.linkEdicaoPlc}">
-									<h:outputText value="#{item.nome}"/>
-								</a>
+								<h:outputText styleClass="webprojetos-selection-link" value="#{item.nome}"/>
 							</td>
 							<td><h:outputText value="#{item.email}"/></td>
 							<td><h:outputText value="#{item.atribuicao}"/></td>
