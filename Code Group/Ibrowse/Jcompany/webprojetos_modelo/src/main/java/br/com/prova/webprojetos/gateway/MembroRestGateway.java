@@ -25,8 +25,13 @@ public class MembroRestGateway implements MembroGateway {
 
     private static final int TIMEOUT_CONEXAO_MS = 5000;
     private static final int TIMEOUT_LEITURA_MS = 10000;
+    private static final String URL_BASE_PADRAO = "http://membro-mock:8080";
 
     private final String urlBase;
+
+    public MembroRestGateway() {
+        this(URL_BASE_PADRAO);
+    }
 
     public MembroRestGateway(String urlBase) {
         if (urlBase == null || urlBase.trim().length() == 0) {
