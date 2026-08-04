@@ -1,10 +1,13 @@
 package br.com.prova.webprojetos.controle.jsf.projetos;
 
+import java.util.Iterator;
+
 import com.powerlogic.jcompany.comuns.PlcException;
 
 import br.com.prova.webprojetos.comuns.AppException;
 import br.com.prova.webprojetos.controle.jsf.AppAction;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoEntity;
+import br.com.prova.webprojetos.entidade.projeto.ProjetoMembro;
 import br.com.prova.webprojetos.entidade.projeto.StatusProjeto;
 import br.com.prova.webprojetos.servico.projeto.CalculadoraRiscoProjeto;
 import br.com.prova.webprojetos.servico.projeto.DadosRiscoProjeto;
@@ -13,12 +16,28 @@ public class ProjetosAction extends AppAction {
 	private static final long serialVersionUID = 1L;
 
 	@Override
+	protected boolean gravaValidarAntes() throws PlcException {
+		preparaProjetoParaGravacao();
+		return super.gravaValidarAntes();
+	}
+
+	@Override
 	protected boolean gravaSimplesAntes() throws PlcException {
+		preparaProjetoParaGravacao();
+		return super.gravaSimplesAntes();
+	}
+
+	private void preparaProjetoParaGravacao() throws PlcException {
 		ProjetoEntity projeto = (ProjetoEntity) this.entidadePlc;
+		if (projeto == null) {
+			return;
+		}
 
 		if (projeto.getStatus() == null) {
 			projeto.setStatus(StatusProjeto.EM_ANALISE);
 		}
+
+		limpaMembrosVazios(projeto);
 
 		try {
 			projeto.setRisco(new CalculadoraRiscoProjeto().calcular(new DadosRiscoProjeto(
@@ -26,7 +45,20 @@ public class ProjetosAction extends AppAction {
 		} catch (IllegalArgumentException e) {
 			throw new AppException("#" + e.getMessage(), e);
 		}
+	}
 
-		return super.gravaSimplesAntes();
+	private void limpaMembrosVazios(ProjetoEntity projeto) {
+		if (projeto.getMembros() == null) {
+			return;
+		}
+
+		for (Iterator<ProjetoMembro> it = projeto.getMembros().iterator(); it.hasNext();) {
+			ProjetoMembro membro = it.next();
+			if (membro == null || (membro.getId() == null && membro.getMembro() == null && membro.getPapel() == null)) {
+				it.remove();
+			} else {
+				membro.setProjeto(projeto);
+			}
+		}
 	}
 }
