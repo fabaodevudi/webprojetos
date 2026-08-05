@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:plcf="http://www.powerlogic.com.br/plcf"
+	xmlns:plct="http://www.powerlogic.com.br/plct"
+	xmlns:tr="http://myfaces.apache.org/trinidad"
+	xmlns:trh="http://myfaces.apache.org/trinidad/html">
+	<ui:composition>
+		<plcf:tabela tituloChave="membros.titulo">
+			<plcf:linha>
+				<plcf:celula rendered="#{empty requestScope.visualizaDocumentoPlc}"> 
+					<plcf:tituloExclusao>Exc.</plcf:tituloExclusao> 
+				</plcf:celula>
+				<plcf:celula>
+					<plcf:titulo tituloChave="label.nome"/>
+				</plcf:celula>
+				<plcf:celula>
+					<plcf:titulo tituloChave="label.email"/>
+				</plcf:celula>
+			</plcf:linha>
+			<plcf:iteracao id="plcLogicaItens" value="#{plcLogicaItens.itensPlc}">
+				<plcf:linha>
+					<plcf:celula styleClass="celulaFormularioCaixaMarcacao" rendered="#{empty requestScope.visualizaDocumentoPlc}"> 
+						<plcf:caixaExclusao id="indExcPlc"/> 
+					</plcf:celula>
+					<plcf:celula>
+						<plcf:texto id="nome" value="#{item.nome}" tamanho="60" tamanhoMaximo="120" ajudaChave="ajuda.nome" obrigatorio="S"/>
+					</plcf:celula>
+					<plcf:celula>
+						<plcf:texto id="email" value="#{item.email}" tamanho="60" tamanhoMaximo="120" ajudaChave="ajuda.email"/>
+					</plcf:celula>
+				</plcf:linha>
+			</plcf:iteracao>
+		</plcf:tabela>
+	</ui:composition>
+</html>

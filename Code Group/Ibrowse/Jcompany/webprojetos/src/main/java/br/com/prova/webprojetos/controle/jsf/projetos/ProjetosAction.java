@@ -17,6 +17,21 @@ public class ProjetosAction extends AppAction {
 
 	@Override
 	protected boolean gravaValidarAntes() throws PlcException {
+		javax.servlet.http.HttpServletRequest request = contextHelperPlc.getRequest();
+		ProjetoEntity projeto = (ProjetoEntity) this.entidadePlc;
+		
+		if (projeto != null && request != null) {
+			String idGerente = request.getParameter("corpo:formulario:gerenteResponsavelId");
+			String nomeGerente = request.getParameter("corpo:formulario:gerenteResponsavelNomeHidden");
+			
+			if (idGerente != null && !idGerente.trim().isEmpty()) {
+				projeto.setGerenteResponsavelId(Long.valueOf(idGerente));
+			}
+			if (nomeGerente != null && !nomeGerente.trim().isEmpty()) {
+				projeto.setGerenteResponsavelNome(nomeGerente);
+			}
+		}
+		
 		preparaProjetoParaGravacao();
 		return super.gravaValidarAntes();
 	}
@@ -53,6 +68,10 @@ public class ProjetosAction extends AppAction {
 		}
 
 		limpaMembrosVazios(projeto);
+		
+		if (projeto.getMembros() == null || projeto.getMembros().isEmpty()) {
+			throw new com.powerlogic.jcompany.comuns.PlcException("#O projeto deve possuir pelo menos um membro associado!");
+		}
 
 		try {
 			projeto.setRisco(new CalculadoraRiscoProjeto().calcular(new DadosRiscoProjeto(
@@ -62,16 +81,28 @@ public class ProjetosAction extends AppAction {
 		}
 	}
 
-	private void limpaMembrosVazios(ProjetoEntity projeto) {
+	private void limpaMembrosVazios(ProjetoEntity projeto) throws PlcException {
 		if (projeto.getMembros() == null) {
 			return;
 		}
 
 		for (Iterator<ProjetoMembro> it = projeto.getMembros().iterator(); it.hasNext();) {
 			ProjetoMembro membro = it.next();
-			if (membro == null || (membro.getId() == null && membro.getMembro() == null && membro.getPapel() == null)) {
+			if (membro == null) {
+				it.remove();
+				continue;
+			}
+			
+			boolean idVazio = membro.getId() == null;
+			boolean membroVazio = membro.getMembro() == null || membro.getMembro().getId() == null;
+			boolean papelVazio = membro.getPapel() == null || membro.getPapel().toString().trim().isEmpty();
+			
+			if (idVazio && membroVazio && papelVazio) {
 				it.remove();
 			} else {
+				if (!membroVazio && papelVazio) {
+					throw new com.powerlogic.jcompany.comuns.PlcException("#Papel é obrigatório para o membro selecionado: " + membro.getMembro().getNome());
+				}
 				membro.setProjeto(projeto);
 			}
 		}

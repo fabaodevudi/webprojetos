@@ -106,10 +106,21 @@ public class ProjetoAS extends PlcBaseAS {
             if (membro.getId() == null) {
                 throw new AppException("#O membro deve estar previamente cadastrado.");
             }
+            // Puxa o membro da API REST para evitar NullPointer e EntityNotFoundException, pois ele não está no banco local
+            br.com.prova.webprojetos.dto.MembroRespostaDTO dto = null;
+            try {
+                dto = new br.com.prova.webprojetos.gateway.MembroRestGateway().buscarPorIdExterno(membro.getId());
+            } catch (Exception e) {
+                throw new AppException("#Falha ao comunicar com a API REST para validar membro.");
+            }
+            if (dto == null) {
+                 throw new AppException("#Membro não encontrado na API REST.");
+            }
+
             if (pm.getPapel() == null) {
                 throw new AppException("webprojetos.projeto.membro.papel.obrigatorio");
             }
-            if (membro.getAtribuicao() != AtribuicaoMembro.FUNCIONARIO) {
+            if (!"FUNCIONARIO".equals(dto.getAtribuicao()) && !"GERENTE".equals(dto.getAtribuicao())) {
                 throw new AppException("webprojetos.projeto.membro.somente.funcionario");
             }
             if (membro.getAtivo() != PlcSimNao.S) {
@@ -143,11 +154,18 @@ public class ProjetoAS extends PlcBaseAS {
         if (gerente == null) {
             throw new AppException("webprojetos.projeto.gerente.obrigatorio");
         }
-        if (gerente.getAtribuicao() != AtribuicaoMembro.FUNCIONARIO) {
-            throw new AppException("webprojetos.projeto.gerente.somente.funcionario");
+        br.com.prova.webprojetos.dto.MembroRespostaDTO dto = null;
+        try {
+            dto = new br.com.prova.webprojetos.gateway.MembroRestGateway().buscarPorIdExterno(gerente.getId());
+        } catch (Exception e) {
+            throw new AppException("#Falha ao comunicar com a API REST para validar gerente.");
         }
-        if (gerente.getAtivo() != PlcSimNao.S) {
-            throw new AppException("#O gerente responsável deve estar ativo.");
+        if (dto == null) {
+             throw new AppException("#Gerente não encontrado na API REST.");
+        }
+
+        if (!"GERENTE".equals(dto.getAtribuicao())) {
+            throw new AppException("#O gerente responsável deve ter o papel de GERENTE na API.");
         }
         if (gerente.getId() == null || !idsMembroAtivos.contains(gerente.getId())) {
             throw new AppException("webprojetos.projeto.gerente.fora.equipe");

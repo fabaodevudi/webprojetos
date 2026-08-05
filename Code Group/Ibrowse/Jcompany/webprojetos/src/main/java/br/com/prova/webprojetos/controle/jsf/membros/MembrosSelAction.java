@@ -29,31 +29,39 @@ public class MembrosSelAction extends AppSelAction {
 	}
 
 	@Override
-	protected boolean pesquisaAntes(List<PlcArgVO> listaArgumentos) throws PlcException {
-		adicionaRestricaoAtribuicao(listaArgumentos);
-		return super.pesquisaAntes(listaArgumentos);
-	}
-
-	private void adicionaRestricaoAtribuicao(List<PlcArgVO> listaArgumentos) {
-		if (!isAtribuicaoPermitida()) {
-			return;
+	protected boolean pesquisaAntes(List<com.powerlogic.jcompany.comuns.PlcArgVO> listaArgumentos) throws PlcException {
+		br.com.prova.webprojetos.gateway.MembroRestGateway gateway = new br.com.prova.webprojetos.gateway.MembroRestGateway();
+		try {
+			List<br.com.prova.webprojetos.dto.MembroRespostaDTO> todos = gateway.listarTodos();
+			List<com.powerlogic.jcompany.comuns.PlcBaseVO> filtrados = new java.util.ArrayList<com.powerlogic.jcompany.comuns.PlcBaseVO>();
+			
+			for (br.com.prova.webprojetos.dto.MembroRespostaDTO dto : todos) {
+				String atrDto = dto.getAtribuicao();
+				if (atribuicao == null || atribuicao.equals(atrDto) || atrDto == null || atrDto.trim().isEmpty()) {
+					br.com.prova.webprojetos.entidade.membro.MembroEntity entidade = new br.com.prova.webprojetos.entidade.membro.MembroEntity();
+					entidade.setId(dto.getId());
+					entidade.setNome(dto.getNome());
+					entidade.setEmail(dto.getEmail());
+					
+					if ("GERENTE".equals(atrDto)) {
+						entidade.setAtribuicao(br.com.prova.webprojetos.entidade.projeto.AtribuicaoMembro.GERENTE);
+					} else if ("FUNCIONARIO".equals(atrDto)) {
+						entidade.setAtribuicao(br.com.prova.webprojetos.entidade.projeto.AtribuicaoMembro.FUNCIONARIO);
+					}
+					
+					filtrados.add(entidade);
+				}
+			}
+			
+			// Injeta os itens da API na tela
+			this.logicaItensPlc.setItensPlc(filtrados);
+			
+		} catch (Exception e) {
+			throw new PlcException(e);
 		}
-		listaArgumentos.add(criarArgumentoLocal("obj", "atribuicao", "Argumento", atribuicao, "string", "="));
-	}
-
-	private PlcArgVO criarArgumentoLocal(String alias, String nome, String tipo, String valor, String formato, String operador) {
-		PlcArgVO plcArgVO = new PlcArgVO();
-		plcArgVO.setAlias(alias);
-		plcArgVO.setNome(nome);
-		plcArgVO.setTipo(tipo);
-		plcArgVO.setValor(valor);
-		plcArgVO.setFormato(formato);
-		plcArgVO.setOperador(operador);
-		return plcArgVO;
-	}
-
-	private boolean isAtribuicaoPermitida() {
-		return AtribuicaoMembro.GERENTE.name().equals(atribuicao) || AtribuicaoMembro.FUNCIONARIO.name().equals(atribuicao);
+		
+		// Retorna false para abortar a chamada original ao DAO
+		return false;
 	}
 
 	public String getAtribuicao() {

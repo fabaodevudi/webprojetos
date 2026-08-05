@@ -56,6 +56,15 @@
     </navigation-case>
   </navigation-rule>
 
+  <navigation-rule>
+    <display-name>Cadastro de Membros Tabular</display-name>
+    <from-view-id>/n/membrostab</from-view-id>
+    <navigation-case>
+      <from-outcome>mesmaPagina</from-outcome>
+      <to-view-id>/n/membrostab</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
   <lifecycle>
     <phase-listener>br.com.prova.webprojetos.controle.listener.AppPhaseListener</phase-listener>
   </lifecycle>

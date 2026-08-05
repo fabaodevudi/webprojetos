@@ -18,6 +18,7 @@ import javax.validation.Valid;
 
 import br.com.prova.webprojetos.entidade.AppBaseEntity;
 import br.com.prova.webprojetos.entidade.membro.MembroEntity;
+import org.hibernate.annotations.ForeignKey;
 
 import com.powerlogic.jcompany.dominio.valida.PlcValidacaoUnificada;
 
@@ -39,6 +40,7 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 	@Valid
 	@ManyToOne(targetEntity = MembroEntity.class, fetch = FetchType.LAZY)
 	@JoinColumn(name = "OID_MEMBRO", referencedColumnName = "OID_MEMBRO", nullable = true)
+	@ForeignKey(name="none")
 	private MembroEntity membro;
 
 	private transient Long membroId;

@@ -26,9 +26,9 @@
 					<plcf:titulo tituloChave="label.gerenteResponsavel"/>
 					<div class="webprojetos-vinculado-field">
 						<plcf:escondido id="gerenteResponsavelId" value="#{plcEntidade.gerenteResponsavelId}"/>
-						<plcf:texto id="gerenteResponsavelNome" value="#{plcEntidade.gerenteResponsavelNome}" tamanho="40" tamanhoMaximo="120" somenteLeitura="S" ajudaChave="ajuda.gerenteResponsavel"/>
+						<plcf:texto id="gerenteResponsavelNome" value="#{plcEntidade.gerenteResponsavelNome}" tamanho="50" tamanhoMaximo="120" ajudaChave="ajuda.gerente" onfocus="this.blur();" onkeydown="return false;" style="background-color: #eceeef; pointer-events: none;" />
 						<span class="ui-state-default plc-botao bt webprojetos-popup-button"
-							onclick="selecaoModal('#{request.contextPath}/f/n/membrossel?atribuicao=GERENTE&amp;modoJanelaPlc=modal&amp;delimPropsPlc=','corpo:formulario:gerenteResponsavelId#id,corpo:formulario:gerenteResponsavelNome#nome','','900','500','10','10','membrossel',','); return false;"
+							onclick="selecaoModal('#{request.contextPath}/f/n/membrossel?atribuicao=GERENTE&amp;modoJanelaPlc=modal&amp;delimPropsPlc=&amp;','corpo:formulario:gerenteResponsavelId#id,corpo:formulario:gerenteResponsavelNome#nome','','900','500','10','10','membrossel',','); return false;"
 							onkeydown="selecionaPorTecla(event,this);" title="Selecionar gerente">
 							<span class="ico iRecupera"></span>...
 						</span>
@@ -71,5 +71,26 @@
 		<ui:define name="plc-acao-excluir">	
 			<plcf:botaoAcao id="botaoAcaoExcluir" urlIcone="ico iExcluir" acao="exclui" partialSubmit="true" limpaForm="true" immediate="false" validaForm="false"  onclick="if (!confirm('Deseja realmente excluir este registro?')) return false;" label="jcompany.evt.excluir" botaoArrayID="EXCLUIR" rendered="#{requestScope.exibeExcluirPlc=='S' and empty requestScope.estiloApresentacaoPlc and requestScope.exibe_jcompany_evt_excluir!='N'}" alertaExcluir="jcompany.alerta.excluir" alertaExcluirDetalhe="jcompany.alerta.excluir.detalhe" blocking="true" />
 		</ui:define>
+
+		<script type="text/javascript">
+			// Bypass de amnesia do JSF: Restaura valores visuais dos vinculados (somenteLeitura="S") a partir dos Hiddens
+			jQuery(document).ready(function() {
+				// Mestre: Gerente
+				var gerenteHidden = jQuery("input[id$=':gerenteResponsavelNomeHidden']").val();
+				if (gerenteHidden) {
+					jQuery("input[id$=':gerenteResponsavelNome']").val(gerenteHidden);
+					jQuery("span[id$=':gerenteResponsavelNome']").text(gerenteHidden);
+				}
+				
+				// Detalhe: Membros
+				jQuery("input[id$=':membroNomeHidden']").each(function() {
+					var val = jQuery(this).val();
+					if (val) {
+						var idTratado = jQuery(this).attr('id').replace('membroNomeHidden', 'membroNome');
+						jQuery(document.getElementById(idTratado)).val(val).text(val);
+					}
+				});
+			});
+		</script>
 	</ui:composition>
 </html>
