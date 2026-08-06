@@ -6,11 +6,28 @@
 	xmlns:ui="http://java.sun.com/jsf/facelets">
 
 	<ui:composition template="/fcls/template/PlcErroTemplate.xhtml">
-		
+
 		<ui:param name="plcTituloErro" value="#{msg['jcompany.error.408.titulo']}"/>
 		<ui:param name="plcSubTituloErro" value="#{msg['jcompany.error.408.subtitulo']}"/>
 		<ui:param name="plcExplicacaoErro" value="#{msg['jcompany.error.408.explicacao']}"/>
-		<ui:param name="plcSolucaoErro" value="#{msg['jcompany.error.408.solucao']}"/>											
-		
-	</ui:composition>	
+		<ui:param name="plcSolucaoErro" value="#{msg['jcompany.error.408.solucao']}"/>
+
+		<ui:define name="plc-erro-corpo">
+			<script type="text/javascript">
+				window.setTimeout(function() {
+					window.location.replace("#{request.contextPath}/");
+				}, 2000);
+			</script>
+			<h1>#{msg['jcompany.error.408.titulo']}</h1>
+			<h2>#{msg['jcompany.error.408.subtitulo']}</h2>
+			<p>Prezado usuário,</p>
+			<p>#{msg['jcompany.error.408.explicacao']}</p>
+			<p>Você será redirecionado para o login automaticamente.</p>
+			<p>
+				<a href="#{request.contextPath}/">Voltar para o login</a>
+			</p>
+			<hr size="1" width="100%" color="#b70c0c" noshade="noshade"/>
+		</ui:define>
+
+	</ui:composition>
 </html>
