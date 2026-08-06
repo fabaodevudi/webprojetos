@@ -26,3 +26,6 @@ Code Group/jaguar/
 **/Thumbs.db
 **/cookie.txt
 **/portfolio_cookie.txt
+
+# Local source copy for the profile photo; the deployable copy lives in webapp/plc/midia
+/fabao.jpeg

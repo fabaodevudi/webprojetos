@@ -12,46 +12,133 @@
 	<link rel="stylesheet" href="#{request.contextPath}/plc/vendor/bootstrap-icons/font/bootstrap-icons.min.css" />
 	<style type="text/css">
 		#corpo_geral {
-			background: #eef3f8;
-			color: #1f2937;
+			background: #f3f6f8;
+			color: #202a33;
 			font-family: Arial, Helvetica, sans-serif;
 		}
 		#plc-corpo {
-			background: #eef3f8;
+			background: #f3f6f8;
 			border: 0;
 			padding: 0;
 		}
 		.webprojetos-home {
-			padding: 24px;
+			padding: 22px;
 		}
-		.webprojetos-hero {
+		.profile-hero,
+		.info-panel,
+		.menu-card {
 			background: #ffffff;
-			border: 1px solid #d9e5f2;
+			border: 1px solid #d8e1ea;
 			border-radius: 8px;
-			box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+			box-shadow: 0 12px 28px rgba(30, 41, 59, 0.07);
 		}
 		.section-label {
-			color: #64748b;
+			color: #687789;
 			font-size: 12px;
 			font-weight: 700;
 			letter-spacing: 0;
 			text-transform: uppercase;
 		}
-		.menu-card {
-			background: #ffffff;
-			border: 1px solid #d9e5f2;
+		.profile-photo {
+			aspect-ratio: 1 / 1;
+			border: 4px solid #ffffff;
 			border-radius: 8px;
+			box-shadow: 0 10px 24px rgba(30, 41, 59, 0.18);
+			display: block;
+			object-fit: cover;
+			object-position: center 26%;
+			width: 156px;
+		}
+		.profile-title {
+			color: #102033;
+			font-size: 30px;
+			font-weight: 700;
+			line-height: 1.15;
+			margin: 0;
+		}
+		.profile-subtitle {
+			color: #34516c;
+			font-size: 16px;
+			line-height: 1.45;
+			margin: 10px 0 0;
+			max-width: 860px;
+		}
+		.profile-summary {
+			color: #4f5f70;
+			font-size: 14px;
+			line-height: 1.55;
+			margin: 16px 0 0;
+			max-width: 960px;
+		}
+		.contact-link {
+			align-items: center;
+			background: #f7fafc;
+			border: 1px solid #d8e1ea;
+			border-radius: 7px;
+			color: #244863;
+			display: inline-flex;
+			font-size: 13px;
+			font-weight: 700;
+			gap: 7px;
+			padding: 8px 10px;
+			text-decoration: none;
+		}
+		.contact-link:hover {
+			background: #eaf4ff;
+			border-color: #a9cce8;
+			color: #0b4f8f;
+		}
+		.tech-chip {
+			background: #edf4f8;
+			border: 1px solid #d2dee8;
+			border-radius: 999px;
+			color: #334a5f;
+			display: inline-flex;
+			font-size: 12px;
+			font-weight: 700;
+			margin: 0 6px 8px 0;
+			padding: 6px 10px;
+		}
+		.info-panel {
 			height: 100%;
+			padding: 22px;
+		}
+		.info-panel h2,
+		.menu-card h2 {
+			color: #15283a;
+			font-size: 17px;
+			font-weight: 700;
+			margin: 0 0 12px;
+		}
+		.info-list {
+			color: #4f5f70;
+			font-size: 13px;
+			line-height: 1.55;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+		.info-list li {
+			border-top: 1px solid #eef2f6;
+			padding: 8px 0;
+		}
+		.info-list li:first-child {
+			border-top: 0;
+			padding-top: 0;
+		}
+		.menu-card {
+			height: 100%;
+			padding: 22px;
 			transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 		}
 		.menu-card:hover {
-			border-color: #9ec5fe;
+			border-color: #a9cce8;
 			box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
 			transform: translateY(-2px);
 		}
 		.menu-icon {
 			align-items: center;
-			background: #e8f2ff;
+			background: #eaf4ff;
 			border-radius: 8px;
 			color: #0b4f8f;
 			display: inline-flex;
@@ -63,7 +150,7 @@
 		.menu-links a {
 			align-items: center;
 			border-radius: 6px;
-			color: #334155;
+			color: #34495c;
 			display: flex;
 			font-size: 14px;
 			justify-content: space-between;
@@ -75,16 +162,16 @@
 			color: #0b4f8f;
 		}
 		.status-pill {
-			background: #e8f2ff;
-			border: 1px solid #c7ddf5;
+			background: #eff6f0;
+			border: 1px solid #cfe2d3;
 			border-radius: 999px;
-			color: #0b4f8f;
+			color: #25603c;
 			font-size: 13px;
 			padding: 7px 12px;
 		}
 		.webprojetos-topo {
 			align-items: center;
-			background: #0b4f8f;
+			background: #173b57;
 			color: #ffffff;
 			display: flex;
 			justify-content: space-between;
@@ -122,10 +209,21 @@
 		}
 		.webprojetos-rodape {
 			background: #ffffff;
-			border-top: 1px solid #d9e5f2;
+			border-top: 1px solid #d8e1ea;
 			color: #64748b;
 			font-size: 13px;
 			padding: 12px 24px;
+		}
+		@media (max-width: 767px) {
+			.webprojetos-home {
+				padding: 14px;
+			}
+			.profile-photo {
+				width: 118px;
+			}
+			.profile-title {
+				font-size: 24px;
+			}
 		}
 	</style>
 	<script src="#{request.contextPath}/plc/vendor/bootstrap/js/bootstrap.bundle.min.js" type="text/javascript" />
@@ -134,7 +232,7 @@
 	<div class="webprojetos-topo">
 		<div class="webprojetos-marca">
 			<span class="webprojetos-marca-icone"><i class="bi bi-kanban"></i></span>
-			<span>Web Projetos</span>
+			<span>WebProjetos</span>
 		</div>
 		<a class="webprojetos-sair" href="#{request.contextPath}/f/fcls/public/loginDesconectaPlc.xhtml">
 			<i class="bi bi-box-arrow-right"></i> Sair
@@ -143,58 +241,126 @@
 </ui:define>
 <ui:define name="plc-rodape">
 	<div class="webprojetos-rodape">
-		Web Projetos
+		WebProjetos - Projeto técnico jCompany/Jaguar
 	</div>
 </ui:define>
 <ui:define name="plc-corpo">
 	<div class="webprojetos-home">
 		<main class="container-fluid px-0">
-			<section class="webprojetos-hero p-4 p-lg-5 mb-4">
+			<section class="profile-hero p-4 p-lg-5 mb-4">
 				<div class="row align-items-center g-4">
-					<div class="col-lg-8">
-						<div class="section-label mb-2">Portfolio de Projetos</div>
-						<h1 class="h3 fw-bold mb-3">Menu inicial do WebProjetos</h1>
-						<p class="text-secondary mb-0">
-							Base jCompany preparada para cadastro, acompanhamento e consulta do ciclo de vida dos projetos.
-						</p>
+					<div class="col-auto">
+						<img class="profile-photo" src="#{request.contextPath}/plc/midia/fabao.jpeg" alt="Fábio Vasconcelos" />
 					</div>
-					<div class="col-lg-4">
+					<div class="col">
+						<div class="section-label mb-2">WebProjetos - entrega técnica jCompany/Jaguar</div>
+						<h1 class="profile-title">Fábio Vasconcelos</h1>
+						<p class="profile-subtitle">
+							Desenvolvedor Java Sênior / Fullstack com experiência em sistemas financeiros, saúde e gestão pública.
+						</p>
+						<p class="profile-summary">
+							Atuação em plataformas de alta criticidade, microsserviços, APIs REST, BPMN, mensageria,
+							segurança, observabilidade e manutenção evolutiva de sistemas corporativos. Experiência prática
+							com jCompany 5.2.1/5.5.6 em compras, licitações, contratos, contabilidade, SGP, censo de servidores
+							e eSocial.
+						</p>
+						<div class="d-flex flex-wrap gap-2 mt-3">
+							<a class="contact-link" href="https://www.linkedin.com/in/fabaovasconcelos" target="_blank" rel="noopener noreferrer">
+								<i class="bi bi-linkedin"></i> linkedin.com/in/fabaovasconcelos
+							</a>
+							<a class="contact-link" href="tel:+5534992460001">
+								<i class="bi bi-telephone"></i> (34) 99246-0001
+							</a>
+						</div>
+					</div>
+					<div class="col-lg-3">
 						<div class="d-flex flex-wrap gap-2 justify-content-lg-end">
 							<span class="status-pill"><i class="bi bi-shield-check me-1"></i>Login ativo</span>
-							<span class="status-pill"><i class="bi bi-diagram-3 me-1"></i>MVC2 jCompany</span>
+							<span class="status-pill"><i class="bi bi-diagram-3 me-1"></i>MVC2</span>
+							<span class="status-pill"><i class="bi bi-database-check me-1"></i>PostgreSQL</span>
 						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="row g-4 mb-4">
+				<div class="col-lg-4">
+					<div class="info-panel">
+						<div class="section-label mb-2">Especialidades</div>
+						<h2>Stack principal</h2>
+						<div>
+							<span class="tech-chip">Java 17/21</span>
+							<span class="tech-chip">Spring Boot</span>
+							<span class="tech-chip">Quarkus</span>
+							<span class="tech-chip">Microsserviços</span>
+							<span class="tech-chip">REST APIs</span>
+							<span class="tech-chip">Camunda/BPMN</span>
+							<span class="tech-chip">RabbitMQ</span>
+							<span class="tech-chip">Redis</span>
+							<span class="tech-chip">Angular</span>
+							<span class="tech-chip">Oracle</span>
+							<span class="tech-chip">PostgreSQL</span>
+							<span class="tech-chip">MongoDB</span>
+							<span class="tech-chip">Docker</span>
+							<span class="tech-chip">Kubernetes</span>
+							<span class="tech-chip">Keycloak</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-4">
+					<div class="info-panel">
+						<div class="section-label mb-2">Experiência jCompany</div>
+						<h2>Gestão pública e legado corporativo</h2>
+						<ul class="info-list">
+							<li>Certified jCompany Developer pela Cast Group.</li>
+							<li>Projetos com jCompany 5.2.1 e 5.5.6.</li>
+							<li>Compras, licitações, contratos, contabilidade, SGP, censo e eSocial.</li>
+							<li>CRUDs administrativos, regras complexas, BIRT, JasperReports e integrações REST/SOAP.</li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-4">
+					<div class="info-panel">
+						<div class="section-label mb-2">Entrega atual</div>
+						<h2>WebProjetos</h2>
+						<ul class="info-list">
+							<li>CRUD de projetos com mestre-detalhe de membros.</li>
+							<li>Cálculo de risco, fluxo de status e regras de exclusão.</li>
+							<li>Cadastro e seleção de membros com API REST mockada.</li>
+							<li>Ambiente Docker com Tomcat, PostgreSQL e WireMock.</li>
+						</ul>
 					</div>
 				</div>
 			</section>
 
 			<section class="row g-4">
 				<div class="col-md-6 col-xl-3">
-					<div class="menu-card p-4">
+					<div class="menu-card">
 						<div class="menu-icon mb-3"><i class="bi bi-folder-plus"></i></div>
 						<h2 class="h5 fw-bold">Cadastro</h2>
-						<p class="text-secondary small">Registros principais do portfolio.</p>
+						<p class="text-secondary small">Registros principais do portfólio.</p>
 						<div class="menu-links">
 							<a href="#{request.contextPath}/f/n/projetosmdt">Projetos <i class="bi bi-arrow-right-short"></i></a>
-							<a href="#{request.contextPath}/f/n/membros">Membros <i class="bi bi-arrow-right-short"></i></a>
+							<a href="#{request.contextPath}/f/n/membrostab">Membros <i class="bi bi-arrow-right-short"></i></a>
 						</div>
 					</div>
 				</div>
 				<div class="col-md-6 col-xl-3">
-					<div class="menu-card p-4">
+					<div class="menu-card">
 						<div class="menu-icon mb-3"><i class="bi bi-list-check"></i></div>
-						<h2 class="h5 fw-bold">Atividade</h2>
-						<p class="text-secondary small">Operacoes sobre projetos em andamento.</p>
+						<h2 class="h5 fw-bold">Regras</h2>
+						<p class="text-secondary small">Fluxos de negócio implementados no domínio.</p>
 						<div class="menu-links">
-							<a href="#{request.contextPath}/f/n/statusprojetos">Status dos Projetos <i class="bi bi-arrow-right-short"></i></a>
-							<a href="#{request.contextPath}/f/n/alocacaomembros">Alocacao de Membros <i class="bi bi-arrow-right-short"></i></a>
+							<a href="#{request.contextPath}/soa/app/portfolio">Portfolio REST <i class="bi bi-arrow-right-short"></i></a>
+							<a href="#{request.contextPath}/soa/app/ping">Healthcheck <i class="bi bi-arrow-right-short"></i></a>
 						</div>
 					</div>
 				</div>
 				<div class="col-md-6 col-xl-3">
-					<div class="menu-card p-4">
+					<div class="menu-card">
 						<div class="menu-icon mb-3"><i class="bi bi-search"></i></div>
 						<h2 class="h5 fw-bold">Consultas</h2>
-						<p class="text-secondary small">Filtros e visualizacoes operacionais.</p>
+						<p class="text-secondary small">Filtros e visualizações operacionais.</p>
 						<div class="menu-links">
 							<a href="#{request.contextPath}/f/n/projetossel?fwPlc=projetosmdt">Consultar Projetos <i class="bi bi-arrow-right-short"></i></a>
 							<a href="#{request.contextPath}/f/n/membrossel">Consultar Membros <i class="bi bi-arrow-right-short"></i></a>
@@ -202,12 +368,13 @@
 					</div>
 				</div>
 				<div class="col-md-6 col-xl-3">
-					<div class="menu-card p-4">
-						<div class="menu-icon mb-3"><i class="bi bi-bar-chart"></i></div>
-						<h2 class="h5 fw-bold">Relatorios</h2>
-						<p class="text-secondary small">Indicadores consolidados do portfolio.</p>
+					<div class="menu-card">
+						<div class="menu-icon mb-3"><i class="bi bi-journal-code"></i></div>
+						<h2 class="h5 fw-bold">Evidencias</h2>
+						<p class="text-secondary small">Documentação técnica da entrega.</p>
 						<div class="menu-links">
-							<a href="#{request.contextPath}/f/n/portfolio">Portfolio <i class="bi bi-arrow-right-short"></i></a>
+							<a href="#{request.contextPath}/soa/membro">API de Membros <i class="bi bi-arrow-right-short"></i></a>
+							<a href="#{request.contextPath}/f/n/projetosmdt">Homologar Projeto <i class="bi bi-arrow-right-short"></i></a>
 						</div>
 					</div>
 				</div>

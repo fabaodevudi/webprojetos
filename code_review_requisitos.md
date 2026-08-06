@@ -166,6 +166,84 @@ Recomendacao:
 
 Remover o calculo de risco da Action e manter apenas `ProjetoAS.calcularEAtualizarRisco` como ponto oficial da regra. Se a tela precisar exibir risco antes de gravar, criar um fluxo explicito de consulta/calculo via AS, nao instanciar a calculadora diretamente na Action.
 
+### 8. Baixo - Tela inicial tinha pequenos pontos de review
+
+Arquivo:
+
+- `Code Group/Ibrowse/Jcompany/webprojetos/src/main/webapp/inicial.xhtml`
+
+Problemas encontrados:
+
+- Link da API de membros apontava para `/soa/membros`, mas o resource real e `@Path("/membro")`.
+- Link externo do LinkedIn usava `target="_blank"` sem `rel="noopener noreferrer"`.
+- Texto alternativo da foto e chip de stack tinham pequenos ajustes de acentuacao.
+- A copia local `fabao.jpeg` na raiz poderia entrar por engano no Git, embora a copia deployavel esteja em `webapp/plc/midia`.
+
+Acao executada:
+
+- Corrigido link para `/soa/membro`.
+- Adicionado `rel="noopener noreferrer"` ao LinkedIn.
+- Ajustada acentuacao em `alt` e `Microsserviços`.
+- Adicionado `/fabao.jpeg` ao `.gitignore`.
+
+Status:
+
+- Resolvido.
+
+## Matriz de Escopo
+
+| Requisito | Status | Evidencia / Observacao |
+|---|---|---|
+| Arquitetura MVC2 usando jCompany/Jaguar | Implementado | Telas JSF/jCompany preservadas, Actions e Managers usados no ciclo do framework. |
+| Java sem Spring Boot como framework principal | Implementado | Aplicacao principal segue jCompany/JSF/RESTEasy legado. |
+| PostgreSQL | Implementado | Docker e datasource apontam para banco `webprojetos` em PostgreSQL. |
+| CRUD de Projetos | Implementado parcialmente | Tela `projetosmdt` funcional, mas ainda ha achados de arquitetura/regra no CR. |
+| Campos obrigatorios de Projeto | Implementado parcialmente | Existem anotacoes e validacoes, mas a Action ainda faz parte de preparacao que deveria ficar mais enxuta. |
+| Calculo de risco | Implementado parcialmente | Calculadora e testes existem, mas calculo esta duplicado na Action e no AS. |
+| Sequencia obrigatoria de status | Implementado | `StatusProjeto` possui regra de transicao e teste unitario. |
+| Cancelamento em qualquer momento nao-terminal | Implementado | Regra contemplada no enum de status. |
+| Exclusao bloqueada para iniciado, em andamento e encerrado | Implementado | `ProjetoAS.validarExclusao` chamado por `ProjetoManager.excluiAntes`. |
+| Cadastro/consulta de membros por API REST mockada | Implementado parcialmente | Endpoints REST e WireMock existem; cadastro tabular funciona, mas ha uso de espelho local e pontos a revisar. |
+| Apenas `FUNCIONARIO` associado ao projeto | Pendente | Backend ainda aceita `GERENTE` no detalhe. |
+| Projeto com 1 a 10 membros | Implementado parcialmente | Validacao existe no AS, mas precisa de teste automatizado e cuidado com itens marcados para exclusao. |
+| Membro em no maximo 3 projetos simultaneos | Implementado parcialmente | Validacao existe, mas DAO ignora o projeto atual na alteracao. |
+| Relatorio de portfolio | Implementado parcialmente | Endpoint `/soa/app/portfolio` existe; falta validação final de aderencia/cobertura dos numeros. |
+| DTOs e mapeamento | Implementado parcialmente | DTOs de membro e portfolio existem; ainda ha JSON manual em resources. |
+| Tratamento global de excecoes | Implementado parcialmente | Recursos REST tratam excecoes localmente; nao ha `ExceptionMapper` global. |
+| Swagger/OpenAPI ou README equivalente | Implementado parcialmente | `docs/openapi.yaml` existe; precisa confirmar sincronia com endpoints atuais. |
+| Testes unitarios com 70%+ de cobertura de regras | Pendente | Existem testes de risco/status, mas faltam membros, gerente, exclusao e cobertura comprovada. |
+| Paginacao e filtros | Implementado parcialmente | jCompany fornece estrutura de consulta/selecao; filtros REST/popup ainda precisam fechamento. |
+| Seguranca basica | Implementado parcialmente | Login/Tomcat/jCompany ativo; revisar protecao dos endpoints `/soa/*`. |
+| README com versoes e instrucoes | Implementado parcialmente | README existe, mas precisa revisar se reflete PostgreSQL, Docker, endpoints e limitacoes atuais. |
+
+## Execucao do CR da Tela Inicial
+
+Correcoes aplicadas:
+
+- Link `API de Membros` corrigido para `/soa/membro`.
+- Link externo do LinkedIn protegido com `rel="noopener noreferrer"`.
+- Texto alternativo da foto ajustado para `Fábio Vasconcelos`.
+- Chip `Microsserviços` ajustado com acentuacao.
+- Copia local `/fabao.jpeg` adicionada ao `.gitignore`; a copia versionavel fica em `webapp/plc/midia/fabao.jpeg`.
+
+Validacoes executadas:
+
+- `git diff --check`: sem problemas.
+- `mvn test` em `webprojetos_comuns`: 1 teste, 0 falhas.
+- `mvn test` em `webprojetos_modelo`: 7 testes, 0 falhas.
+- `mvn clean package -DskipTests` em `webprojetos`: build com sucesso.
+- Deploy local no Tomcat: `/webprojetos/soa/app/ping` retornou HTTP 200.
+- Links REST da home validados:
+  - `/webprojetos/soa/app/ping`: HTTP 200.
+  - `/webprojetos/soa/app/portfolio`: HTTP 200.
+  - `/webprojetos/soa/membro`: HTTP 200.
+- Validacao visual mobile via Chrome headless:
+  - foto carregada;
+  - LinkedIn e telefone presentes;
+  - link da API de membros apontando para `/webprojetos/soa/membro`;
+  - sem erro JSF/jCompany;
+  - sem overflow horizontal.
+
 ## Pontos Positivos
 
 - O projeto preserva a arquitetura MVC2/jCompany, sem substituir o framework principal.
@@ -175,6 +253,7 @@ Remover o calculo de risco da Action e manter apenas `ProjetoAS.calcularEAtualiz
 - O cadastro tabular de membros carrega, inclui, grava e exclui registros.
 - A exclusao do primeiro registro do cadastro tabular foi validada com navegador automatizado e banco.
 - Botoes sem sentido para o cadastro tabular foram removidos/ocultados sem quebrar a auto-pesquisa.
+- A tela inicial foi transformada em uma capa tecnica profissional com perfil, contato, stack e atalhos uteis.
 
 ## Lacunas de Teste
 
@@ -203,3 +282,4 @@ Ainda faltam testes automatizados para:
 5. Blindar auto-pesquisa do `membrostab` para rodar uma unica vez.
 6. Substituir `catch` silencioso por log ou erro contextual.
 7. Remover calculo de risco da Action e deixar a regra concentrada no AS.
+8. Revisar README/OpenAPI para refletir exatamente o estado atual.
