@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>powerlogic.jcompany</groupId>
+  <artifactId>projeto-plc</artifactId>
+  <version>5.5.6</version>
+  <packaging>pom</packaging>
+
+  <properties>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+  </properties>
+
+  <dependencies>
+    <!-- Standard Java EE APIs needed for JCompany compilation -->
+    <dependency>
+      <groupId>org.hibernate.javax.persistence</groupId>
+      <artifactId>hibernate-jpa-2.0-api</artifactId>
+      <version>1.0.1.Final</version>
+    </dependency>
+    <dependency>
+      <groupId>javax.validation</groupId>
+      <artifactId>validation-api</artifactId>
+      <version>1.0.0.GA</version>
+    </dependency>
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>servlet-api</artifactId>
+      <version>2.5</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>javax.servlet.jsp</groupId>
+      <artifactId>jsp-api</artifactId>
+      <version>2.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>javax.ejb</groupId>
+      <artifactId>ejb-api</artifactId>
+      <version>3.0</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>javax.faces</groupId>
+      <artifactId>jsf-api</artifactId>
+      <version>1.2_12</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Logging, Utils and Hibernate runtime deps -->
+    <dependency>
+      <groupId>log4j</groupId>
+      <artifactId>log4j</artifactId>
+      <version>1.2.16</version>
+    </dependency>
+    <dependency>
+      <groupId>commons-lang</groupId>
+      <artifactId>commons-lang</artifactId>
+      <version>2.6</version>
+    </dependency>
+    <dependency>
+      <groupId>org.hibernate</groupId>
+      <artifactId>hibernate-core</artifactId>
+      <version>3.6.10.Final</version>
+    </dependency>
+    <dependency>
+      <groupId>org.hibernate</groupId>
+      <artifactId>hibernate-validator</artifactId>
+      <version>3.1.0.GA</version>
+    </dependency>
+
+    <!-- JCompany Library Dependencies -->
+    <dependency>
+      <groupId>powerlogic.jcompany</groupId>
+      <artifactId>jcompany_comuns</artifactId>
+      <version>5.5.6</version>
+    </dependency>
+    <dependency>
+      <groupId>powerlogic.jcompany</groupId>
+      <artifactId>jcompany_controle</artifactId>
+      <version>5.5.6</version>
+    </dependency>
+    <dependency>
+      <groupId>powerlogic.jcompany</groupId>
+      <artifactId>jcompany_controle_jsf</artifactId>
+      <version>5.5.6</version>
+    </dependency>
+    <dependency>
+      <groupId>powerlogic.jcompany</groupId>
+      <artifactId>jcompany_modelo</artifactId>
+      <version>5.5.6</version>
+    </dependency>
+    <dependency>
+      <groupId>powerlogic.jcompany</groupId>
+      <artifactId>jcompany_service</artifactId>
+      <version>5.5.6</version>
+    </dependency>
+    <dependency>
+      <groupId>powerlogic.jcompany.production</groupId>
+      <artifactId>jcompany_jsecurity_jar</artifactId>
+      <version>5.1.0</version>
+    </dependency>
+
+    <!-- Trinidad JSF Component Framework -->
+    <dependency>
+      <groupId>org.apache.myfaces.trinidad</groupId>
+      <artifactId>trinidad-api</artifactId>
+      <version>1.2.13</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- JSON Library -->
+    <dependency>
+      <groupId>net.sf.json-lib</groupId>
+      <artifactId>json-lib</artifactId>
+      <version>2.2.3</version>
+      <classifier>jdk15</classifier>
+    </dependency>
+  </dependencies>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>powerlogic.jcompany</groupId>
+        <artifactId>jcompany_comuns</artifactId>
+        <version>5.5.6</version>
+      </dependency>
+      <dependency>
+        <groupId>powerlogic.jcompany</groupId>
+        <artifactId>jcompany_controle</artifactId>
+        <version>5.5.6</version>
+      </dependency>
+      <dependency>
+        <groupId>powerlogic.jcompany</groupId>
+        <artifactId>jcompany_controle_jsf</artifactId>
+        <version>5.5.6</version>
+      </dependency>
+      <dependency>
+        <groupId>powerlogic.jcompany</groupId>
+        <artifactId>jcompany_controle_struts</artifactId>
+        <version>5.5.6</version>
+      </dependency>
+      <dependency>
+        <groupId>powerlogic.jcompany</groupId>
+        <artifactId>jcompany_doc</artifactId>
+        <version>5.5.6</version>
+      </dependency>
+      <dependency>
+        <groupId>powerlogic.jcompany.production</groupId>
+        <artifactId>jcompany_jsecurity_jar</artifactId>
+        <version>5.1.0</version>
+      </dependency>
+      <dependency>
+        <groupId>powerlogic.jcompany</groupId>
+        <artifactId>jcompany_modelo</artifactId>
+        <version>5.5.6</version>
+      </dependency>
+      <dependency>
+        <groupId>powerlogic.jcompany</groupId>
+        <artifactId>jcompany_service</artifactId>
+        <version>5.5.6</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+</project>

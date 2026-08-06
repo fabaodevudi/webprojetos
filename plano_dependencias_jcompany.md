@@ -451,6 +451,36 @@ Observacao:
 - Como o projeto hoje nao tem POM pai agregador, a configuracao teria que ser repetida nos tres POMs ou introduzida em um POM pai.
 - O `plc-maven-plugin` precisa estar tambem em `pluginRepositories`.
 
+### Automacao Implementada
+
+O fluxo Nexus automatizado fica disponivel em:
+
+```bash
+bash build-with-nexus-and-run.sh
+```
+
+Esse comando:
+
+- sobe o Nexus local em `http://localhost:8082`;
+- aceita a EULA do Nexus Community Edition via API;
+- cria automaticamente o repositorio `jcompany-releases`;
+- publica os artefatos listados em `third-party/jars/manifest.csv`;
+- gera `infra/nexus/.generated/settings.xml`;
+- instala localmente os tres JARs usados via `systemPath`;
+- compila os modulos Maven usando o Nexus;
+- sobe o Docker da aplicacao.
+
+Arquivos criados para o fluxo:
+
+```text
+infra/nexus/docker-compose.yml
+infra/nexus/bootstrap-nexus.sh
+infra/nexus/settings.xml.example
+infra/nexus/README.md
+third-party/jars/manifest.csv
+build-with-nexus-and-run.sh
+```
+
 ### Passo 7 - Opcional: Nexus no Docker Principal
 
 Nao recomendado para avaliacao simples, mas possivel:

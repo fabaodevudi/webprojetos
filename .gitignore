@@ -29,3 +29,6 @@ Code Group/jaguar/
 
 # Local source copy for the profile photo; the deployable copy lives in webapp/plc/midia
 /fabao.jpeg
+
+# Generated Nexus credentials/settings
+/infra/nexus/.generated/

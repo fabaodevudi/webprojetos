@@ -1,0 +1,43 @@
+<settings>
+  <servers>
+    <server>
+      <id>jcompany-nexus</id>
+      <username>admin</username>
+      <password>SENHA_DO_NEXUS</password>
+    </server>
+  </servers>
+
+  <profiles>
+    <profile>
+      <id>jcompany-nexus</id>
+      <repositories>
+        <repository>
+          <id>jcompany-nexus</id>
+          <url>http://localhost:8082/repository/jcompany-releases/</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>jcompany-nexus</id>
+          <url>http://localhost:8082/repository/jcompany-releases/</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+
+  <activeProfiles>
+    <activeProfile>jcompany-nexus</activeProfile>
+  </activeProfiles>
+</settings>

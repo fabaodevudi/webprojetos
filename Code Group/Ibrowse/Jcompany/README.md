@@ -24,6 +24,21 @@ A migração para PostgreSQL já está configurada. Os schemas podem ser consult
 
 - `webprojetos_modelo/src/main/database/001_schema_postgresql.sql`
 
+## Build Completo com Nexus Local
+
+Para uma máquina sem as dependências legadas no `~/.m2`, use o fluxo automatizado da raiz do repositório:
+
+```bash
+bash build-with-nexus-and-run.sh
+```
+
+Esse script sobe um Nexus local em `http://localhost:8082`, cria o repositório Maven `jcompany-releases`, publica os JARs legados versionados em `third-party/jars`, compila os módulos Maven e sobe o Docker da aplicação.
+
+Detalhes da automação:
+
+- `infra/nexus/README.md`
+- `plano_dependencias_jcompany.md`
+
 ## Como Compilar e Testar
 
 O projeto possui testes unitários para regras puras de domínio, especialmente transição de status, cálculo de risco e pontos isoláveis da validação de projeto.
