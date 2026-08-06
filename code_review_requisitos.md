@@ -135,6 +135,37 @@ Recomendacao:
 
 Registrar log tecnico ou relancar `PlcException` com mensagem contextual. Pelo menos no fluxo de cadastro tabular, falhar silenciosamente dificulta muito manutencao.
 
+### 7. Medio - Calculo de risco esta duplicado fora do padrao jCompany
+
+Arquivos:
+
+- `Code Group/Ibrowse/Jcompany/webprojetos/src/main/java/br/com/prova/webprojetos/controle/jsf/projetos/ProjetosAction.java`
+- `Code Group/Ibrowse/Jcompany/webprojetos_modelo/src/main/java/br/com/prova/webprojetos/modelo/ProjetoManager.java`
+- `Code Group/Ibrowse/Jcompany/webprojetos_modelo/src/main/java/br/com/prova/webprojetos/servico/projeto/ProjetoAS.java`
+
+Problema:
+
+A `ProjetosAction` ainda chama diretamente `CalculadoraRiscoProjeto` em `preparaProjetoParaGravacao`. Isso duplica a responsabilidade que ja esta no fluxo correto do jCompany, pois `ProjetoManager.antesPersistencia` delega para `ProjetoAS.calcularEAtualizarRisco`.
+
+Impacto:
+
+A Action passa a conter regra de negocio, dificultando testes, manutencao e reutilizacao por outros pontos de entrada, como Facade/REST. Tambem aumenta o risco de divergencia se a regra de risco mudar em um ponto e nao no outro.
+
+Padrao jCompany recomendado:
+
+`Action JSF -> Facade -> Manager/BO -> AS -> regra de negocio`
+
+Nesse desenho:
+
+- Action deve adaptar apenas o ciclo JSF/jCompany e campos transientes/hidden da tela.
+- Manager/BO deve interceptar os hooks transacionais do framework.
+- AS deve concentrar validacoes e calculo de risco.
+- `CalculadoraRiscoProjeto` deve continuar como classe pura e testavel, chamada pelo AS.
+
+Recomendacao:
+
+Remover o calculo de risco da Action e manter apenas `ProjetoAS.calcularEAtualizarRisco` como ponto oficial da regra. Se a tela precisar exibir risco antes de gravar, criar um fluxo explicito de consulta/calculo via AS, nao instanciar a calculadora diretamente na Action.
+
 ## Pontos Positivos
 
 - O projeto preserva a arquitetura MVC2/jCompany, sem substituir o framework principal.
@@ -171,4 +202,4 @@ Ainda faltam testes automatizados para:
 4. Fechar filtro do popup para descartar atribuicao vazia quando houver filtro.
 5. Blindar auto-pesquisa do `membrostab` para rodar uma unica vez.
 6. Substituir `catch` silencioso por log ou erro contextual.
-
+7. Remover calculo de risco da Action e deixar a regra concentrada no AS.
