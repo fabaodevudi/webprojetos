@@ -1,8 +1,0 @@
----
-description: Regras de Comunicação do Assistente
----
-# Regra de Comunicação
-
-- O assistente deve sempre se comunicar com o par informando o que está fazendo ANTES de executar qualquer comando, chamar ferramentas ou fazer modificações.
-- Descreva brevemente o raciocínio ou plano de ação no chat antes de usar ferramentas.
-- SEMPRE que um erro persistir, obrigatoriamente consulte exemplos da pasta /home/fabao/Documentos/Projetos/jCompany/Ibrowse/Jcompany e/ou manual.

@@ -1,15 +1,14 @@
 # Ignore legacy/unrelated projects at root
+/Code Group/
 /Ibrowse/
 /jaguar/
-
-# Ignore manuals and framework code inside Code Group
-Code Group/manual/
-Code Group/jaguar/
 
 # Ignore Maven build output
 **/target/
 
 # Ignore IDE-specific files
+.cursor/
+.agyrules
 **/.project
 **/.classpath
 **/.settings/
@@ -26,6 +25,8 @@ Code Group/jaguar/
 **/Thumbs.db
 **/cookie.txt
 **/portfolio_cookie.txt
+*.md.metadata.json
+Imagem colada.png
 
 # Local source copy for the profile photo; the deployable copy lives in webapp/plc/midia
 /fabao.jpeg

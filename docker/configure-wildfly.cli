@@ -12,11 +12,11 @@ data-source add --name=rhdemoDS --jndi-name=java:/jdbc/rhdemo --driver-name=post
 # 4. Criar Datasource para portfolio
 data-source add --name=portfolioDS --jndi-name=java:/jdbc/portfolio --driver-name=postgres --connection-url=jdbc:postgresql://db:5432/samae --user-name=samae --password=samae --check-valid-connection-sql="SELECT 1" --background-validation=true
 
-# 5. Criar Datasource para webcompras (usado pelo persistence.xml)
-data-source add --name=webcomprasDS --jndi-name=java:/jdbc/webcompras --driver-name=postgres --connection-url=jdbc:postgresql://db:5432/samae --user-name=samae --password=samae --check-valid-connection-sql="SELECT 1" --background-validation=true
+# 5. Criar Datasource para webprojetos (usado pelo persistence.xml)
+data-source add --name=webprojetosDS --jndi-name=java:/jdbc/webprojetos --driver-name=postgres --connection-url=jdbc:postgresql://db:5432/samae --user-name=samae --password=samae --check-valid-connection-sql="SELECT 1" --background-validation=true
 
-# 6. Criar Datasource para webcompras_alias (usado pelo jboss-web.xml)
-data-source add --name=webcomprasAliasDS --jndi-name=java:jboss/java:webcompras --driver-name=postgres --connection-url=jdbc:postgresql://db:5432/samae --user-name=samae --password=samae --check-valid-connection-sql="SELECT 1" --background-validation=true
+# 6. Criar Datasource para webprojetos_alias (usado pelo jboss-web.xml)
+data-source add --name=webprojetosAliasDS --jndi-name=java:jboss/java:webprojetos --driver-name=postgres --connection-url=jdbc:postgresql://db:5432/samae --user-name=samae --password=samae --check-valid-connection-sql="SELECT 1" --background-validation=true
 
 # Salvar e fechar o servidor embutido
 stop-embedded-server

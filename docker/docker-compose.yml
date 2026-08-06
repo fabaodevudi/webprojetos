@@ -1,15 +1,15 @@
-version: '3.8'
-
 services:
   db:
-    image: gvenzl/oracle-xe:11-slim
+    image: postgres:15-alpine
     container_name: jcompany-db
     environment:
-      ORACLE_PASSWORD: samae
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: samae
+      POSTGRES_DB: webprojetos
     ports:
-      - "1521:1521"
+      - "5432:5432"
     volumes:
-      - oracledata:/u01/app/oracle
+      - pgdata_jcompany:/var/lib/postgresql/data
 
   tomcat:
     image: tomcat:7-jre8
@@ -17,12 +17,21 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - ./ojdbc-14.jar:/usr/local/tomcat/lib/ojdbc-14.jar
+      - ./postgresql.jar:/usr/local/tomcat/lib/postgresql.jar
       - ./tomcat-users.xml:/usr/local/tomcat/conf/tomcat-users.xml
       - ./context.xml:/usr/local/tomcat/conf/context.xml
-      - ../Ibrowse/Jcompany/webcompras/target/webcompras.war:/usr/local/tomcat/webapps/webcompras.war
+      - ../webprojetos/target/webprojetos-1.0.war:/usr/local/tomcat/webapps/webprojetos.war
     depends_on:
       - db
+      - membro-mock
+
+  membro-mock:
+    image: wiremock/wiremock:3.6.0
+    container_name: jcompany-membro-mock
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./wiremock:/home/wiremock
 
 volumes:
-  oracledata:
+  pgdata_jcompany:
