@@ -9,7 +9,52 @@
 	xmlns:tr="http://myfaces.apache.org/trinidad"
 	xmlns:trh="http://myfaces.apache.org/trinidad/html">
 	<ui:composition>
-		<div class="webprojetos-form-section">
+		<style>
+			/* Aniquilador do threedlightshadow e hover agressivo do jCompany para a seleção */
+			.webprojetos-selection-table {
+				border-collapse: collapse !important;
+				border-spacing: 0 !important;
+				display: table !important;
+				width: 100% !important;
+				table-layout: fixed !important;
+				background-color: #ffffff !important;
+			}
+			.webprojetos-selection-table th,
+			.webprojetos-selection-table td {
+				border-bottom: 1px solid #e2e8f0 !important;
+				display: table-cell !important;
+				padding: 9px 10px !important;
+				text-align: left !important;
+				background-color: #ffffff !important;
+				color: #475569 !important;
+			}
+			.webprojetos-selection-table th {
+				background: #f8fafc !important;
+				color: #334155 !important;
+				font-size: 12px !important;
+				font-weight: 700 !important;
+			}
+			/* A classe que estava escurecendo as linhas no navegador moderno */
+			tr.linhapar, tr.linhaimpar, 
+			tr.plc-linha-par, tr.plc-linha-impar,
+			.webprojetos-selection-table tr {
+				background-color: #ffffff !important;
+				background: #ffffff !important;
+				display: table-row !important;
+			}
+			/* Efeito hover apenas */
+			.webprojetos-selection-table tr:hover,
+			tr.linhapar:hover, tr.linhaimpar:hover {
+				background-color: #f0f7ff !important;
+				background: #f0f7ff !important;
+			}
+			.webprojetos-selection-link {
+				color: #0b4f8f !important;
+				font-weight: 700 !important;
+				text-decoration: none !important;
+			}
+		</style>
+		<div class="webprojetos-form-section" style="width: 100%; background-color: #ffffff;">
 			<div class="webprojetos-section-title">Resultado</div>
 			<table class="webprojetos-selection-table">
 				<thead>
@@ -21,7 +66,7 @@
 				</thead>
 				<tbody>
 					<plcf:iteracao id="plcLogicaItens" value="#{plcLogicaItens.itensPlc}">
-						<plcf:linhaSelecao id="linhaSel" action="${sessionScope.actionUltManPlc}" linkEdicao="#{item.linkEdicaoPlc}" propAgregada="membro" propAgregadaCampo="id#id,nome#nome" styleClass="webprojetos-selection-row">
+						<plcf:linhaSelecao id="linhaSel" action="${sessionScope.actionUltManPlc}" linkEdicao="#{item.linkEdicaoPlc}" propAgregada="membro" propAgregadaCampo="id#id,nome#nome">
 							<td>
 								<h:outputText styleClass="webprojetos-selection-link" value="#{item.nome}"/>
 							</td>

@@ -14,10 +14,10 @@
 		@PlcConfigDetalhe(
 			classe = br.com.prova.webprojetos.entidade.projeto.ProjetoMembroEntity.class,
 			nomeColecao = "membros",
-			numNovos = 1,
+			numNovos = 0,
 			cardinalidade = "0..*",
 			porDemanda = false,
-			propReferenciaDesprezar = "projeto"
+			propReferenciaDesprezar = "membroId"
 		)
 	}
 )

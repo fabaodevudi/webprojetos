@@ -9,31 +9,44 @@
 	xmlns:tr="http://myfaces.apache.org/trinidad"
 	xmlns:trh="http://myfaces.apache.org/trinidad/html">
 	<ui:composition>
-		<plcf:tabela tituloChave="membros.titulo">
-			<plcf:linha>
-				<plcf:celula rendered="#{empty requestScope.visualizaDocumentoPlc}"> 
-					<plcf:tituloExclusao>Exc.</plcf:tituloExclusao> 
-				</plcf:celula>
-				<plcf:celula>
-					<plcf:titulo tituloChave="label.nome"/>
-				</plcf:celula>
-				<plcf:celula>
-					<plcf:titulo tituloChave="label.email"/>
-				</plcf:celula>
-			</plcf:linha>
+		<div class="webprojetos-form-section">
+			<div class="webprojetos-section-title">Cadastro de Membros</div>
+			<script type="text/javascript">
+				jQuery(function() {
+					if (!jQuery(".webprojetos-member-register-card").length) {
+						setTimeout(function() {
+							jQuery("[id='corpo:formulario:botaoAcaoPesquisar']").click();
+						}, 120);
+					}
+				});
+			</script>
 			<plcf:iteracao id="plcLogicaItens" value="#{plcLogicaItens.itensPlc}">
-				<plcf:linha>
-					<plcf:celula styleClass="celulaFormularioCaixaMarcacao" rendered="#{empty requestScope.visualizaDocumentoPlc}"> 
-						<plcf:caixaExclusao id="indExcPlc"/> 
-					</plcf:celula>
-					<plcf:celula>
-						<plcf:texto id="nome" value="#{item.nome}" tamanho="60" tamanhoMaximo="120" ajudaChave="ajuda.nome" obrigatorio="S"/>
-					</plcf:celula>
-					<plcf:celula>
-						<plcf:texto id="email" value="#{item.email}" tamanho="60" tamanhoMaximo="120" ajudaChave="ajuda.email"/>
-					</plcf:celula>
-				</plcf:linha>
+				<h:panelGroup layout="block" styleClass="webprojetos-member-register-card">
+					<div class="webprojetos-member-register-row">
+						<div class="webprojetos-member-register-remove">
+							<label style="font-weight: bold; font-size: 11px;">Remover</label><br/>
+							<plcf:caixaExclusao id="indExcPlc"/>
+						</div>
+						<div class="webprojetos-required-field">
+							<label style="font-weight: bold; font-size: 11px;">Nome*</label><br/>
+							<plcf:escondido id="id" value="#{item.id}"/>
+							<plcf:texto id="nome" value="#{item.nome}" tamanho="60" tamanhoMaximo="120" ajudaChave="ajuda.nome" obrigatorio="S"/>
+						</div>
+						<div>
+							<label style="font-weight: bold; font-size: 11px;">E-mail</label><br/>
+							<plcf:texto id="email" value="#{item.email}" tamanho="45" tamanhoMaximo="160" ajudaChave="ajuda.email"/>
+						</div>
+						<div class="webprojetos-required-field">
+							<label style="font-weight: bold; font-size: 11px;">Atribuicao*</label><br/>
+							<plcf:comboEstatico id="atribuicao" value="#{item.atribuicao}" dominio="AtribuicaoMembro" exibeBranco="N" ajudaChave="ajuda.atribuicao"/>
+						</div>
+						<div>
+							<label style="font-weight: bold; font-size: 11px;">Ativo</label><br/>
+							<plcf:comboEstatico id="ativo" value="#{item.ativo}" dominio="PlcSimNao" exibeBranco="N"/>
+						</div>
+					</div>
+				</h:panelGroup>
 			</plcf:iteracao>
-		</plcf:tabela>
+		</div>
 	</ui:composition>
 </html>

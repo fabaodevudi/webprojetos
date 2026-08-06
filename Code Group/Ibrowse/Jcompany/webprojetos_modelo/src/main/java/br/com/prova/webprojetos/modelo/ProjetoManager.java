@@ -57,4 +57,24 @@ public class ProjetoManager extends PlcBaseBO {
         ProjetoEntity projeto = (ProjetoEntity) entidade;
         getProjetoAS().validarExclusao(projeto);
     }
+
+    @Override
+    protected void recuperaApos(Class classe, Object id, PlcBaseVO entidade) throws PlcException {
+        super.recuperaApos(classe, id, entidade);
+        if (entidade instanceof ProjetoEntity) {
+            ProjetoEntity projeto = (ProjetoEntity) entidade;
+            
+            // Hidratação manual garantida dentro do escopo transacional
+            if (projeto.getGerenteResponsavel() != null) {
+                projeto.setGerenteResponsavelNome(projeto.getGerenteResponsavel().getNome());
+            }
+            if (projeto.getMembros() != null) {
+                for (br.com.prova.webprojetos.entidade.projeto.ProjetoMembro membroDetalhe : projeto.getMembros()) {
+                    if (membroDetalhe.getMembro() != null) {
+                        membroDetalhe.setMembroNome(membroDetalhe.getMembro().getNome());
+                    }
+                }
+            }
+        }
+    }
 }

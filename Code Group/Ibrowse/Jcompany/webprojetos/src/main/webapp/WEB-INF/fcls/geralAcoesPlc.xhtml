@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> 
 <ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+				xmlns:h="http://java.sun.com/jsf/html"
 				xmlns:tr="http://myfaces.apache.org/trinidad"
 				xmlns:plcf="http://www.powerlogic.com.br/plcf"
 				xmlns:plct="http://www.powerlogic.com.br/plct"
@@ -30,12 +31,22 @@
 	</ui:insert>
 
 	<ui:insert name="plc-acao-limpar">	 
-		<plcf:botaoAcao id="botaoAcaoLimparArgs_LIMPAR_ARGS" urlIcone="ico iLimpar" acao="limpaArgs" limpaForm="true"  partialSubmit="true" label="jcompany.evt.limpar" botaoArrayID="LIMPAR_ARGS" validaForm="false" immediate="false" blocking="true" rendered="#{requestScope.exibeLimparPlc=='S' and requestScope.exibe_jcompany_evt_limpar_args!='N'}" />
+		<plcf:botaoAcao id="botaoAcaoLimparArgs_LIMPAR_ARGS" urlIcone="ico iLimpar" acao="limpaArgs" limpaForm="true"  partialSubmit="true" label="jcompany.evt.limpar" botaoArrayID="LIMPAR_ARGS" validaForm="false" immediate="false" blocking="true" rendered="#{requestScope.exibeLimparPlc=='S' and requestScope.exibe_jcompany_evt_limpar_args!='N' and !request.getRequestURI().contains('membrostab')}" />
 	</ui:insert>
 		
 	<ui:insert name="plc-acao-novo">	 	
 		<c:if test="#{requestScope.exibeIncluirPlc=='S' and requestScope.exibe_jcompany_evt_incluir!='N'}">
-			<input id="botaoAcaoNovo_EXIBE_ALERTA_ALTERACAO" name="botaoAcaoNovo_EXIBE_ALERTA_ALTERACAO" type="button" value="F7-Novo" class="botao_menu ui-state-default plc-botao webprojetos-botao-novo" onclick="window.location='#{request.contextPath}/f/n/projetosmdt'; return false;" />
+			<c:choose>
+				<c:when test="#{request.getRequestURI().contains('projetosmdt')}">
+					<input id="botaoAcaoNovo_EXIBE_ALERTA_ALTERACAO" name="botaoAcaoNovo_EXIBE_ALERTA_ALTERACAO" type="button" value="F7-Novo" class="botao_menu ui-state-default plc-botao webprojetos-botao-novo" onclick="window.location='#{request.requestURI}'; return false;" />
+				</c:when>
+				<c:when test="#{request.getRequestURI().contains('membrostab')}">
+					<h:commandButton id="botaoAcaoNovo_EXIBE_ALERTA_ALTERACAO" action="#{plcAction.adicionaLinha}" value="F7-Novo" styleClass="botao_menu ui-state-default plc-botao webprojetos-botao-novo"/>
+				</c:when>
+				<c:otherwise>
+					<plcf:botaoAcao id="botaoAcaoNovo_EXIBE_ALERTA_ALTERACAO" urlIcone="ico iNovo" acao="novo" partialSubmit="true" limpaForm="#{empty param['detCorrPlc']}" label="jcompany.evt.incluir" botaoArrayID="NOVO" validaForm="false" immediate="false" blocking="true" detalhe="#" styleClass="webprojetos-botao-novo"/>
+				</c:otherwise>
+			</c:choose>
 		</c:if>
 	</ui:insert>
 		
@@ -62,7 +73,14 @@
 	</ui:insert>
 	
 	<ui:insert name="plc-acao-pesquisar">	
-		<plcf:botaoAcao id="botaoAcaoPesquisar" urlIcone="ico iPesquisar" onclick="acionaPartialLoading();" acao="pesquisa" validaForm="#{plcControleConversacao.pesquisarValida}" partialSubmit="true" label="jcompany.evt.pesquisar" botaoArrayID="PESQUISAR" rendered="#{requestScope.exibePesquisarPlc=='S' and requestScope.exibe_jcompany_evt_pesquisar!='N'}" hotKey="#{requestScope.pesquisarHotKey}" blocking="true"/>
+		<c:choose>
+			<c:when test="#{request.getRequestURI().contains('membrostab')}">
+				<plcf:botaoAcao id="botaoAcaoPesquisar" urlIcone="ico iPesquisar" onclick="acionaPartialLoading();" acao="pesquisa" validaForm="#{plcControleConversacao.pesquisarValida}" partialSubmit="true" label="jcompany.evt.pesquisar" botaoArrayID="PESQUISAR" rendered="#{requestScope.exibePesquisarPlc=='S' and requestScope.exibe_jcompany_evt_pesquisar!='N'}" hotKey="#{requestScope.pesquisarHotKey}" blocking="true" styleClass="ui-helper-hidden"/>
+			</c:when>
+			<c:otherwise>
+				<plcf:botaoAcao id="botaoAcaoPesquisar" urlIcone="ico iPesquisar" onclick="acionaPartialLoading();" acao="pesquisa" validaForm="#{plcControleConversacao.pesquisarValida}" partialSubmit="true" label="jcompany.evt.pesquisar" botaoArrayID="PESQUISAR" rendered="#{requestScope.exibePesquisarPlc=='S' and requestScope.exibe_jcompany_evt_pesquisar!='N'}" hotKey="#{requestScope.pesquisarHotKey}" blocking="true"/>
+			</c:otherwise>
+		</c:choose>
 		<script type="text/javascript">
 			//<![CDATA[
 				function acionaPartialLoading() {

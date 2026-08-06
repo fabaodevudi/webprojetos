@@ -43,31 +43,49 @@ public class ProjetosAction extends AppAction {
 	}
 
 	@Override
-	public String exclui() throws PlcException {
-		super.exclui();
-		javax.faces.context.FacesContext.getCurrentInstance().addMessage(null, 
-			new javax.faces.application.FacesMessage(javax.faces.application.FacesMessage.SEVERITY_INFO, 
-				"Projeto excluído com sucesso!", "Projeto excluído com sucesso!"));
-		return null;
-	}
-
-	@Override
 	protected boolean gravaSimplesAntes() throws PlcException {
 		preparaProjetoParaGravacao();
 		return super.gravaSimplesAntes();
 	}
 
+	@Override
+	protected String editaApos() throws PlcException {
+		String ret = super.editaApos();
+		hidrataTransientesMembros();
+		return ret;
+	}
+
+	@Override
+	protected String gravaApos() {
+		String ret = super.gravaApos();
+		hidrataTransientesMembros();
+		return ret;
+	}
+
+	private void hidrataTransientesMembros() {
+		if (this.entidadePlc instanceof ProjetoEntity) {
+			ProjetoEntity projeto = (ProjetoEntity) this.entidadePlc;
+			
+			// Força a cópia dos nomes do Hibernate para os Transientes do JSF!
+			if (projeto.getGerenteResponsavel() != null) {
+				projeto.setGerenteResponsavelNome(projeto.getGerenteResponsavel().getNome());
+			}
+			if (projeto.getMembros() != null) {
+				for (br.com.prova.webprojetos.entidade.projeto.ProjetoMembro membroDetalhe : projeto.getMembros()) {
+					if (membroDetalhe.getMembro() != null) {
+						membroDetalhe.setMembroNome(membroDetalhe.getMembro().getNome());
+					}
+				}
+			}
+		}
+	}
+
 	private void preparaProjetoParaGravacao() throws PlcException {
 		ProjetoEntity projeto = (ProjetoEntity) this.entidadePlc;
-		if (projeto == null) {
-			return;
-		}
 
 		if (projeto.getStatus() == null) {
 			projeto.setStatus(StatusProjeto.EM_ANALISE);
 		}
-
-		limpaMembrosVazios(projeto);
 		
 		if (projeto.getMembros() == null || projeto.getMembros().isEmpty()) {
 			throw new com.powerlogic.jcompany.comuns.PlcException("#O projeto deve possuir pelo menos um membro associado!");
@@ -81,35 +99,9 @@ public class ProjetosAction extends AppAction {
 		}
 	}
 
-	private void limpaMembrosVazios(ProjetoEntity projeto) throws PlcException {
-		if (projeto.getMembros() == null) {
-			return;
-		}
-
-		for (Iterator<ProjetoMembro> it = projeto.getMembros().iterator(); it.hasNext();) {
-			ProjetoMembro membro = it.next();
-			if (membro == null) {
-				it.remove();
-				continue;
-			}
-			
-			boolean idVazio = membro.getId() == null;
-			boolean membroVazio = membro.getMembro() == null || membro.getMembro().getId() == null;
-			boolean papelVazio = membro.getPapel() == null || membro.getPapel().toString().trim().isEmpty();
-			
-			if (idVazio && membroVazio && papelVazio) {
-				it.remove();
-			} else {
-				if (!membroVazio && papelVazio) {
-					throw new com.powerlogic.jcompany.comuns.PlcException("#Papel é obrigatório para o membro selecionado: " + membro.getMembro().getNome());
-				}
-				membro.setProjeto(projeto);
-			}
-		}
-	}
-
 	public String adicionaMembro() {
 		ProjetoEntity projeto = (ProjetoEntity) this.entidadePlc;
+		
 		if (projeto != null) {
 			if (projeto.getMembros() == null) {
 				projeto.setMembros(new java.util.ArrayList<ProjetoMembro>());
@@ -118,6 +110,7 @@ public class ProjetosAction extends AppAction {
 			novoMembro.setProjeto(projeto);
 			projeto.getMembros().add(novoMembro);
 		}
-		return null;
+
+		return com.powerlogic.jcompany.config.comuns.PlcConstantes.PlcJsfConstantes.NAVEGACAO.IND_MESMA_PAGINA;
 	}
 }

@@ -9,12 +9,14 @@ import javax.persistence.UniqueConstraint;
 
 import org.hibernate.annotations.AccessType;
 
+import com.powerlogic.jcompany.comuns.anotacao.PlcBusinessKey;
 import com.powerlogic.jcompany.comuns.anotacao.PlcIoC;
 
 @Entity
 @Table(name = "PROJETO_MEMBRO", uniqueConstraints = {@UniqueConstraint(name = "uk_projeto_membro", columnNames = { "OID_PROJETO", "OID_MEMBRO" })})
 @SequenceGenerator(name = "SE_PROJETO_MEMBRO", sequenceName = "SE_PROJETO_MEMBRO")
 @PlcIoC(nomeClasseDAO = "br.com.prova.persistencia.hibernate.projeto.ProjetoDAO")
+@PlcBusinessKey(props = {"membroId"})
 @AccessType("field")
 @SuppressWarnings("serial")
 @NamedQueries({

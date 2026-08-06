@@ -80,13 +80,27 @@ public abstract class Projeto extends AppBaseEntity {
 	@ForeignKey(name="none")
 	private MembroEntity gerenteResponsavel;
 
-	private transient Long gerenteResponsavelId;
+	@javax.persistence.Transient
+	private Long gerenteResponsavelId;
 
-	private transient String gerenteResponsavelNome;
+	@javax.persistence.Transient
+	private String gerenteResponsavelNome;
 
 	@Valid
 	@OneToMany(targetEntity = ProjetoMembroEntity.class, fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "projeto")
 	private List<ProjetoMembro> membros;
+
+	@javax.persistence.PostLoad
+	public void aposCarregar() {
+		if (this.gerenteResponsavel != null) {
+			try {
+				this.gerenteResponsavelNome = this.gerenteResponsavel.getNome();
+				this.gerenteResponsavelId = this.gerenteResponsavel.getId();
+			} catch (Exception e) {
+				// Ignore lazy loading exceptions
+			}
+		}
+	}
 
 	public Long getId() {
 		return id;

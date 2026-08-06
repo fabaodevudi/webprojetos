@@ -20,10 +20,12 @@ import br.com.prova.webprojetos.entidade.AppBaseEntity;
 import br.com.prova.webprojetos.entidade.membro.MembroEntity;
 import org.hibernate.annotations.ForeignKey;
 
+import com.powerlogic.jcompany.comuns.anotacao.PlcBusinessKey;
 import com.powerlogic.jcompany.dominio.valida.PlcValidacaoUnificada;
 
 @MappedSuperclass
 @PlcValidacaoUnificada
+@PlcBusinessKey(props = {"membroId"})
 public abstract class ProjetoMembro extends AppBaseEntity {
 	private static final long serialVersionUID = 1L;
 
@@ -43,9 +45,11 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 	@ForeignKey(name="none")
 	private MembroEntity membro;
 
-	private transient Long membroId;
+	@javax.persistence.Transient
+	private Long membroId;
 
-	private transient String membroNome;
+	@javax.persistence.Transient
+	private String membroNome;
 
 	@Enumerated(EnumType.STRING)
 	@Column(name = "TP_PAPEL", nullable = false, length = 30)
@@ -55,7 +59,17 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 	@Column(name = "DT_ENTRADA", nullable = true, length = 11)
 	private Date dataEntrada;
 
-
+	@javax.persistence.PostLoad
+	public void aposCarregar() {
+		if (this.membro != null) {
+			try {
+				this.membroNome = this.membro.getNome();
+				this.membroId = this.membro.getId();
+			} catch (Exception e) {
+				// Ignore lazy loading exceptions
+			}
+		}
+	}
 
 	public Long getId() {
 		return id;
@@ -133,5 +147,39 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 		this.dataEntrada = dataEntrada;
 	}
 
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if (obj == null || !(obj instanceof ProjetoMembro)) {
+			return false;
+		}
+
+		ProjetoMembro outro = (ProjetoMembro) obj;
+		if (getId() != null && outro.getId() != null) {
+			return getId().equals(outro.getId());
+		}
+
+		Long esteMembroId = getMembroId();
+		Long outroMembroId = outro.getMembroId();
+		if (esteMembroId != null && outroMembroId != null) {
+			return esteMembroId.equals(outroMembroId);
+		}
+
+		return false;
+	}
+
+	@Override
+	public int hashCode() {
+		if (getId() != null) {
+			return getId().hashCode();
+		}
+		Long esteMembroId = getMembroId();
+		if (esteMembroId != null) {
+			return esteMembroId.hashCode();
+		}
+		return System.identityHashCode(this);
+	}
 
 }

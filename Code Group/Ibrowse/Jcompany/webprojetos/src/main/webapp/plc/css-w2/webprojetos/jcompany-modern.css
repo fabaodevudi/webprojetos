@@ -788,10 +788,11 @@ div.plc-rodape-classico {
 .webprojetos-member-row {
 	align-items: start !important;
 	display: grid !important;
-	gap: 10px !important;
-	grid-template-columns: 440px 220px 42px;
+	column-gap: 32px !important;
+	row-gap: 10px !important;
+	grid-template-columns: 680px 340px 80px;
 	justify-content: start;
-	max-width: 724px;
+	max-width: 1164px;
 }
 
 .webprojetos-member-row > [class*="col-"] {
@@ -821,6 +822,32 @@ div.plc-rodape-classico {
 .webprojetos-role-column .af_selectOneChoice_content,
 .webprojetos-role-column select {
 	width: 100% !important;
+}
+
+.webprojetos-member-register-card {
+	background-color: #fcfcfc;
+	border: 1px solid #ddd;
+	border-radius: 5px;
+	margin-bottom: 10px;
+	padding: 15px;
+}
+
+.webprojetos-member-register-row {
+	align-items: start;
+	display: grid;
+	grid-template-columns: 80px minmax(320px, 1fr) minmax(280px, 0.9fr) 180px 120px;
+	gap: 16px;
+}
+
+.webprojetos-member-register-row input[type="text"],
+.webprojetos-member-register-row select {
+	box-sizing: border-box;
+	max-width: 100%;
+	width: 100% !important;
+}
+
+.webprojetos-member-register-remove {
+	text-align: center;
 }
 
 .webprojetos-member-action {
