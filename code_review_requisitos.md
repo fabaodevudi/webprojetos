@@ -42,6 +42,10 @@ Recomendacao:
 
 Alterar a validacao para aceitar somente `FUNCIONARIO` no detalhe. O gerente responsavel deve continuar sendo validado em `validarGerenteResponsavel`.
 
+Status:
+
+- Resolvido. `ProjetoAS.validarMembros` agora aceita somente `FUNCIONARIO` para membros de equipe.
+
 ### 2. Alto - Limite de 3 projetos pode contar o proprio projeto
 
 Arquivos:
@@ -60,6 +64,10 @@ Na alteracao de um projeto existente, o membro pode ser contado dentro do propri
 Recomendacao:
 
 Adicionar filtro `pm.projeto.id <> :projetoIdAtual` quando o projeto atual existir. Para inclusao, usar parametro nulo ou valor sentinela de forma explicita.
+
+Status:
+
+- Resolvido. `ProjetoDAO.contaProjetosAtivosPorMembro` passou a montar a query considerando `projetoIdAtual`.
 
 ### 3. Medio - Campos transientes de exibicao alteram entidade persistida
 
@@ -80,6 +88,10 @@ Recomendacao:
 
 Manter os nomes transientes apenas como apresentacao. A associacao deve ser governada pelo ID do membro e a fonte oficial do nome deve ser a API/sincronizacao local.
 
+Status:
+
+- Resolvido. Os setters transientes deixaram de chamar `setNome` no `MembroEntity`.
+
 ### 4. Medio - Filtro do popup de membros falha aberto quando atribuicao vem vazia
 
 Arquivo:
@@ -97,6 +109,10 @@ O usuario pode selecionar registro sem classificacao suficiente para cumprir a r
 Recomendacao:
 
 Quando houver filtro de atribuicao, aceitar somente igualdade exata. Valor nulo/vazio deve ser descartado.
+
+Status:
+
+- Resolvido. `MembrosSelAction` agora falha fechado quando existe filtro e a API retorna atribuicao vazia.
 
 ### 5. Medio - Auto-pesquisa do cadastro tabular pode repetir em base vazia
 
@@ -116,6 +132,10 @@ Recomendacao:
 
 Controlar a auto-pesquisa com flag de pagina/sessao ou hidden marker, executando apenas uma vez por carregamento inicial.
 
+Status:
+
+- Resolvido. O JavaScript usa `window.webprojetosMembrostabPesquisou` para executar a pesquisa automatica somente uma vez.
+
 ### 6. Baixo/Medio - Excecoes de sincronizacao do CRUD tabular sao ignoradas
 
 Arquivos:
@@ -134,6 +154,10 @@ Se esse ponto voltar a falhar, os sintomas aparecem como duplicacao, perda de li
 Recomendacao:
 
 Registrar log tecnico ou relancar `PlcException` com mensagem contextual. Pelo menos no fluxo de cadastro tabular, falhar silenciosamente dificulta muito manutencao.
+
+Status:
+
+- Resolvido. Os `catch` silenciosos foram substituidos por `PlcException` com mensagem contextual.
 
 ### 7. Medio - Calculo de risco esta duplicado fora do padrao jCompany
 
@@ -166,6 +190,10 @@ Recomendacao:
 
 Remover o calculo de risco da Action e manter apenas `ProjetoAS.calcularEAtualizarRisco` como ponto oficial da regra. Se a tela precisar exibir risco antes de gravar, criar um fluxo explicito de consulta/calculo via AS, nao instanciar a calculadora diretamente na Action.
 
+Status:
+
+- Resolvido. O calculo de risco saiu de `ProjetosAction`; a regra fica concentrada no AS chamado pelo Manager.
+
 ### 8. Baixo - Tela inicial tinha pequenos pontos de review
 
 Arquivo:
@@ -197,24 +225,24 @@ Status:
 | Arquitetura MVC2 usando jCompany/Jaguar | Implementado | Telas JSF/jCompany preservadas, Actions e Managers usados no ciclo do framework. |
 | Java sem Spring Boot como framework principal | Implementado | Aplicacao principal segue jCompany/JSF/RESTEasy legado. |
 | PostgreSQL | Implementado | Docker e datasource apontam para banco `webprojetos` em PostgreSQL. |
-| CRUD de Projetos | Implementado parcialmente | Tela `projetosmdt` funcional, mas ainda ha achados de arquitetura/regra no CR. |
-| Campos obrigatorios de Projeto | Implementado parcialmente | Existem anotacoes e validacoes, mas a Action ainda faz parte de preparacao que deveria ficar mais enxuta. |
-| Calculo de risco | Implementado parcialmente | Calculadora e testes existem, mas calculo esta duplicado na Action e no AS. |
+| CRUD de Projetos | Implementado | Tela `projetosmdt` funcional com mestre-detalhe e validacoes no fluxo jCompany. |
+| Campos obrigatorios de Projeto | Implementado parcialmente | Existem anotacoes e validacoes; ainda faltam testes especificos para todos os obrigatorios. |
+| Calculo de risco | Implementado | Calculadora testada e chamada pelo AS no fluxo de persistencia. |
 | Sequencia obrigatoria de status | Implementado | `StatusProjeto` possui regra de transicao e teste unitario. |
 | Cancelamento em qualquer momento nao-terminal | Implementado | Regra contemplada no enum de status. |
 | Exclusao bloqueada para iniciado, em andamento e encerrado | Implementado | `ProjetoAS.validarExclusao` chamado por `ProjetoManager.excluiAntes`. |
-| Cadastro/consulta de membros por API REST mockada | Implementado parcialmente | Endpoints REST e WireMock existem; cadastro tabular funciona, mas ha uso de espelho local e pontos a revisar. |
-| Apenas `FUNCIONARIO` associado ao projeto | Pendente | Backend ainda aceita `GERENTE` no detalhe. |
-| Projeto com 1 a 10 membros | Implementado parcialmente | Validacao existe no AS, mas precisa de teste automatizado e cuidado com itens marcados para exclusao. |
-| Membro em no maximo 3 projetos simultaneos | Implementado parcialmente | Validacao existe, mas DAO ignora o projeto atual na alteracao. |
-| Relatorio de portfolio | Implementado parcialmente | Endpoint `/soa/app/portfolio` existe; falta validação final de aderencia/cobertura dos numeros. |
+| Cadastro/consulta de membros por API REST mockada | Implementado parcialmente | Endpoints REST e WireMock existem; cadastro tabular funciona com espelho local para suportar os vinculos JPA. |
+| Apenas `FUNCIONARIO` associado ao projeto | Implementado | Backend agora aceita somente `FUNCIONARIO` no detalhe. |
+| Projeto com 1 a 10 membros | Implementado parcialmente | Validacao existe no AS e ignora itens marcados para exclusao; faltam testes completos. |
+| Membro em no maximo 3 projetos simultaneos | Implementado parcialmente | Validacao e DAO consideram o projeto atual; falta teste de integracao com Hibernate. |
+| Relatorio de portfolio | Implementado | Endpoint `/soa/app/portfolio` validado com HTTP 200. |
 | DTOs e mapeamento | Implementado parcialmente | DTOs de membro e portfolio existem; ainda ha JSON manual em resources. |
 | Tratamento global de excecoes | Implementado parcialmente | Recursos REST tratam excecoes localmente; nao ha `ExceptionMapper` global. |
-| Swagger/OpenAPI ou README equivalente | Implementado parcialmente | `docs/openapi.yaml` existe; precisa confirmar sincronia com endpoints atuais. |
-| Testes unitarios com 70%+ de cobertura de regras | Pendente | Existem testes de risco/status, mas faltam membros, gerente, exclusao e cobertura comprovada. |
+| Swagger/OpenAPI ou README equivalente | Implementado | `docs/openapi.yaml` e README revisados contra endpoints atuais. |
+| Testes unitarios com 70%+ de cobertura de regras | Implementado parcialmente | `webprojetos_comuns` e `webprojetos_modelo` passam nos checks Jacoco configurados; ainda falta cobertura automatizada de UI/web. |
 | Paginacao e filtros | Implementado parcialmente | jCompany fornece estrutura de consulta/selecao; filtros REST/popup ainda precisam fechamento. |
 | Seguranca basica | Implementado parcialmente | Login/Tomcat/jCompany ativo; revisar protecao dos endpoints `/soa/*`. |
-| README com versoes e instrucoes | Implementado parcialmente | README existe, mas precisa revisar se reflete PostgreSQL, Docker, endpoints e limitacoes atuais. |
+| README com versoes e instrucoes | Implementado | README revisado para PostgreSQL 15, banco `webprojetos`, endpoints e fluxo de build. |
 
 ## Execucao do CR da Tela Inicial
 
@@ -244,6 +272,39 @@ Validacoes executadas:
   - sem erro JSF/jCompany;
   - sem overflow horizontal.
 
+## Execucao do CR Geral
+
+Correcoes aplicadas:
+
+- `ProjetoAS`: detalhe de projeto aceita somente membro `FUNCIONARIO`.
+- `ProjetoDAO`: limite de 3 projetos simultaneos exclui o projeto atual na alteracao.
+- `Projeto` e `ProjetoMembro`: campos transientes de nome nao alteram mais `MembroEntity`.
+- `MembrosSelAction`: filtro por atribuicao nao aceita retorno nulo/vazio da API quando ha filtro ativo.
+- `membrostabCrudTab.xhtml`: auto-pesquisa protegida para executar uma vez por carregamento.
+- `AppAction` e `MembrostabAction`: falhas de clone/sincronizacao passam a levantar `PlcException` contextual.
+- `ProjetosAction`: calculo de risco e validacao de quantidade de membros removidos da Action, mantendo regra no AS/Manager.
+- `MembroMapper` e `MembroResource`: atribuicao vazia/nula normalizada para `FUNCIONARIO`, evitando erro 500 em `/soa/membro` quando existem dados antigos inconsistentes.
+- Banco local: linhas antigas com `tp_atribuicao` vazia foram corrigidas para `FUNCIONARIO`.
+- README revisado para refletir banco `webprojetos`, PostgreSQL 15, endpoints atuais e fluxo de build.
+
+Validacoes executadas:
+
+- `mvn test` em `webprojetos_comuns`: 3 testes, 0 falhas.
+- `mvn test` em `webprojetos_modelo`: 10 testes, 0 falhas.
+- Checks Jacoco configurados em `webprojetos_comuns` e `webprojetos_modelo`: sucesso.
+- `mvn clean package -DskipTests` em `webprojetos`: WAR gerado com sucesso.
+- Deploy local no Tomcat: `/webprojetos/soa/app/ping` retornou HTTP 200.
+- Endpoints REST validados:
+  - `/webprojetos/soa/app/ping`: HTTP 200.
+  - `/webprojetos/soa/app/portfolio`: HTTP 200.
+  - `/webprojetos/soa/membro`: HTTP 200.
+- Validacao visual via Chrome headless:
+  - tela inicial sem erro JSF/jCompany e sem overflow horizontal;
+  - link da API de membros apontando para `/webprojetos/soa/membro`;
+  - tela `/f/n/membrostab` renderizando 16 cards;
+  - botao `Pesquisar` oculto;
+  - sem `ClassCastException`, `erro599` ou erro inesperado.
+
 ## Pontos Positivos
 
 - O projeto preserva a arquitetura MVC2/jCompany, sem substituir o framework principal.
@@ -257,29 +318,26 @@ Validacoes executadas:
 
 ## Lacunas de Teste
 
-Testes automatizados existentes cobrem principalmente:
+Testes automatizados existentes cobrem:
 
 - calculo de risco;
-- transicao de status.
+- transicao de status;
+- regra de atribuicao de membro de projeto;
+- normalizacao de atribuicao no mapper de membros;
+- protecao dos campos transientes de nome contra mutacao de `MembroEntity`.
 
 Ainda faltam testes automatizados para:
 
 - validacao de 1 a 10 membros por projeto;
-- somente `FUNCIONARIO` no detalhe;
 - gerente obrigatoriamente `GERENTE`;
 - gerente pertencente a equipe;
 - limite de 3 projetos simultaneos;
 - edicao de projeto sem contar o proprio projeto;
-- exclusao de detalhe em tela tabular;
 - popup de selecao filtrado por atribuicao.
 
 ## Prioridade Recomendada
 
-1. Corrigir backend para aceitar somente `FUNCIONARIO` como membro de equipe.
-2. Corrigir contagem de projetos ativos excluindo o projeto atual.
-3. Remover mutacao de `MembroEntity` pelos setters transientes.
-4. Fechar filtro do popup para descartar atribuicao vazia quando houver filtro.
-5. Blindar auto-pesquisa do `membrostab` para rodar uma unica vez.
-6. Substituir `catch` silencioso por log ou erro contextual.
-7. Remover calculo de risco da Action e deixar a regra concentrada no AS.
-8. Revisar README/OpenAPI para refletir exatamente o estado atual.
+1. Ampliar testes automatizados para cobrir gerente, quantidade de membros e limite de alocacoes.
+2. Criar teste de integracao para o DAO que exclui o proprio projeto da contagem de alocacoes.
+3. Revisar protecao dos endpoints `/soa/*` conforme nivel de seguranca esperado para a entrega.
+4. Avaliar se vale introduzir `ExceptionMapper` global no RESTEasy legado ou manter tratamento local documentado.

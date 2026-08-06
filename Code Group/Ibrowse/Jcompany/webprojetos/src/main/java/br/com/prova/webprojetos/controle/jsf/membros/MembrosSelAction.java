@@ -7,8 +7,6 @@ import com.powerlogic.jcompany.comuns.PlcException;
 import com.powerlogic.jcompany.controle.PlcConstantes;
 
 import br.com.prova.webprojetos.controle.jsf.AppSelAction;
-import br.com.prova.webprojetos.entidade.projeto.AtribuicaoMembro;
-
 public class MembrosSelAction extends AppSelAction {
 	private static final long serialVersionUID = 1L;
 
@@ -37,7 +35,7 @@ public class MembrosSelAction extends AppSelAction {
 			
 			for (br.com.prova.webprojetos.dto.MembroRespostaDTO dto : todos) {
 				String atrDto = dto.getAtribuicao();
-				if (atribuicao == null || atribuicao.equals(atrDto) || atrDto == null || atrDto.trim().isEmpty()) {
+				if (aceitaAtribuicao(atrDto)) {
 					br.com.prova.webprojetos.entidade.membro.MembroEntity entidade = new br.com.prova.webprojetos.entidade.membro.MembroEntity();
 					entidade.setId(dto.getId());
 					entidade.setNome(dto.getNome());
@@ -62,6 +60,16 @@ public class MembrosSelAction extends AppSelAction {
 		
 		// Retorna false para abortar a chamada original ao DAO
 		return false;
+	}
+
+	boolean aceitaAtribuicao(String atribuicaoDto) {
+		if (atribuicao == null) {
+			return true;
+		}
+		if (atribuicaoDto == null || atribuicaoDto.trim().length() == 0) {
+			return false;
+		}
+		return atribuicao.equals(atribuicaoDto.trim().toUpperCase());
 	}
 
 	public String getAtribuicao() {

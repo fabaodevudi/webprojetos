@@ -126,9 +126,6 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 
 	public void setMembroNome(String membroNome) {
 		this.membroNome = membroNome;
-		if (this.membro != null) {
-			this.membro.setNome(membroNome);
-		}
 	}
 
 	public PapelMembroProjeto getPapel() {

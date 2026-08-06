@@ -36,6 +36,7 @@ public class AppAction extends PlcBaseJsfAction {
 			try {
 				this.logicaItensAnteriorPlc = this.logicaItensPlc.getClass().newInstance();
 			} catch (Exception e) {
+				throw new PlcException("Falha ao preparar estado anterior do CRUD tabular.", e);
 			}
 		}
 	}

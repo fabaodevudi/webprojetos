@@ -13,7 +13,8 @@
 			<div class="webprojetos-section-title">Cadastro de Membros</div>
 			<script type="text/javascript">
 				jQuery(function() {
-					if (!jQuery(".webprojetos-member-register-card").length) {
+					if (!window.webprojetosMembrostabPesquisou &amp;&amp; !jQuery(".webprojetos-member-register-card").length) {
+						window.webprojetosMembrostabPesquisou = true;
 						setTimeout(function() {
 							jQuery("[id='corpo:formulario:botaoAcaoPesquisar']").click();
 						}, 120);

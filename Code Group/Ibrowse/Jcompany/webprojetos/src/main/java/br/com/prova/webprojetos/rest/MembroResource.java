@@ -149,7 +149,7 @@ public class MembroResource {
 			);
 			ps.setString(1, membro.getNome());
 			ps.setString(2, membro.getEmail());
-			ps.setString(3, membro.getAtribuicao());
+				ps.setString(3, normalizarAtribuicao(membro));
 			ps.setString(4, "S");
 			ps.setString(5, "rest");
 			ps.setLong(6, membro.getId().longValue());
@@ -170,7 +170,7 @@ public class MembroResource {
 			ps.setString(1, "rest");
 			ps.setString(2, membro.getNome());
 			ps.setString(3, membro.getEmail());
-			ps.setString(4, membro.getAtribuicao());
+				ps.setString(4, normalizarAtribuicao(membro));
 			ps.setString(5, "S");
 			ps.setLong(6, membro.getId().longValue());
 			ps.executeUpdate();
@@ -181,6 +181,14 @@ public class MembroResource {
 
 	private DataSource getDataSource() throws Exception {
 		return (DataSource) new InitialContext().lookup("java:comp/env/jdbc/webprojetos");
+	}
+
+	private String normalizarAtribuicao(MembroRespostaDTO membro) {
+		String atribuicao = membro.getAtribuicao();
+		if (atribuicao == null || atribuicao.trim().length() == 0) {
+			return "FUNCIONARIO";
+		}
+		return atribuicao.trim().toUpperCase();
 	}
 
 	private void fechar(PreparedStatement ps) {

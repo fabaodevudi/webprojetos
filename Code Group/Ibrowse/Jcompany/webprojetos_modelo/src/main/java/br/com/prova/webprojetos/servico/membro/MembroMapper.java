@@ -12,10 +12,13 @@ public class MembroMapper {
         local.setEmail(dto.getEmail());
         local.setAtivo(PlcSimNao.S);
         
-        // Em um sistema real, o DTO poderia trazer a atribuição.
-        // Aqui mantemos default para FUNCIONARIO, ou preservamos se já existir e for válido.
-        if (local.getAtribuicao() == null) {
-            local.setAtribuicao(AtribuicaoMembro.FUNCIONARIO);
+        local.setAtribuicao(resolverAtribuicao(dto.getAtribuicao()));
+    }
+
+    AtribuicaoMembro resolverAtribuicao(String atribuicao) {
+        if (atribuicao == null || atribuicao.trim().length() == 0) {
+            return AtribuicaoMembro.FUNCIONARIO;
         }
+        return AtribuicaoMembro.valueOf(atribuicao.trim().toUpperCase());
     }
 }

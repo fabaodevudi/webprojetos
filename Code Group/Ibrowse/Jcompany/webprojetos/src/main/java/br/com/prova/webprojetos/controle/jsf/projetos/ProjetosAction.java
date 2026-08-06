@@ -1,16 +1,11 @@
 package br.com.prova.webprojetos.controle.jsf.projetos;
 
-import java.util.Iterator;
-
 import com.powerlogic.jcompany.comuns.PlcException;
 
-import br.com.prova.webprojetos.comuns.AppException;
 import br.com.prova.webprojetos.controle.jsf.AppAction;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoEntity;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoMembro;
 import br.com.prova.webprojetos.entidade.projeto.StatusProjeto;
-import br.com.prova.webprojetos.servico.projeto.CalculadoraRiscoProjeto;
-import br.com.prova.webprojetos.servico.projeto.DadosRiscoProjeto;
 
 public class ProjetosAction extends AppAction {
 	private static final long serialVersionUID = 1L;
@@ -87,16 +82,6 @@ public class ProjetosAction extends AppAction {
 			projeto.setStatus(StatusProjeto.EM_ANALISE);
 		}
 		
-		if (projeto.getMembros() == null || projeto.getMembros().isEmpty()) {
-			throw new com.powerlogic.jcompany.comuns.PlcException("#O projeto deve possuir pelo menos um membro associado!");
-		}
-
-		try {
-			projeto.setRisco(new CalculadoraRiscoProjeto().calcular(new DadosRiscoProjeto(
-					projeto.getOrcamentoTotal(), projeto.getDataInicio(), projeto.getPrevisaoTermino())));
-		} catch (IllegalArgumentException e) {
-			throw new AppException("#" + e.getMessage(), e);
-		}
 	}
 
 	public String adicionaMembro() {

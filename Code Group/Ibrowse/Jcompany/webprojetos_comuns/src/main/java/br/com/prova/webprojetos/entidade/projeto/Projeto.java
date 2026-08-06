@@ -213,9 +213,6 @@ public abstract class Projeto extends AppBaseEntity {
 
 	public void setGerenteResponsavelNome(String gerenteResponsavelNome) {
 		this.gerenteResponsavelNome = gerenteResponsavelNome;
-		if (this.gerenteResponsavel != null) {
-			this.gerenteResponsavel.setNome(gerenteResponsavelNome);
-		}
 	}
 
 	public List<ProjetoMembro> getMembros() {

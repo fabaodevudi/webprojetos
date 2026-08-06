@@ -50,7 +50,7 @@ public class MembrostabAction extends AppAction {
         return super.tabularNovoApos();
     }
 
-    private void adicionaLinhaEmBranco() {
+    private void adicionaLinhaEmBranco() throws PlcException {
         List<PlcBaseVO> itens = logicaItensPlc.getItensPlc();
 
         if (itens == null) {
@@ -63,7 +63,7 @@ public class MembrostabAction extends AppAction {
     }
 
     @SuppressWarnings("unchecked")
-    private void sincronizaItensAnteriores() {
+    private void sincronizaItensAnteriores() throws PlcException {
         List<PlcBaseVO> itens = logicaItensPlc.getItensPlc();
 
         if (itens == null || logicaItensAnteriorPlc == null) {
@@ -73,6 +73,7 @@ public class MembrostabAction extends AppAction {
         try {
             logicaItensAnteriorPlc.setItensPlc((List<PlcBaseVO>) voHelperPlc.clone(itens));
         } catch (Exception e) {
+            throw new PlcException("Falha ao sincronizar estado anterior do cadastro tabular de membros.", e);
         }
     }
 }

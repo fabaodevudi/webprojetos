@@ -14,7 +14,6 @@ import com.powerlogic.jcompany.modelo.PlcBaseAS;
 import br.com.prova.persistencia.hibernate.projeto.ProjetoDAO;
 import br.com.prova.webprojetos.comuns.AppException;
 import br.com.prova.webprojetos.dto.PortfolioResumoDTO;
-import br.com.prova.webprojetos.entidade.projeto.AtribuicaoMembro;
 import br.com.prova.webprojetos.entidade.membro.MembroEntity;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoEntity;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoMembro;
@@ -120,7 +119,7 @@ public class ProjetoAS extends PlcBaseAS {
             if (pm.getPapel() == null) {
                 throw new AppException("webprojetos.projeto.membro.papel.obrigatorio");
             }
-            if (!"FUNCIONARIO".equals(dto.getAtribuicao()) && !"GERENTE".equals(dto.getAtribuicao())) {
+            if (!isAtribuicaoFuncionario(dto.getAtribuicao())) {
                 throw new AppException("webprojetos.projeto.membro.somente.funcionario");
             }
             if (membro.getAtivo() != PlcSimNao.S) {
@@ -170,6 +169,10 @@ public class ProjetoAS extends PlcBaseAS {
         if (gerente.getId() == null || !idsMembroAtivos.contains(gerente.getId())) {
             throw new AppException("webprojetos.projeto.gerente.fora.equipe");
         }
+    }
+
+    boolean isAtribuicaoFuncionario(String atribuicao) {
+        return "FUNCIONARIO".equals(atribuicao);
     }
 
     public PortfolioResumoDTO recuperarPortfolio() throws PlcException {
