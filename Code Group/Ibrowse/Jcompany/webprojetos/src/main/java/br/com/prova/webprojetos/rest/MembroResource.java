@@ -229,7 +229,7 @@ public class MembroResource {
 		json.append("\"id\":").append(membro.getId() == null ? "null" : membro.getId()).append(',');
 		json.append("\"nome\":\"").append(escape(membro.getNome())).append("\",");
 		json.append("\"email\":\"").append(escape(membro.getEmail())).append("\",");
-		json.append("\"atribuicao\":\"").append(escape(membro.getAtribuicao())).append("\"");
+		json.append("\"atribuicao\":\"").append(escape(normalizarAtribuicao(membro))).append("\"");
 		json.append('}');
 		return json.toString();
 	}
