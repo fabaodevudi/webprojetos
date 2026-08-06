@@ -107,4 +107,17 @@ public class ProjetosAction extends AppAction {
 			}
 		}
 	}
+
+	public String adicionaMembro() {
+		ProjetoEntity projeto = (ProjetoEntity) this.entidadePlc;
+		if (projeto != null) {
+			if (projeto.getMembros() == null) {
+				projeto.setMembros(new java.util.ArrayList<ProjetoMembro>());
+			}
+			br.com.prova.webprojetos.entidade.projeto.ProjetoMembroEntity novoMembro = new br.com.prova.webprojetos.entidade.projeto.ProjetoMembroEntity();
+			novoMembro.setProjeto(projeto);
+			projeto.getMembros().add(novoMembro);
+		}
+		return null;
+	}
 }

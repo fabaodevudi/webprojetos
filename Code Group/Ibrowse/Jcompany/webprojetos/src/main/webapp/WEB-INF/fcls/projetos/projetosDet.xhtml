@@ -9,33 +9,36 @@
 	xmlns:tr="http://myfaces.apache.org/trinidad">
 	<ui:composition>
 		<div class="webprojetos-form-section">
-			<div class="webprojetos-section-title">Membros do Projeto</div>
+			<div class="webprojetos-section-title" style="display: flex; justify-content: space-between; align-items: center;">
+				<span>Membros do Projeto</span>
+				<tr:commandButton text="Adicionar Membro" action="#{projetosAction.adicionaMembro}" partialSubmit="false" styleClass="btn btn-sm btn-success" inlineStyle="color: white; background-color: #28a745; padding: 2px 10px; border-radius: 3px; font-weight: bold; cursor: pointer;" />
+			</div>
+			
 			<div class="row">
 				<div class="col-12">
-					<plcf:iteracao id="membros" value="#{plcEntidade.membros}">
-						<tr:panelGroupLayout id="grupoMembro" layout="vertical">
-							<div class="row g-3 align-items-end mb-3 pb-3 border-bottom webprojetos-form-row webprojetos-member-row">
-								<div class="col-12 col-md-5 webprojetos-member-column">
-									<plcf:titulo id="tituloMembro" titulo="Membro*"/>
-									<div class="webprojetos-vinculado-field">
-										<plcf:escondido id="membroId" value="#{item.membroId}"/>
-										<plcf:texto id="membroNome" value="#{item.membroNome}" tamanho="40" tamanhoMaximo="120" ajudaChave="ajuda.membro" onfocus="this.blur();" onkeydown="return false;" style="background-color: #eceeef; pointer-events: none;" />
-										<span class="ui-state-default plc-botao bt webprojetos-popup-button"
-											onclick="selecaoModal('#{request.contextPath}/f/n/membrossel?atribuicao=FUNCIONARIO&amp;modoJanelaPlc=modal&amp;delimPropsPlc=&amp;','corpo:formulario:membros:#{plcItensStatus.index}:membroId#id,corpo:formulario:membros:#{plcItensStatus.index}:membroNome#nome','','900','500','10','10','membrossel',','); return false;"
-											onkeydown="selecionaPorTecla(event,this);" title="Selecionar membro">
-											<span class="ico iRecupera"></span>...
-										</span>
-									</div>
+					<plcf:iteracao id="membros" value="#{plcEntidade.membros}" var="item">
+						<div class="webprojetos-vinculado-field" style="margin-bottom: 10px; padding: 15px; border: 1px solid #ddd; background-color: #fcfcfc; border-radius: 5px;">
+							<div class="row">
+								<div class="col-5">
+									<label style="font-weight: bold; font-size: 11px;">Membro*</label><br/>
+									<plcf:escondido id="membroId" value="#{item.membroId}"/>
+									<plcf:texto id="membroNome" value="#{item.membroNome}" tamanho="40" tamanhoMaximo="120" ajudaChave="ajuda.membro" onfocus="this.blur();" onkeydown="return false;" style="background-color: #eceeef; pointer-events: none;" />
+									<span class="ui-state-default plc-botao bt webprojetos-popup-button"
+										onclick="selecaoModal('#{request.contextPath}/f/n/membrossel?atribuicao=FUNCIONARIO&amp;modoJanelaPlc=modal&amp;delimPropsPlc=&amp;','corpo:formulario:membros:#{plcItensStatus.index}:membroId#id,corpo:formulario:membros:#{plcItensStatus.index}:membroNome#nome','','900','500','10','10','membrossel',','); return false;"
+										onkeydown="selecionaPorTecla(event,this);" title="Selecionar membro">
+										<span class="ico iRecupera"></span>...
+									</span>
 								</div>
-								<div class="col-12 col-md-5 webprojetos-role-column">
-									<plcf:titulo id="tituloPapel" titulo="Papel*"/>
+								<div class="col-5">
+									<label style="font-weight: bold; font-size: 11px;">Papel*</label><br/>
 									<plcf:comboEstatico id="papel" value="#{item.papel}" dominio="PapelMembroProjeto" exibeBranco="S" ajudaChave="ajuda.papel" obrigatorio="N"/>
 								</div>
-								<div class="col-12 col-md-2 text-md-end pb-2 webprojetos-member-action">
-									<plcf:caixaExclusao id="indExcPlc" inlineStyle="float:right;"/>
+								<div class="col-2 text-center" style="padding-top: 15px;">
+									<plcf:tituloExclusao caminhoImagem="/plc/midia/form-lixeira.png" rendered="#{not empty item.id}">Exc.</plcf:tituloExclusao>
+									<plcf:caixaExclusao id="indExcPlc" inlineStyle="padding-left: 5px;"/>
 								</div>
 							</div>
-						</tr:panelGroupLayout>
+						</div>
 					</plcf:iteracao>
 				</div>
 			</div>
