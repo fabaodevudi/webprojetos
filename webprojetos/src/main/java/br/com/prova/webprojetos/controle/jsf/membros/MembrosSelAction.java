@@ -40,7 +40,7 @@ public class MembrosSelAction extends AppSelAction {
 	}
 
 	@Override
-	protected boolean pesquisaAntes(List<com.powerlogic.jcompany.comuns.PlcArgVO> listaArgumentos) throws PlcException {
+	protected boolean pesquisaAntes(List<PlcArgVO> listaArgumentos) throws PlcException {
 		atualizarAtribuicaoDaRequisicao();
 		if (atribuicao == null || aceitaAtribuicao(atribuicao)) {
 			IAppFacade facade = (IAppFacade) PlcControleLocator.getInstance().getFacadePadrao();

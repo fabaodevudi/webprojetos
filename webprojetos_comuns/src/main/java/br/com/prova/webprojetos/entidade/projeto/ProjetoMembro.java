@@ -12,8 +12,10 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.MappedSuperclass;
+import javax.persistence.PostLoad;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+import javax.persistence.Transient;
 import javax.validation.Valid;
 
 import br.com.prova.webprojetos.entidade.AppBaseEntity;
@@ -45,10 +47,10 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 	@ForeignKey(name="none")
 	private MembroEntity membro;
 
-	@javax.persistence.Transient
+	@Transient
 	private Long membroId;
 
-	@javax.persistence.Transient
+	@Transient
 	private String membroNome;
 
 	@Enumerated(EnumType.STRING)
@@ -59,7 +61,7 @@ public abstract class ProjetoMembro extends AppBaseEntity {
 	@Column(name = "DT_ENTRADA", nullable = true, length = 11)
 	private Date dataEntrada;
 
-	@javax.persistence.PostLoad
+	@PostLoad
 	public void aposCarregar() {
 		if (this.membro != null) {
 			try {

@@ -1,10 +1,16 @@
 package br.com.prova.webprojetos.controle.jsf.projetos;
 
+import java.util.ArrayList;
+
+import javax.servlet.http.HttpServletRequest;
+
 import com.powerlogic.jcompany.comuns.PlcException;
+import com.powerlogic.jcompany.config.comuns.PlcConstantes;
 
 import br.com.prova.webprojetos.controle.jsf.AppAction;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoEntity;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoMembro;
+import br.com.prova.webprojetos.entidade.projeto.ProjetoMembroEntity;
 import br.com.prova.webprojetos.entidade.projeto.StatusProjeto;
 
 public class ProjetosAction extends AppAction {
@@ -12,7 +18,7 @@ public class ProjetosAction extends AppAction {
 
 	@Override
 	protected boolean gravaValidarAntes() throws PlcException {
-		javax.servlet.http.HttpServletRequest request = contextHelperPlc.getRequest();
+		HttpServletRequest request = contextHelperPlc.getRequest();
 		ProjetoEntity projeto = (ProjetoEntity) this.entidadePlc;
 		
 		if (projeto != null && request != null) {
@@ -66,7 +72,7 @@ public class ProjetosAction extends AppAction {
 				projeto.setGerenteResponsavelNome(projeto.getGerenteResponsavel().getNome());
 			}
 			if (projeto.getMembros() != null) {
-				for (br.com.prova.webprojetos.entidade.projeto.ProjetoMembro membroDetalhe : projeto.getMembros()) {
+				for (ProjetoMembro membroDetalhe : projeto.getMembros()) {
 					if (membroDetalhe.getMembro() != null) {
 						membroDetalhe.setMembroNome(membroDetalhe.getMembro().getNome());
 					}
@@ -89,13 +95,13 @@ public class ProjetosAction extends AppAction {
 		
 		if (projeto != null) {
 			if (projeto.getMembros() == null) {
-				projeto.setMembros(new java.util.ArrayList<ProjetoMembro>());
+				projeto.setMembros(new ArrayList<ProjetoMembro>());
 			}
-			br.com.prova.webprojetos.entidade.projeto.ProjetoMembroEntity novoMembro = new br.com.prova.webprojetos.entidade.projeto.ProjetoMembroEntity();
+			ProjetoMembroEntity novoMembro = new ProjetoMembroEntity();
 			novoMembro.setProjeto(projeto);
 			projeto.getMembros().add(novoMembro);
 		}
 
-		return com.powerlogic.jcompany.config.comuns.PlcConstantes.PlcJsfConstantes.NAVEGACAO.IND_MESMA_PAGINA;
+		return PlcConstantes.PlcJsfConstantes.NAVEGACAO.IND_MESMA_PAGINA;
 	}
 }

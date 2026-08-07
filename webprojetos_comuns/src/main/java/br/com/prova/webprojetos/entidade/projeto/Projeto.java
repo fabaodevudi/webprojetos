@@ -19,8 +19,10 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.MappedSuperclass;
 import javax.persistence.OneToMany;
+import javax.persistence.PostLoad;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+import javax.persistence.Transient;
 import javax.validation.Valid;
 
 import br.com.prova.webprojetos.entidade.AppBaseEntity;
@@ -80,17 +82,17 @@ public abstract class Projeto extends AppBaseEntity {
 	@ForeignKey(name="none")
 	private MembroEntity gerenteResponsavel;
 
-	@javax.persistence.Transient
+	@Transient
 	private Long gerenteResponsavelId;
 
-	@javax.persistence.Transient
+	@Transient
 	private String gerenteResponsavelNome;
 
 	@Valid
 	@OneToMany(targetEntity = ProjetoMembroEntity.class, fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "projeto")
 	private List<ProjetoMembro> membros;
 
-	@javax.persistence.PostLoad
+	@PostLoad
 	public void aposCarregar() {
 		if (this.gerenteResponsavel != null) {
 			try {

@@ -10,6 +10,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.hibernate.Query;
+
 public class ProjetoDAO extends AppBaseDAO {
 	private static final long serialVersionUID = 1L;
 
@@ -24,7 +26,7 @@ public class ProjetoDAO extends AppBaseDAO {
 			hql.append("and pm.projeto.id <> :projetoIdAtual ");
 		}
 
-		org.hibernate.Query query = getSession().createQuery(hql.toString())
+		Query query = getSession().createQuery(hql.toString())
 				.setParameter("idMembro", membroId)
 				.setParameter("encerrado", StatusProjeto.ENCERRADO)
 				.setParameter("cancelado", StatusProjeto.CANCELADO);

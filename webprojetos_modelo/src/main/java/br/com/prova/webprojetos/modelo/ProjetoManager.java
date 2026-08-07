@@ -5,6 +5,7 @@ import com.powerlogic.jcompany.comuns.PlcBaseVO;
 import com.powerlogic.jcompany.comuns.PlcException;
 import com.powerlogic.jcompany.modelo.PlcBaseBO;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoEntity;
+import br.com.prova.webprojetos.entidade.projeto.ProjetoMembro;
 import br.com.prova.webprojetos.servico.projeto.ProjetoAS;
 import br.com.prova.persistencia.hibernate.projeto.ProjetoDAO;
 
@@ -68,8 +69,8 @@ public class ProjetoManager extends PlcBaseBO {
             if (projeto.getGerenteResponsavel() != null) {
                 projeto.setGerenteResponsavelNome(projeto.getGerenteResponsavel().getNome());
             }
-            if (projeto.getMembros() != null) {
-                for (br.com.prova.webprojetos.entidade.projeto.ProjetoMembro membroDetalhe : projeto.getMembros()) {
+			if (projeto.getMembros() != null) {
+                for (ProjetoMembro membroDetalhe : projeto.getMembros()) {
                     if (membroDetalhe.getMembro() != null) {
                         membroDetalhe.setMembroNome(membroDetalhe.getMembro().getNome());
                     }

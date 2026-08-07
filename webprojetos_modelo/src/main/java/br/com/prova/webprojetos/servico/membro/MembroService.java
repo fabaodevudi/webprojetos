@@ -1,5 +1,7 @@
 package br.com.prova.webprojetos.servico.membro;
 
+import java.util.List;
+
 import br.com.prova.persistencia.hibernate.membro.MembroDAO;
 import br.com.prova.webprojetos.dto.MembroCriacaoDTO;
 import br.com.prova.webprojetos.dto.MembroRespostaDTO;
@@ -63,9 +65,9 @@ public class MembroService {
         return local;
     }
 
-    public java.util.List<MembroRespostaDTO> listarTodosESincronizar()
+    public List<MembroRespostaDTO> listarTodosESincronizar()
             throws ServicoMembroIndisponivelException, PlcException {
-        java.util.List<MembroRespostaDTO> lista = gateway.listarTodos();
+        List<MembroRespostaDTO> lista = gateway.listarTodos();
         for (int i = 0; i < lista.size(); i++) {
             sincronizarEspelho((MembroRespostaDTO) lista.get(i));
         }

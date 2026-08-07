@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.sql.CallableStatement;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
+import java.sql.Timestamp;
 import java.sql.Types;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -137,8 +138,8 @@ public class AppBaseDAO extends PlcBaseHibernateDAO {
     }
     
     protected void setObjectType(PreparedStatement st, int idx, Object arg) throws Exception {
-		if (arg instanceof java.util.Date) {
-			java.sql.Timestamp dt = new java.sql.Timestamp(((java.util.Date) arg).getTime());
+		if (arg instanceof Date) {
+			Timestamp dt = new Timestamp(((Date) arg).getTime());
 			st.setTimestamp(idx, dt);
 		} else if (arg instanceof Long) {
 			st.setLong(idx, ((Long) arg).longValue());
@@ -187,4 +188,3 @@ public class AppBaseDAO extends PlcBaseHibernateDAO {
 	
 
 }
-

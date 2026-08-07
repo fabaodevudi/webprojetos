@@ -2,6 +2,7 @@ package br.com.prova.webprojetos.servico.projeto;
 
 import java.math.BigDecimal;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -13,26 +14,36 @@ import com.powerlogic.jcompany.modelo.PlcBaseAS;
 
 import br.com.prova.persistencia.hibernate.projeto.ProjetoDAO;
 import br.com.prova.webprojetos.comuns.AppException;
+import br.com.prova.webprojetos.dto.MembroRespostaDTO;
 import br.com.prova.webprojetos.dto.PortfolioResumoDTO;
 import br.com.prova.webprojetos.entidade.membro.MembroEntity;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoEntity;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoMembro;
 import br.com.prova.webprojetos.entidade.projeto.StatusProjeto;
+import br.com.prova.webprojetos.gateway.MembroGateway;
+import br.com.prova.webprojetos.gateway.MembroRestGateway;
 import com.powerlogic.jcompany.dominio.tipo.PlcSimNao;
 
 public class ProjetoAS extends PlcBaseAS {
 
     private ProjetoDAO projetoDAO;
     private final CalculadoraRiscoProjeto calculadoraRisco;
+    private MembroGateway membroGateway;
 
     public ProjetoAS(ProjetoDAO projetoDAO, CalculadoraRiscoProjeto calculadoraRisco) {
         this.projetoDAO       = projetoDAO;
         this.calculadoraRisco = calculadoraRisco;
+        this.membroGateway    = new MembroRestGateway();
     }
 
     public ProjetoAS(ProjetoDAO projetoDAO) {
         this.projetoDAO       = projetoDAO;
         this.calculadoraRisco = new CalculadoraRiscoProjeto();
+        this.membroGateway    = new MembroRestGateway();
+    }
+
+    public void setMembroGateway(MembroGateway membroGateway) {
+        this.membroGateway = membroGateway;
     }
 
     public void calcularEAtualizarRisco(ProjetoEntity projeto) {
@@ -106,9 +117,9 @@ public class ProjetoAS extends PlcBaseAS {
                 throw new AppException("#O membro deve estar previamente cadastrado.");
             }
             // Puxa o membro da API REST para evitar NullPointer e EntityNotFoundException, pois ele não está no banco local
-            br.com.prova.webprojetos.dto.MembroRespostaDTO dto = null;
+            MembroRespostaDTO dto = null;
             try {
-                dto = new br.com.prova.webprojetos.gateway.MembroRestGateway().buscarPorIdExterno(membro.getId());
+                dto = membroGateway.buscarPorIdExterno(membro.getId());
             } catch (Exception e) {
                 throw new AppException("#Falha ao comunicar com a API REST para validar membro.");
             }
@@ -131,8 +142,7 @@ public class ProjetoAS extends PlcBaseAS {
             }
 
             Long projetoId = projeto.getId() != null ? projeto.getId() : Long.valueOf(-1L);
-            long projetosDoMembro = projetoDAO.contaProjetosAtivosPorMembro(
-                membro.getId(), projetoId);
+            long projetosDoMembro = contaProjetosAtivosPorMembro(membro.getId(), projetoId);
             if (projetosDoMembro >= 3) {
                 throw new AppException("webprojetos.projeto.membro.limite.membro",
                     new Object[]{ membro.getNome(), Long.valueOf(projetosDoMembro) });
@@ -147,15 +157,19 @@ public class ProjetoAS extends PlcBaseAS {
         return idsVistos;
     }
 
+    protected long contaProjetosAtivosPorMembro(Long membroId, Long projetoIdAtual) throws PlcException {
+        return projetoDAO.contaProjetosAtivosPorMembro(membroId, projetoIdAtual);
+    }
+
     public void validarGerenteResponsavel(ProjetoEntity projeto,
                                            Set<Long> idsMembroAtivos) throws PlcException {
         MembroEntity gerente = projeto.getGerenteResponsavel();
         if (gerente == null) {
             throw new AppException("webprojetos.projeto.gerente.obrigatorio");
         }
-        br.com.prova.webprojetos.dto.MembroRespostaDTO dto = null;
+        MembroRespostaDTO dto = null;
         try {
-            dto = new br.com.prova.webprojetos.gateway.MembroRestGateway().buscarPorIdExterno(gerente.getId());
+            dto = membroGateway.buscarPorIdExterno(gerente.getId());
         } catch (Exception e) {
             throw new AppException("#Falha ao comunicar com a API REST para validar gerente.");
         }
@@ -205,7 +219,7 @@ public class ProjetoAS extends PlcBaseAS {
                .divide(BigDecimal.valueOf(projetosValidos), 2, BigDecimal.ROUND_HALF_UP);
     }
 
-    private long calcularDiasEntre(java.util.Date inicio, java.util.Date fim) {
+    private long calcularDiasEntre(Date inicio, Date fim) {
         Calendar cursor = Calendar.getInstance();
         cursor.setTime(inicio);
         normalizar(cursor);
