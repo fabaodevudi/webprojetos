@@ -9,7 +9,7 @@
 	xmlns:tr="http://myfaces.apache.org/trinidad"
 	xmlns:trh="http://myfaces.apache.org/trinidad/html">
 	<ui:composition>
-		<div class="webprojetos-form-section">
+		<div class="webprojetos-form-section webprojetos-master-card">
 			<div class="webprojetos-section-title">Dados do Projeto</div>
 			<div class="row g-3 align-items-start webprojetos-form-row">
 				<div class="col-12 col-xl-8 webprojetos-required-field">
@@ -22,7 +22,7 @@
 				</div>
 			</div>
 			<div class="row g-3 align-items-start webprojetos-form-row">
-				<div class="col-12 col-md-6 col-xl-4 webprojetos-required-field">
+				<div class="col-12 col-md-6 col-xl-4 webprojetos-required-field webprojetos-manager-field">
 					<plcf:titulo tituloChave="label.gerenteResponsavel"/>
 					<div class="webprojetos-vinculado-field">
 						<plcf:escondido id="gerenteResponsavelId" value="#{plcEntidade.gerenteResponsavelId}"/>
