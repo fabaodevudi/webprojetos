@@ -63,7 +63,7 @@ public class ProjetoManager extends PlcBaseBO {
         if (entidade instanceof ProjetoEntity) {
             ProjetoEntity projeto = (ProjetoEntity) entidade;
             
-            // Hidratação manual garantida dentro do escopo transacional
+            // Preenchimento manual garantido dentro do escopo transacional
             if (projeto.getGerenteResponsavel() != null) {
                 projeto.setGerenteResponsavelNome(projeto.getGerenteResponsavel().getNome());
             }

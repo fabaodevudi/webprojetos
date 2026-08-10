@@ -52,18 +52,18 @@ public class ProjetosAction extends AppAction {
 	@Override
 	protected String editaApos() throws PlcException {
 		String ret = super.editaApos();
-		hidrataTransientesMembros();
+		preencheTransientesMembros();
 		return ret;
 	}
 
 	@Override
 	protected String gravaApos() {
 		String ret = super.gravaApos();
-		hidrataTransientesMembros();
+		preencheTransientesMembros();
 		return ret;
 	}
 
-	private void hidrataTransientesMembros() {
+	private void preencheTransientesMembros() {
 		if (this.entidadePlc instanceof ProjetoEntity) {
 			ProjetoEntity projeto = (ProjetoEntity) this.entidadePlc;
 			
