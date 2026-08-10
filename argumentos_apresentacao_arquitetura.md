@@ -566,9 +566,6 @@ Defesa arquitetural:
 A hierarquia real da tela de projetos e:
 
 ```text
-ProjetosManAction
-  |
-  v
 ProjetosAction
   |
   v
@@ -1073,9 +1070,6 @@ PlcBaseJsfAction
 No nosso projeto:
 
 ```text
-ProjetosManAction
-  |
-  v
 ProjetosAction
   |
   v

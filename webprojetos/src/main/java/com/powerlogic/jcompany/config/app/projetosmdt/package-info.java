@@ -1,5 +1,5 @@
 @PlcConfigGrupoControle(
-	action = br.com.prova.webprojetos.controle.jsf.projetos.ProjetosManAction.class,
+	action = br.com.prova.webprojetos.controle.jsf.projetos.ProjetosAction.class,
 	layoutUniversal = @PlcConfigLayoutUniversal(dirBaseFacelets = "/WEB-INF/fcls/projetos"),
 	tabFolder = @PlcConfigTabFolder(
 		tabFolderUsa = true,
