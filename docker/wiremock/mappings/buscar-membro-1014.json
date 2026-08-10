@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/membros/1014"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=UTF-8"
+    },
+    "jsonBody": {
+      "id": 1014,
+      "nome": "Tatiana Dias (F)",
+      "email": "tatiana.dias@example.com",
+      "atribuicao": "FUNCIONARIO"
+    }
+  }
+}

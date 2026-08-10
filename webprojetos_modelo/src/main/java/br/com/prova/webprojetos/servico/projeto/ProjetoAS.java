@@ -21,6 +21,7 @@ import br.com.prova.webprojetos.entidade.projeto.ProjetoEntity;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoMembro;
 import br.com.prova.webprojetos.entidade.projeto.StatusProjeto;
 import br.com.prova.webprojetos.gateway.MembroGateway;
+import br.com.prova.webprojetos.gateway.MembroNaoEncontradoException;
 import br.com.prova.webprojetos.gateway.MembroRestGateway;
 import com.powerlogic.jcompany.dominio.tipo.PlcSimNao;
 
@@ -120,6 +121,8 @@ public class ProjetoAS extends PlcBaseAS {
             MembroRespostaDTO dto = null;
             try {
                 dto = membroGateway.buscarPorIdExterno(membro.getId());
+            } catch (MembroNaoEncontradoException e) {
+                throw new AppException("#Membro não encontrado na API REST.");
             } catch (Exception e) {
                 throw new AppException("#Falha ao comunicar com a API REST para validar membro.");
             }
@@ -172,6 +175,8 @@ public class ProjetoAS extends PlcBaseAS {
         MembroRespostaDTO dto = null;
         try {
             dto = membroGateway.buscarPorIdExterno(gerente.getId());
+        } catch (MembroNaoEncontradoException e) {
+            throw new AppException("#Gerente não encontrado na API REST.");
         } catch (Exception e) {
             throw new AppException("#Falha ao comunicar com a API REST para validar gerente.");
         }

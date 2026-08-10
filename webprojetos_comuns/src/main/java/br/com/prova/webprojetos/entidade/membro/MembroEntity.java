@@ -14,7 +14,7 @@ import br.com.prova.webprojetos.entidade.projeto.AtribuicaoMembro;
 
 @Entity
 @Table(name = "MEMBRO", uniqueConstraints = {@UniqueConstraint(name="uk_membro_id_externo", columnNames={"ID_EXTERNO"})})
-@SequenceGenerator(name = "SE_MEMBRO", sequenceName = "SE_MEMBRO")
+@SequenceGenerator(name = "SE_MEMBRO", sequenceName = "se_membro")
 @PlcIoC(nomeClasseDAO = "br.com.prova.persistencia.hibernate.membro.MembroDAO")
 @AccessType("field")
 @SuppressWarnings("serial")

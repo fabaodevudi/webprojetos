@@ -74,7 +74,7 @@ public abstract class Projeto extends AppBaseEntity {
 	@NotNull
 	@Enumerated(EnumType.STRING)
 	@Column(name = "TP_RISCO", nullable = false, length = 30)
-	private RiscoProjeto risco;
+	private RiscoProjeto risco = RiscoProjeto.BAIXO;
 
 	@Valid
 	@ManyToOne(targetEntity = MembroEntity.class, fetch = FetchType.LAZY)

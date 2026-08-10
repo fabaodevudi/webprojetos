@@ -7,6 +7,7 @@ import javax.servlet.http.HttpServletRequest;
 import com.powerlogic.jcompany.comuns.PlcException;
 import com.powerlogic.jcompany.config.comuns.PlcConstantes;
 
+import br.com.prova.webprojetos.comuns.AppException;
 import br.com.prova.webprojetos.controle.jsf.AppAction;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoEntity;
 import br.com.prova.webprojetos.entidade.projeto.ProjetoMembro;
@@ -34,6 +35,7 @@ public class ProjetosAction extends AppAction {
 		}
 		
 		preparaProjetoParaGravacao();
+		validaMembroObrigatorio(projeto);
 		return super.gravaValidarAntes();
 	}
 
@@ -88,6 +90,25 @@ public class ProjetosAction extends AppAction {
 			projeto.setStatus(StatusProjeto.EM_ANALISE);
 		}
 		
+	}
+
+	private void validaMembroObrigatorio(ProjetoEntity projeto) throws PlcException {
+		if (projeto == null || projeto.getMembros() == null || projeto.getMembros().isEmpty()) {
+			throw new AppException("webprojetos.projeto.membro.limite.projeto",
+				new Object[] { Integer.valueOf(0) });
+		}
+
+		int membrosAtivos = 0;
+		for (ProjetoMembro membro : projeto.getMembros()) {
+			if (membro != null && !"S".equals(membro.getIndExcPlc())) {
+				membrosAtivos++;
+			}
+		}
+
+		if (membrosAtivos == 0) {
+			throw new AppException("webprojetos.projeto.membro.limite.projeto",
+				new Object[] { Integer.valueOf(0) });
+		}
 	}
 
 	public String adicionaMembro() {

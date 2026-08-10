@@ -10,12 +10,19 @@ services:
       - "5432:5432"
     volumes:
       - pgdata_jcompany:/var/lib/postgresql/data
+      - ../webprojetos_modelo/src/main/database/001_schema_postgresql.sql:/docker-entrypoint-initdb.d/001_schema_postgresql.sql:ro
 
   tomcat:
     image: tomcat:7-jre8
     container_name: jcompany-tomcat
+    environment:
+      JPDA_ADDRESS: "7001"
+      JPDA_OPTS: "-agentlib:jdwp=transport=dt_socket,address=0.0.0.0:7001,server=y,suspend=n"
+      JPDA_TRANSPORT: dt_socket
+    command: ["catalina.sh", "jpda", "run"]
     ports:
       - "8080:8080"
+      - "7001:7001"
     volumes:
       - ./postgresql.jar:/usr/local/tomcat/lib/postgresql.jar
       - ./tomcat-users.xml:/usr/local/tomcat/conf/tomcat-users.xml

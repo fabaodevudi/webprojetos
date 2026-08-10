@@ -15,7 +15,7 @@
 			classe = br.com.prova.webprojetos.entidade.projeto.ProjetoMembroEntity.class,
 			nomeColecao = "membros",
 			numNovos = 0,
-			cardinalidade = "0..*",
+			cardinalidade = "1..10",
 			porDemanda = false,
 			propReferenciaDesprezar = "membroId"
 		)

@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "url": "/membros/2"
+    "urlPathPattern": "/membros/(2|36)"
   },
   "response": {
     "status": 200,
@@ -11,7 +11,8 @@
     "jsonBody": {
       "id": 2,
       "nome": "Bruno Costa",
-      "email": "bruno.costa@example.com"
+      "email": "bruno.costa@example.com",
+      "atribuicao": "FUNCIONARIO"
     }
   }
 }

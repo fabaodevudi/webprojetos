@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/membros/1015"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=UTF-8"
+    },
+    "jsonBody": {
+      "id": 1015,
+      "nome": "Fabio Castro (F)",
+      "email": "fabio.castro@example.com",
+      "atribuicao": "FUNCIONARIO"
+    }
+  }
+}

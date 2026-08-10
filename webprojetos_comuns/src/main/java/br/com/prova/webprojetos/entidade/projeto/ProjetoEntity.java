@@ -15,8 +15,9 @@ import com.powerlogic.jcompany.comuns.anotacao.PlcIoC;
 
 @Entity
 @Table(name = "PROJETO", uniqueConstraints = { @UniqueConstraint(name = "UK_PROJETO_NOME", columnNames = { "NM_PROJETO" }) })
-@SequenceGenerator(name = "SE_PROJETO", sequenceName = "SE_PROJETO")
-@PlcIoC(nomeClasseDAO = "br.com.prova.persistencia.hibernate.projeto.ProjetoDAO")
+@SequenceGenerator(name = "SE_PROJETO", sequenceName = "se_projeto")
+@PlcIoC(nomeClasseBC = "br.com.prova.webprojetos.modelo.ProjetoManager",
+	nomeClasseDAO = "br.com.prova.persistencia.hibernate.projeto.ProjetoDAO")
 @AccessType("field")
 @SuppressWarnings("serial")
 @NamedQueries({

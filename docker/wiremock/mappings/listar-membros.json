@@ -12,12 +12,98 @@
       {
         "id": 1,
         "nome": "Ana Silva",
-        "email": "ana.silva@example.com"
+        "email": "ana.silva@example.com",
+        "atribuicao": "FUNCIONARIO"
       },
       {
         "id": 2,
         "nome": "Bruno Costa",
-        "email": "bruno.costa@example.com"
+        "email": "bruno.costa@example.com",
+        "atribuicao": "FUNCIONARIO"
+      },
+      {
+        "id": 1001,
+        "nome": "Joao Silva (G)",
+        "email": "joao.silva@example.com",
+        "atribuicao": "GERENTE"
+      },
+      {
+        "id": 1003,
+        "nome": "Pedro Sousa (G)",
+        "email": "pedro.sousa@example.com",
+        "atribuicao": "GERENTE"
+      },
+      {
+        "id": 1004,
+        "nome": "Ana Costa (G)",
+        "email": "ana.costa@example.com",
+        "atribuicao": "GERENTE"
+      },
+      {
+        "id": 1005,
+        "nome": "Lucas Lima (G)",
+        "email": "lucas.lima@example.com",
+        "atribuicao": "GERENTE"
+      },
+      {
+        "id": 1006,
+        "nome": "Carla Alves (F)",
+        "email": "carla.alves@example.com",
+        "atribuicao": "FUNCIONARIO"
+      },
+      {
+        "id": 1007,
+        "nome": "Roberto Gomes (F)",
+        "email": "roberto.gomes@example.com",
+        "atribuicao": "FUNCIONARIO"
+      },
+      {
+        "id": 1008,
+        "nome": "Fernanda Ribeiro (F)",
+        "email": "fernanda.ribeiro@example.com",
+        "atribuicao": "FUNCIONARIO"
+      },
+      {
+        "id": 1009,
+        "nome": "Ricardo Martins (F)",
+        "email": "ricardo.martins@example.com",
+        "atribuicao": "FUNCIONARIO"
+      },
+      {
+        "id": 1010,
+        "nome": "Beatriz Carvalho (F)",
+        "email": "beatriz.carvalho@example.com",
+        "atribuicao": "FUNCIONARIO"
+      },
+      {
+        "id": 1011,
+        "nome": "Bruno Melo (F)",
+        "email": "bruno.melo@example.com",
+        "atribuicao": "FUNCIONARIO"
+      },
+      {
+        "id": 1012,
+        "nome": "Juliana Rocha (F)",
+        "email": "juliana.rocha@example.com",
+        "atribuicao": "FUNCIONARIO"
+      },
+      {
+        "id": 1013,
+        "nome": "Marcelo Pinto (F)",
+        "email": "marcelo.pinto@example.com",
+        "atribuicao": "FUNCIONARIO"
+      },
+      {
+        "id": 1014,
+        "nome": "Tatiana Dias (F)",
+        "email": "tatiana.dias@example.com",
+        "atribuicao": "FUNCIONARIO"
+      },
+      {
+        "id": 1015,
+        "nome": "Fabio Castro (F)",
+        "email": "fabio.castro@example.com",
+        "atribuicao": "FUNCIONARIO"
       }
     ]
   }

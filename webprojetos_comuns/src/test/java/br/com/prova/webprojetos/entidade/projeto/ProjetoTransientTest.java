@@ -9,6 +9,13 @@ import br.com.prova.webprojetos.entidade.membro.MembroEntity;
 public class ProjetoTransientTest {
 
     @Test
+    public void projetoNovoDeveNascerComRiscoBaixo() {
+        ProjetoEntity projeto = new ProjetoEntity();
+
+        assertEquals(RiscoProjeto.BAIXO, projeto.getRisco());
+    }
+
+    @Test
     public void nomeTransienteDoGerenteNaoAlteraMembroPersistido() {
         MembroEntity gerente = new MembroEntity();
         gerente.setId(10L);

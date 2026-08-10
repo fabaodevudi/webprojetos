@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/membros/1008"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=UTF-8"
+    },
+    "jsonBody": {
+      "id": 1008,
+      "nome": "Fernanda Ribeiro (F)",
+      "email": "fernanda.ribeiro@example.com",
+      "atribuicao": "FUNCIONARIO"
+    }
+  }
+}

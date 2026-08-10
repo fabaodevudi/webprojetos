@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/membros/1009"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=UTF-8"
+    },
+    "jsonBody": {
+      "id": 1009,
+      "nome": "Ricardo Martins (F)",
+      "email": "ricardo.martins@example.com",
+      "atribuicao": "FUNCIONARIO"
+    }
+  }
+}

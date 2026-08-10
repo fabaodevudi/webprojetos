@@ -19,7 +19,6 @@
         <property name="dialect">org.hibernate.dialect.PostgreSQLDialect</property>
         <property name="hibernate.default_schema">public</property> 
      	<property name="format_sql">true</property>
-        <property name="hbm2ddl.auto">update</property>
 
      	<property name="plc.manyToOneLazyOtimiza">S</property>
      	<property name="plc.updateOtimiza">S</property>
