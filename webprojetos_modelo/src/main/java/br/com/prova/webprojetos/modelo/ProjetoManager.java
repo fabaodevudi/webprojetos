@@ -1,6 +1,4 @@
 package br.com.prova.webprojetos.modelo;
-
-import java.util.Set;
 import com.powerlogic.jcompany.comuns.PlcBaseVO;
 import com.powerlogic.jcompany.comuns.PlcException;
 import com.powerlogic.jcompany.modelo.PlcBaseBO;
@@ -48,8 +46,8 @@ public class ProjetoManager extends PlcBaseBO {
             getProjetoAS().validarTransicaoStatus(anterior.getStatus(), projeto.getStatus());
         }
 
-        Set<Long> idsAtivos = getProjetoAS().validarMembros(projeto);
-        getProjetoAS().validarGerenteResponsavel(projeto, idsAtivos);
+        getProjetoAS().validarMembros(projeto);
+        getProjetoAS().validarGerenteResponsavel(projeto);
         getProjetoAS().calcularEAtualizarRisco(projeto);
     }
 

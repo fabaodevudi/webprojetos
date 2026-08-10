@@ -161,11 +161,13 @@ public class ProjetoAS extends PlcBaseAS {
         return projetoDAO.contaProjetosAtivosPorMembro(membroId, projetoIdAtual);
     }
 
-    public void validarGerenteResponsavel(ProjetoEntity projeto,
-                                           Set<Long> idsMembroAtivos) throws PlcException {
+    public void validarGerenteResponsavel(ProjetoEntity projeto) throws PlcException {
         MembroEntity gerente = projeto.getGerenteResponsavel();
         if (gerente == null) {
             throw new AppException("webprojetos.projeto.gerente.obrigatorio");
+        }
+        if (gerente.getId() == null) {
+            throw new AppException("#O gerente responsável deve estar previamente cadastrado.");
         }
         MembroRespostaDTO dto = null;
         try {
@@ -180,8 +182,8 @@ public class ProjetoAS extends PlcBaseAS {
         if (!"GERENTE".equals(dto.getAtribuicao())) {
             throw new AppException("#O gerente responsável deve ter o papel de GERENTE na API.");
         }
-        if (gerente.getId() == null || !idsMembroAtivos.contains(gerente.getId())) {
-            throw new AppException("webprojetos.projeto.gerente.fora.equipe");
+        if (gerente.getAtivo() != PlcSimNao.S) {
+            throw new AppException("#Somente gerentes ativos podem ser associados.");
         }
     }
 
@@ -190,12 +192,28 @@ public class ProjetoAS extends PlcBaseAS {
     }
 
     public PortfolioResumoDTO recuperarPortfolio() throws PlcException {
-        Map<String, Long>       quant     = projetoDAO.quantidadePorStatus();
-        Map<String, BigDecimal> orc       = projetoDAO.totalOrcadoPorStatus();
-        List<ProjetoEntity>     encerrados = projetoDAO.recuperarEncerrados();
+        Map<String, Long>       quant      = quantidadePorStatus();
+        Map<String, BigDecimal> orc        = totalOrcadoPorStatus();
+        List<ProjetoEntity>     encerrados = recuperarProjetosEncerrados();
         BigDecimal              media     = calcularMediaEmDias(encerrados);
-        long                    membros   = projetoDAO.totalMembrosUnicos();
+        long                    membros   = totalMembrosUnicos();
         return new PortfolioResumoDTO(quant, orc, media, membros);
+    }
+
+    protected Map<String, Long> quantidadePorStatus() throws PlcException {
+        return projetoDAO.quantidadePorStatus();
+    }
+
+    protected Map<String, BigDecimal> totalOrcadoPorStatus() throws PlcException {
+        return projetoDAO.totalOrcadoPorStatus();
+    }
+
+    protected List<ProjetoEntity> recuperarProjetosEncerrados() throws PlcException {
+        return projetoDAO.recuperarEncerrados();
+    }
+
+    protected long totalMembrosUnicos() throws PlcException {
+        return projetoDAO.totalMembrosUnicos();
     }
 
     private BigDecimal calcularMediaEmDias(List<ProjetoEntity> encerrados) {
