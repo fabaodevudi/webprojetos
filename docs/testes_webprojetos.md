@@ -334,6 +334,69 @@ Plugin:
 org.jacoco:jacoco-maven-plugin:0.8.11
 ```
 
+O papel dele no projeto é criar uma evidência objetiva de que as classes centrais de regra foram realmente exercitadas pela suíte automatizada.
+
+Ele não substitui análise de qualidade, mas impede um problema comum em legado:
+
+```text
+"tem teste no projeto"
+        |
+        v
+mas a classe principal de regra quase não é executada
+```
+
+No WebProjetos, o JaCoCo é usado como gate de cobertura no módulo `webprojetos_modelo`, justamente onde ficam as regras de negócio.
+
+### 12.1 Como o JaCoCo roda no Maven
+
+O plugin possui duas etapas importantes:
+
+```text
+prepare-agent
+        |
+        v
+instrumenta a execução dos testes
+        |
+        v
+testes JUnit rodam normalmente
+        |
+        v
+check na fase verify
+        |
+        v
+build passa ou falha conforme o gate
+```
+
+Na prática:
+
+```bash
+mvn -s infra/nexus/.generated/settings.xml \
+    -f webprojetos_modelo/pom.xml \
+    clean test
+```
+
+roda os testes.
+
+Já:
+
+```bash
+mvn -s infra/nexus/.generated/settings.xml \
+    -f webprojetos_modelo/pom.xml \
+    clean verify
+```
+
+roda os testes e executa o `jacoco:check`.
+
+No CI, o comando usado é:
+
+```bash
+mvn -s infra/nexus/.generated/settings.xml -f webprojetos_modelo/pom.xml clean install
+```
+
+Como `install` passa pela fase `verify`, o JaCoCo também é executado.
+
+### 12.2 Classes Avaliadas
+
 Classes avaliadas pelo gate:
 
 ```text
@@ -341,11 +404,44 @@ br.com.prova.webprojetos.servico.projeto.ProjetoAS
 br.com.prova.webprojetos.servico.projeto.CalculadoraRiscoProjeto
 ```
 
+Essas duas classes foram escolhidas porque representam o núcleo mais testável e mais crítico da regra:
+
+| Classe | Por que entra no gate |
+| --- | --- |
+| `ProjetoAS` | Concentra validações de status, datas, orçamento, gerente, equipe, alocação e portfólio |
+| `CalculadoraRiscoProjeto` | Contém o algoritmo puro de classificação de risco |
+
+O critério não foi medir tudo indiscriminadamente. Foi medir o que tem maior valor de negócio e menor dependência de infraestrutura.
+
+### 12.3 Regra de Cobertura
+
 Critério:
 
 ```text
 LINE COVEREDRATIO >= 0.70
 ```
+
+Isso significa que cada classe incluída na regra precisa ter pelo menos 70% de cobertura de linhas.
+
+Leitura prática:
+
+```text
+ProjetoAS
+        |
+        v
+precisa atingir no mínimo 70% de linhas cobertas
+
+CalculadoraRiscoProjeto
+        |
+        v
+precisa atingir no mínimo 70% de linhas cobertas
+```
+
+Se uma dessas classes cair abaixo do mínimo, o build falha.
+
+Essa decisão transforma cobertura em critério de aceite automatizado, não apenas relatório visual.
+
+### 12.4 Classes Excluídas
 
 Classes excluídas do gate:
 
@@ -366,6 +462,203 @@ Motivo:
 Ponto importante:
 
 > `ProjetoAS` está incluído no gate. Isso evita cobertura meramente cosmética, porque a classe central de regra realmente entra na validação.
+
+### 12.5 Por Que Não Medir Tudo
+
+Em projetos legados, medir cobertura de todo o código sem critério pode gerar ruído.
+
+Algumas classes exigem ambiente mais pesado:
+
+- container jCompany;
+- Facade do framework;
+- JNDI;
+- Hibernate real;
+- Tomcat;
+- HTTP;
+- WireMock;
+- banco de dados.
+
+Forçar cobertura unitária nessas classes pode levar a testes frágeis ou artificiais.
+
+A estratégia adotada foi:
+
+```text
+Regra pura ou quase pura
+        |
+        v
+entra no gate de JaCoCo
+
+Infraestrutura / framework / HTTP
+        |
+        v
+fica fora do gate unitário
+        |
+        v
+deve ser coberta por testes de integração ou smoke tests futuros
+```
+
+Essa separação é importante para não transformar cobertura em incentivo ruim.
+
+### 12.6 O Que o JaCoCo Mede
+
+O JaCoCo mede execução de código durante os testes.
+
+No projeto, o gate usa:
+
+```text
+counter = LINE
+value   = COVEREDRATIO
+```
+
+Ou seja, ele mede a proporção de linhas executadas.
+
+Ele não mede automaticamente:
+
+- se o cenário testado faz sentido;
+- se asserções são fortes;
+- se a regra de negócio está correta;
+- se há bug de concorrência;
+- se a query performa bem no PostgreSQL;
+- se a tela JSF funciona;
+- se a API externa está disponível.
+
+Por isso, a leitura correta é:
+
+> JaCoCo prova que os testes exercitam uma parte mínima do código configurado. A qualidade vem da combinação entre cobertura e cenários relevantes.
+
+### 12.7 Por Que `ProjetoAS` no Gate é Importante
+
+`ProjetoAS` é a classe onde ficam regras como:
+
+- status inicial;
+- transição de status;
+- exclusão por status;
+- datas;
+- orçamento;
+- equipe obrigatória;
+- limite de 1 a 10 membros;
+- duplicidade;
+- validação de funcionário;
+- limite de três projetos ativos;
+- gerente obrigatório;
+- validação de gerente;
+- cálculo de risco;
+- resumo de portfólio.
+
+Se essa classe ficasse fora do gate, o projeto poderia passar no CI mesmo com baixa cobertura sobre a regra central.
+
+O ponto forte para entrevista:
+
+> O JaCoCo não está ali só para gerar badge ou número bonito. Ele foi configurado para avaliar `ProjetoAS`, que é a classe principal de regra de negócio.
+
+### 12.8 Por Que `CalculadoraRiscoProjeto` no Gate é Importante
+
+A calculadora contém uma regra pura e determinística.
+
+Ela é boa candidata a gate porque:
+
+- não depende de jCompany;
+- não depende de banco;
+- não depende de API;
+- possui entradas e saídas claras;
+- tem fronteiras fáceis de testar;
+- tem impacto direto no valor exibido ao usuário.
+
+Cenários cobertos:
+
+```text
+baixo risco
+médio por orçamento
+médio por prazo
+alto por orçamento
+alto por prazo
+entrada inválida
+datas inválidas
+```
+
+Se a regra de risco mudar, os testes e o gate ajudam a detectar regressão.
+
+### 12.9 Como Explicar o Gate de 70%
+
+O mínimo de 70% foi escolhido como um ponto pragmático.
+
+Ele é alto o bastante para impedir que a classe central fique praticamente sem teste, mas não tenta fingir que cobertura de linha é garantia absoluta.
+
+Defesa:
+
+> Eu usei 70% como gate inicial porque o projeto é legado e precisava de uma barreira objetiva sem forçar testes artificiais. O foco foi cobrir os cenários de maior risco em `ProjetoAS` e na calculadora. Em uma evolução, eu aumentaria o gate gradualmente conforme adicionasse testes de integração e removesse acoplamentos do legado.
+
+O mais importante não é o número isolado. É a combinação:
+
+```text
+gate mínimo
+        +
+cenários de regra relevantes
+        +
+CI executando em ambiente limpo
+```
+
+### 12.10 Como o Build Falha
+
+Quando a cobertura fica abaixo do mínimo, a fase `verify` falha.
+
+Efeito:
+
+```text
+mvn clean install
+        |
+        v
+testes rodam
+        |
+        v
+jacoco:check executa
+        |
+        v
+cobertura abaixo de 70%
+        |
+        v
+build falha
+        |
+        v
+WAR não deve ser tratado como validado
+```
+
+No GitHub Actions, isso impede que o pipeline conclua com sucesso e evita publicar um artifact como se a regra estivesse validada.
+
+### 12.11 Como Defender em Entrevista
+
+Resposta curta:
+
+> O JaCoCo está configurado no módulo de modelo para medir as classes centrais de regra: `ProjetoAS` e `CalculadoraRiscoProjeto`. O gate exige pelo menos 70% de cobertura de linha. Isso não prova qualidade sozinho, mas impede que a regra principal fique sem teste e faz o CI falhar se a cobertura cair.
+
+Resposta mais completa:
+
+> Eu usei JaCoCo como mecanismo de controle, não como métrica cosmética. Em vez de medir indiscriminadamente classes acopladas ao jCompany, foquei nas classes mais importantes e testáveis: `ProjetoAS`, onde estão as validações de negócio, e `CalculadoraRiscoProjeto`, onde está o cálculo puro de risco. O CI executa `clean install`, passa pela fase `verify` e aplica o gate. Se a cobertura mínima cair, o build falha antes de gerar o WAR como entrega confiável.
+
+### 12.12 Limites do JaCoCo no Projeto
+
+Mesmo com JaCoCo, ainda podem existir bugs em:
+
+- HTML/JSF;
+- JavaScript de popup;
+- exclusão de detalhe;
+- configuração JNDI;
+- deploy no Tomcat;
+- SQL executado contra PostgreSQL real;
+- latência ou indisponibilidade da API externa;
+- concorrência no limite de alocações.
+
+Por isso, os próximos passos de teste não são “aumentar cobertura por aumentar”. O caminho melhor é complementar o gate com:
+
+- teste de integração de DAO com PostgreSQL;
+- teste de adapter com WireMock;
+- smoke test HTTP no Tomcat;
+- teste de interface para fluxo mestre-detalhe;
+- validação de deploy.
+
+### 12.13 Frase Final Sobre JaCoCo
+
+> JaCoCo não garante que o sistema está correto. Ele garante que uma parte configurada do código foi exercitada pelos testes. No WebProjetos, eu usei esse gate onde ele tem mais valor: nas regras de negócio. Para o restante, o caminho correto é complementar com testes de integração e smoke tests.
 
 ## 13. GitHub Actions
 
