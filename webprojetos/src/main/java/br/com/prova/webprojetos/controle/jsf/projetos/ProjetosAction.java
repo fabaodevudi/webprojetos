@@ -1,8 +1,14 @@
 package br.com.prova.webprojetos.controle.jsf.projetos;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
+import javax.naming.InitialContext;
 import javax.servlet.http.HttpServletRequest;
+import javax.sql.DataSource;
 
 import com.powerlogic.jcompany.comuns.PlcException;
 import com.powerlogic.jcompany.config.comuns.PlcConstantes;
@@ -69,16 +75,102 @@ public class ProjetosAction extends AppAction {
 		if (this.entidadePlc instanceof ProjetoEntity) {
 			ProjetoEntity projeto = (ProjetoEntity) this.entidadePlc;
 			
-			// Força a cópia dos nomes do Hibernate para os Transientes do JSF!
+			// Mantem os vinculados visiveis depois que o jCompany remonta a tela.
 			if (projeto.getGerenteResponsavel() != null) {
 				projeto.setGerenteResponsavelNome(projeto.getGerenteResponsavel().getNome());
 			}
 			if (projeto.getMembros() != null) {
 				for (ProjetoMembro membroDetalhe : projeto.getMembros()) {
-					if (membroDetalhe.getMembro() != null) {
-						membroDetalhe.setMembroNome(membroDetalhe.getMembro().getNome());
+					String nomeMembro = nomeMembroDetalhe(membroDetalhe);
+					if (nomeMembro != null && nomeMembro.trim().length() > 0) {
+						membroDetalhe.setMembroNome(nomeMembro);
 					}
 				}
+			}
+		}
+	}
+
+	private String nomeMembroDetalhe(ProjetoMembro membroDetalhe) {
+		if (membroDetalhe == null) {
+			return null;
+		}
+		String nomeAtual = null;
+		try {
+			nomeAtual = membroDetalhe.getMembroNome();
+		} catch (Exception e) {
+			// A leitura do getter tambem pode encostar em proxy lazy.
+		}
+		if (nomeAtual != null && nomeAtual.trim().length() > 0) {
+			return nomeAtual;
+		}
+		if (membroDetalhe.getMembro() != null) {
+			try {
+				String nome = membroDetalhe.getMembro().getNome();
+				if (nome != null && nome.trim().length() > 0) {
+					return nome;
+				}
+			} catch (Exception e) {
+				// Proxy lazy pode estar fora da sessao depois da gravacao.
+			}
+		}
+		return buscaNomeMembroLocal(membroDetalhe.getMembroId());
+	}
+
+	private String buscaNomeMembroLocal(Long membroId) {
+		if (membroId == null) {
+			return null;
+		}
+		Connection conn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		try {
+			conn = getDataSource().getConnection();
+			ps = conn.prepareStatement("select NM_MEMBRO from MEMBRO where OID_MEMBRO = ?");
+			ps.setLong(1, membroId.longValue());
+			rs = ps.executeQuery();
+			if (rs.next()) {
+				return rs.getString("NM_MEMBRO");
+			}
+		} catch (Exception e) {
+			return null;
+		} finally {
+			fechar(rs);
+			fechar(ps);
+			fechar(conn);
+		}
+		return null;
+	}
+
+	private DataSource getDataSource() throws Exception {
+		return (DataSource) new InitialContext().lookup("java:comp/env/jdbc/webprojetos");
+	}
+
+	private void fechar(ResultSet rs) {
+		if (rs != null) {
+			try {
+				rs.close();
+			} catch (SQLException e) {
+				// Nada a fazer no fechamento.
+			}
+		}
+	}
+
+	private void fechar(PreparedStatement ps) {
+		if (ps != null) {
+			try {
+				ps.close();
+			} catch (SQLException e) {
+				// Nada a fazer no fechamento.
+			}
+		}
+	}
+
+	private void fechar(Connection conn) {
+		if (conn != null) {
+			try {
+				conn.close();
+			} catch (SQLException e) {
+				// Nada a fazer no fechamento.
 			}
 		}
 	}

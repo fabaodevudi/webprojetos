@@ -32,9 +32,10 @@
 									<label style="font-weight: bold; font-size: 11px;">Membro*</label><br/>
 									<div class="webprojetos-vinculado-field">
 										<plcf:escondido id="membroId" value="#{item.membroId}"/>
+										<plcf:escondido id="membroNomeHidden" value="#{item.membroNome}"/>
 										<plcf:texto id="membroNome" value="#{item.membroNome}" tamanho="60" tamanhoMaximo="120" ajudaChave="ajuda.membro" onfocus="this.blur();" onkeydown="return false;" style="background-color: #eceeef; pointer-events: none;" />
 										<span class="ui-state-default plc-botao bt webprojetos-popup-button"
-											onclick="selecaoModal('#{request.contextPath}/f/n/membrossel?atribuicao=FUNCIONARIO&amp;modoJanelaPlc=modal&amp;delimPropsPlc=&amp;','corpo:formulario:membros:#{plcItensStatus.index}:membroId#id,corpo:formulario:membros:#{plcItensStatus.index}:membroNome#nome','','900','500','10','10','membrossel',','); return false;"
+											onclick="selecaoModal('#{request.contextPath}/f/n/membrossel?atribuicao=FUNCIONARIO&amp;modoJanelaPlc=modal&amp;delimPropsPlc=&amp;','corpo:formulario:membros:#{plcItensStatus.index}:membroId#id,corpo:formulario:membros:#{plcItensStatus.index}:membroNome#nome,corpo:formulario:membros:#{plcItensStatus.index}:membroNomeHidden#nome','','900','500','10','10','membrossel',','); return false;"
 											onkeydown="selecionaPorTecla(event,this);" title="Selecionar membro">
 											<span class="ico iRecupera"></span>...
 										</span>
