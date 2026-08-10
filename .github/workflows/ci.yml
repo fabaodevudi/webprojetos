@@ -30,8 +30,8 @@ jobs:
       - name: Build common module
         run: mvn -s infra/nexus/.generated/settings.xml -f webprojetos_comuns/pom.xml clean install -DskipTests
 
-      - name: Verify model module
-        run: mvn -s infra/nexus/.generated/settings.xml -f webprojetos_modelo/pom.xml clean verify
+      - name: Verify and install model module
+        run: mvn -s infra/nexus/.generated/settings.xml -f webprojetos_modelo/pom.xml clean install
 
       - name: Package web module
         run: mvn -s infra/nexus/.generated/settings.xml -f webprojetos/pom.xml clean package -DskipTests

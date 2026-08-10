@@ -116,11 +116,11 @@ Comandos:
 
 ```bash
 mvn -s infra/nexus/.generated/settings.xml -f webprojetos_comuns/pom.xml clean install -DskipTests
-mvn -s infra/nexus/.generated/settings.xml -f webprojetos_modelo/pom.xml clean verify
+mvn -s infra/nexus/.generated/settings.xml -f webprojetos_modelo/pom.xml clean install
 mvn -s infra/nexus/.generated/settings.xml -f webprojetos/pom.xml clean package -DskipTests
 ```
 
-### Por Que `clean verify` No Modelo?
+### Por Que `clean install` No Modelo?
 
 Porque o modulo `webprojetos_modelo` concentra as regras de negocio mais importantes:
 
@@ -131,7 +131,7 @@ Porque o modulo `webprojetos_modelo` concentra as regras de negocio mais importa
 - calculo de risco;
 - resumo de portifolio.
 
-E nele o JaCoCo esta configurado para falhar o build se a cobertura cair abaixo do minimo.
+E nele o JaCoCo esta configurado para falhar o build se a cobertura cair abaixo do minimo. O `install` e necessario porque o modulo web consome `webprojetos_modelo:1.0` na etapa seguinte.
 
 ## Dependencias Legadas
 
@@ -234,7 +234,7 @@ GitHub Actions
   +-- subir Nexus local
   +-- publicar third-party/jars
   +-- build comuns
-  +-- verify modelo
+  +-- install modelo com testes e JaCoCo
   +-- package web
   +-- upload do WAR como artifact
 ```
@@ -276,8 +276,8 @@ jobs:
       - name: Build comuns
         run: mvn -s infra/nexus/.generated/settings.xml -f webprojetos_comuns/pom.xml clean install -DskipTests
 
-      - name: Test modelo
-        run: mvn -s infra/nexus/.generated/settings.xml -f webprojetos_modelo/pom.xml clean verify
+      - name: Test and install modelo
+        run: mvn -s infra/nexus/.generated/settings.xml -f webprojetos_modelo/pom.xml clean install
 
       - name: Package web
         run: mvn -s infra/nexus/.generated/settings.xml -f webprojetos/pom.xml clean package -DskipTests
@@ -363,7 +363,7 @@ Fazer push e observar:
 Actions
   |
   +-- build comuns
-  +-- test modelo
+  +-- test/install modelo
   +-- package web
 ```
 

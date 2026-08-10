@@ -81,7 +81,7 @@ A esteira executa em `push` e `pull_request` para `main`:
 2. Sobe Nexus local no runner.
 3. Publica os JARs legados de `third-party/jars`.
 4. Compila `webprojetos_comuns`.
-5. Executa `clean verify` em `webprojetos_modelo`.
+5. Executa `clean install` em `webprojetos_modelo`, incluindo testes e JaCoCo.
 6. Valida o gate do JaCoCo.
 7. Gera o WAR de `webprojetos`.
 8. Publica o WAR como artifact do workflow.
