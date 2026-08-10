@@ -339,10 +339,13 @@ public class ProjetoASTest {
 
     @Test(expected = AppException.class)
     public void deveBloquearGerenteSemAtribuicaoGerenteNaApi() throws Exception {
+        FakeProjetoAS projetoAS = criarProjetoAS();
+        projetoAS.gateway().registrar(99L, "FUNCIONARIO");
+
         ProjetoEntity projeto = new ProjetoEntity();
         projeto.setGerenteResponsavel(membro(99L, "Gerente", PlcSimNao.S));
 
-        criarProjetoAS().validarGerenteResponsavel(projeto);
+        projetoAS.validarGerenteResponsavel(projeto);
     }
 
     @Test(expected = AppException.class)

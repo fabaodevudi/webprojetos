@@ -67,6 +67,35 @@ O WAR gerado fica em:
 webprojetos/target/webprojetos-1.0.war
 ```
 
+## GitHub Actions
+
+O repositorio possui CI em:
+
+```text
+.github/workflows/ci.yml
+```
+
+A esteira executa em `push` e `pull_request` para `main`:
+
+1. Configura Java 8.
+2. Sobe Nexus local no runner.
+3. Publica os JARs legados de `third-party/jars`.
+4. Compila `webprojetos_comuns`.
+5. Executa `clean verify` em `webprojetos_modelo`.
+6. Valida o gate do JaCoCo.
+7. Gera o WAR de `webprojetos`.
+8. Publica o WAR como artifact do workflow.
+
+Validação local equivalente:
+
+```bash
+mvn -s infra/nexus/.generated/settings.xml -f webprojetos_comuns/pom.xml clean install -DskipTests
+mvn -s infra/nexus/.generated/settings.xml -f webprojetos_modelo/pom.xml clean install
+mvn -s infra/nexus/.generated/settings.xml -f webprojetos/pom.xml clean package -DskipTests
+```
+
+No modulo `webprojetos_modelo`, a suíte atual executa 50 testes e o JaCoCo valida `ProjetoAS` e `CalculadoraRiscoProjeto`.
+
 ## Telas Principais
 
 - Projetos: `http://localhost:8080/webprojetos/f/n/projetosmdt`

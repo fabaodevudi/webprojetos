@@ -2286,8 +2286,8 @@ Defesa geral do DAO:
 ```text
 JUnit
   |
-  v
-ProjetoASTest
+  +-- ProjetoASTest
+  +-- ProjetoDAOTest
   |
   +-- FakeMembroGateway
   +-- FakeProjetoAS
@@ -2342,6 +2342,23 @@ Defesa:
 
 > Isso evita carregar DAO/Hibernate/jCompany durante teste unitario e mantem o teste focado na regra.
 
+### `ProjetoDAOTest`
+
+Valida o contrato da consulta `contaProjetosAtivosPorMembro`.
+
+O teste executa o metodo real do DAO e intercepta `Session`/`Query` do Hibernate para conferir:
+
+- uso de `count(distinct pm.projeto.id)`;
+- filtro por `idMembro`;
+- exclusao de status `ENCERRADO`;
+- exclusao de status `CANCELADO`;
+- exclusao do projeto atual durante edicao;
+- ausencia do filtro de projeto atual quando o ID nao e informado.
+
+Defesa:
+
+> Em um legado jCompany, subir Hibernate real em teste unitario aumenta muito o custo e o acoplamento. Por isso foi criado um teste de contrato do DAO: ele nao substitui um teste de integracao com banco, mas cobre a montagem da consulta critica sem exigir container transacional do framework.
+
 ### JaCoCo E Cobertura Real
 
 O gate de cobertura foi ajustado para nao excluir `ProjetoAS`.
@@ -2361,6 +2378,7 @@ Depois da correcao:
 ProjetoAS entrou no JaCoCo
 ProjetoASTest foi ampliado
 clean verify passou
+Suite do modulo modelo: 50 testes
 ProjetoAS: 131 linhas cobertas de 142
 Cobertura aproximada de linhas: 92,25%
 ```
